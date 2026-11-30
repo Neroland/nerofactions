@@ -7,6 +7,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.9.2]
+
+### Fixed
+
+- Joining a server that runs an older NeroFactions (or none) no longer crashes the client with
+  "Missing tag nerofactions:pattern_item/...". The faction banner-pattern items now provide no
+  pattern when the server does not send their tag, instead of failing the join.
+
 ## [0.9.1]
 
 ### Added
