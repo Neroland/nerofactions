@@ -12,7 +12,9 @@ import net.minecraft.world.item.Item;
 //? if >=1.21.2 {
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
+//? if >=1.21.4 {
 import net.minecraft.world.item.equipment.EquipmentAssets;
+//?}
 //?} else {
 /*import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -94,7 +96,11 @@ public enum FactionArmor {
         //? if >=1.21.2 {
         this.material = new ArmorMaterial(durability, Map.of(ArmorType.HELMET, helmet, ArmorType.CHESTPLATE, chestplate,
                 ArmorType.LEGGINGS, leggings, ArmorType.BOOTS, boots), 12, SoundEvents.ARMOR_EQUIP_IRON,
+                //? if >=1.21.4 {
                 toughness, 0.0F, repair, ResourceKey.create(EquipmentAssets.ROOT_ID, id));
+                //?} else {
+                /*toughness, 0.0F, repair, id);
+                *///?}
         //?} else if >=1.20.5 {
         /*this.durability = durability;
         this.material = RegistrationProvider.get(Registries.ARMOR_MATERIAL, id.getNamespace()).register(name,

@@ -76,7 +76,7 @@ See the [changelog](CHANGELOG.md) for deferred content.
 
 ## Requirements
 
-- **Minecraft** 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2 or 26.3,
+- **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3,
   on **NeoForge**, **MinecraftForge/Forge** or **Fabric** (27 build cells).
 - **Neroland Core 1.24.0 or newer** — required, loads first. NeroFactions will refuse to
   load against an older Core.

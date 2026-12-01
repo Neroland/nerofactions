@@ -20,10 +20,35 @@ public final class NeroFactionsNeoForge {
         RegistrationProvider.attach(modEventBus);
         NeoForgeFactionsNetwork.register(modEventBus);
         NeoForgeFactionsEvents.register();
+        //? if >=1.20.3 {
         modEventBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) ->
                 event.registerBlockEntity(za.co.neroland.nerolandcore.platform.NeoForgeEnergyLookup.ENERGY,
                         za.co.neroland.nerofactions.registry.NeroFactionsBlocks.ATMOSPHERE_PROCESSOR_ENTITY.get(),
                         (processor, side) -> processor.sideConfig().energyView(side)));
+        //?} else {
+        /*// NeoForge 20.2: the Forge-style attach system (before the 20.3 capability rework).
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addGenericListener(
+                net.minecraft.world.level.block.entity.BlockEntity.class,
+                (net.neoforged.neoforge.event.AttachCapabilitiesEvent<net.minecraft.world.level.block.entity.BlockEntity> event) -> {
+            if (event.getObject().getType()
+                    == za.co.neroland.nerofactions.registry.NeroFactionsBlocks.ATMOSPHERE_PROCESSOR_ENTITY.get()) {
+                var processor = (za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity) event.getObject();
+                event.addCapability(new net.minecraft.resources.ResourceLocation(NeroFactionsCommon.MOD_ID, "energy"),
+                        new net.neoforged.neoforge.common.capabilities.ICapabilityProvider() {
+                    @Override
+                    public <C> net.neoforged.neoforge.common.util.LazyOptional<C> getCapability(
+                            net.neoforged.neoforge.common.capabilities.Capability<C> cap, net.minecraft.core.Direction side) {
+                        if (cap != za.co.neroland.nerolandcore.platform.NeoForgeEnergyLookup.ENERGY) {
+                            return net.neoforged.neoforge.common.util.LazyOptional.empty();
+                        }
+                        var view = processor.sideConfig().energyView(side);
+                        return view == null ? net.neoforged.neoforge.common.util.LazyOptional.empty()
+                                : net.neoforged.neoforge.common.util.LazyOptional.of(() -> view).cast();
+                    }
+                });
+            }
+        });
+        *///?}
         if (za.co.neroland.nerofactions.platform.Services.PLATFORM.isClient()) {
             NeoForgeFactionsClient.init(modEventBus);
         }

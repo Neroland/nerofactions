@@ -28,8 +28,10 @@ val preComponents = stonecutter.eval(mc, "<1.20.5")
 if (preComponents) {
     apply(plugin = "net.minecraftforge.renamer")
 }
-val spaceApiMc = if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc
-val economyApiMc = if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc
+val spaceApiMc = (findProperty("nerospace_mc_forge_$mc") ?: findProperty("nerospace_mc_$mc")
+    ?: (if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc)).toString()
+val economyApiMc = (findProperty("neroeconomy_mc_forge_$mc") ?: findProperty("neroeconomy_mc_$mc")
+    ?: (if (!preComponents && mc.startsWith("1.20.")) "1.21.1" else mc)).toString()
 val forgeVersion = prop("forge_version_$mc")
 val jeiVersion = prop("jei_version_$mc")
 val emiFile = prop("emi_file_neoforge_$mc")
