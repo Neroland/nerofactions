@@ -233,15 +233,15 @@ class ShippedSourceConsistencyTest {
     }
 
     private static String activeVersion(Path root) throws IOException {
-        Matcher m = Pattern.compile("stonecutter\\.active\\s+'([0-9.]+)'")
-                .matcher(Files.readString(root.resolve("stonecutter.gradle")));
-        assertTrue(m.find(), "stonecutter.active not found");
+        Matcher m = Pattern.compile("stonecutter\\s+active\\s+\"([0-9.]+)\"")
+                .matcher(Files.readString(root.resolve("stonecutter.gradle.kts")));
+        assertTrue(m.find(), "stonecutter active not found");
         return m.group(1);
     }
 
     private static Path repoRoot() {
         Path root = Path.of("").toAbsolutePath();
-        while (root != null && !Files.isRegularFile(root.resolve("stonecutter.gradle"))) {
+        while (root != null && !Files.isRegularFile(root.resolve("stonecutter.gradle.kts"))) {
             root = root.getParent();
         }
         assertNotNull(root);
