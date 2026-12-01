@@ -229,7 +229,7 @@ class NeroFactionsErasureConformanceTest {
 
     private static Path repoRoot() {
         Path root = Path.of("").toAbsolutePath();
-        while (root != null && !Files.isRegularFile(root.resolve("stonecutter.gradle"))) {
+        while (root != null && !Files.isRegularFile(root.resolve("stonecutter.gradle.kts"))) {
             root = root.getParent();
         }
         assertNotNull(root);

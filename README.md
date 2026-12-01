@@ -107,7 +107,7 @@ pack authors, privacy, and the link module).
 - The build is the repo root, with a flattened cross-loader structure driven by Stonecutter:
   - `common/` — shared, loader-agnostic source spliced into every loader node
   - `fabric/` — Fabric Loom · `forge/` — ForgeGradle · `neoforge/` — ModDevGradle
-  - `stonecutter.gradle` — the real root build script; `build.gradle` is intentionally inert
+  - `stonecutter.gradle.kts` — the real root build script (there is no root `build.gradle.kts`)
 
 ```sh
 ./gradlew :fabric:26.2:build          # one cell

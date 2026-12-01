@@ -7,6 +7,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.9.3]
+
+### Changed
+
+- Build: every Gradle script is now Kotlin DSL (`settings.gradle.kts`, `stonecutter.gradle.kts`
+  and each loader's `build.gradle.kts`). The conversion is one to one: the jars, their contents
+  and the build tasks are unchanged. The inert root `build.gradle` is now an inert `build.gradle.kts`, kept so Dependabot still finds the Gradle project.
+
 ## [0.9.2]
 
 ### Fixed
