@@ -7,6 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.10.1]
+
+### Fixed
+
+- Worn layer: faction armour now shows its worn layer on Minecraft 1.21.3. That line reads equipment models from
+  `models/equipment/`, so the build now puts them there for it.
+
 ## [0.10.0]
 
 ### Added
