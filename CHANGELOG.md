@@ -7,6 +7,21 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now apply the shared Neroland convention plugins (`za.co.neroland.*` from
+  neroland-gradle) and keep only what NeroFactions does differently.
+
+### Fixed
+
+- Minecraft 26.x jars now name an upper Minecraft bound (`[26.3,26.4)` on NeoForge, `>=26.3 <26.4` on Fabric), so a
+  jar no longer loads on the next Minecraft line.
+- Forge: the `forge` dependency in `mods.toml` is floored at the Forge build the jar compiles against, instead of
+  the major version only.
+- Forge: the bundled Sentry SDK is 8.64.0, the version the code compiles against (was 8.45.0).
+
 ## [0.10.1]
 
 ### Fixed
