@@ -105,7 +105,7 @@ public final class FactionBanners {
     public static Item patternItem(OutpostFaction faction, Item.Properties properties) {
         TagKey<BannerPattern> tag = TagKey.create(Registries.BANNER_PATTERN,
                 id("pattern_item/" + faction.getSerializedName()));
-        //? if >=26.1.2 {
+        //? if >=26.1 {
         // Resolved on the client from the server's synced tags. A server running an older
         // NeroFactions (or none) does not send this tag; getOrThrow crashed the client join
         // (MC-NEROFACTIONS-4). Fall back to an empty set so the item just provides no pattern.

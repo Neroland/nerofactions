@@ -7,6 +7,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.10.0]
+
+### Added
+
+- Minecraft 1.21.3, 26.1 and 26.1.1 on Fabric, Forge and NeoForge.
+- Minecraft 1.20.2 and 1.20.3 on NeoForge (20.2.93 and 20.3.8-beta).
+
+### Known issues
+
+- On 1.21.3 faction armour can be worn and protects as normal, but shows no worn layer (that line reads
+  equipment models from a different folder).
+
 ## [0.9.3]
 
 ### Changed

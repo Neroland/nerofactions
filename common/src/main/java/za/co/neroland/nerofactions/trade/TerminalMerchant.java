@@ -136,7 +136,7 @@ public final class TerminalMerchant implements Merchant {
         return level.isClientSide();
     }
 
-    //? if >=1.21.2 {
+    //? if >=1.21.4 {
     @Override
     //?}
     public boolean stillValid(Player who) {

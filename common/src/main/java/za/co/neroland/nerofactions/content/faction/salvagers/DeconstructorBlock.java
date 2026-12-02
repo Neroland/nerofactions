@@ -178,9 +178,11 @@ public final class DeconstructorBlock extends BaseEntityBlock {
         if (!result.is(input.getItem()) || !eligible(result) || result.getCount() < 1) return null;
         Map<Item, Integer> counts = new LinkedHashMap<>();
         for (Ingredient ingredient : ingredients) {
-            //? if >=1.21.2 {
+            //? if >=1.21.4 {
             List<ItemStack> candidates = ingredient.items().limit(2).map(holder -> new ItemStack(holder.value())).toList();
-            //?} else {
+            //?} else if >=1.21.2 {
+            /*List<ItemStack> candidates = ingredient.items().stream().limit(2).map(holder -> new ItemStack(holder.value())).toList();
+            *///?} else {
             /*List<ItemStack> candidates = List.of(ingredient.getItems());
             *///?}
             if (candidates.size() != 1 || !eligible(candidates.getFirst())
