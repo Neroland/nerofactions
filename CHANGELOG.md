@@ -7,6 +7,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Create compatibility (optional data, loaded only when Create is installed): the Faction Trade Terminal is tagged
+  `create:non_movable`, so a contraption cannot carry an outpost's bound terminal away from its outpost. See the
+  wiki page *Create compatibility*.
+
+### Changed
+
+- Dependencies: Neroland Core 1.26.4, NeroEconomy 0.9.2 and Nerospace 2.8.0 (optional APIs), and the newest
+  NeoForge, Forge and Fabric API patch builds on each Minecraft line.
+
 ## [0.10.3] - 2026-12-03
 
 ### Changed
