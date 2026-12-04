@@ -7,8 +7,6 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.11.0] - 2026-12-04
-
 ### Added
 
 - Create compatibility (optional data, loaded only when Create is installed): the Faction Trade Terminal is tagged
