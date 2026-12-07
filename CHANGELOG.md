@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-07
+
 ### Added
 
 - Create compatibility (optional data, loaded only when Create is installed): the Faction Trade Terminal is tagged
@@ -15,8 +17,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4, NeroEconomy 0.9.2 and Nerospace 2.8.0 (optional APIs), and the newest
-  NeoForge, Forge and Fabric API patch builds on each Minecraft line.
+- Dependencies: Neroland Core 1.29.0, NeroEconomy 0.11.0 and Nerospace 2.13.0 (optional APIs), JEI 29.54.0.123
+  (26.1.2) and 31.25.0.136 (26.3), Neroland Gradle conventions 0.2.1, and the newest NeoForge, Forge and Fabric API
+  patch builds on each Minecraft line.
+
+### Fixed
+
+- Crash reporting could crash the game. When another mod logged an error whose exception chain loops back on
+  itself (an exception suppressed by its own cause), NeroFactions' log listener followed the loop until the stack
+  overflowed, and the logging call that should only have reported the error threw instead. The listener now walks
+  each chain once, stops after 64 exceptions, and never lets a failure of its own reach the code that was logging.
+- The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
 
 ## [0.10.3] - 2026-12-03
 
