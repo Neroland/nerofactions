@@ -7,16 +7,19 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-08
+
 ### Added
 
+- Minecraft 26.4 on NeoForge and Fabric. Forge has not released 26.4 yet, so there is no Forge 26.4 jar for now.
 - Create compatibility (optional data, loaded only when Create is installed): the Faction Trade Terminal is tagged
   `create:non_movable`, so a contraption cannot carry an outpost's bound terminal away from its outpost. See the
   wiki page *Create compatibility*.
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4, NeroEconomy 0.9.2 and Nerospace 2.8.0 (optional APIs), and the newest
-  NeoForge, Forge and Fabric API patch builds on each Minecraft line.
+- Dependencies: Neroland Core 1.30.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroEconomy 0.11.0, Nerospace 2.13.0, the Neroland convention plugins 0.3.0.
 
 ## [0.10.3] - 2026-12-03
 
