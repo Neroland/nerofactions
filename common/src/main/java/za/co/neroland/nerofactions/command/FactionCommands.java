@@ -46,6 +46,7 @@ import za.co.neroland.nerofactions.content.faction.OutpostFaction;
 import za.co.neroland.nerofactions.trade.TerminalOffers;
 import za.co.neroland.nerofactions.trade.TerminalSessions;
 import za.co.neroland.nerolandcore.reputation.ReputationApi;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code /nerofactions} command tree — the same shape as NeroQuests' {@code QuestCommands},
@@ -141,7 +142,7 @@ public final class FactionCommands {
                                 .executes(ctx -> runSafely(ctx.getSource(), "terminal credits",
                                         () -> creditCatalogue(ctx.getSource()))))
                         .then(Commands.literal("buy")
-                                .then(Commands.argument("offer", IntegerArgumentType.integer(1, 64))
+                                .then(Commands.argument("offer", CommandArguments.integer(1, 64))
                                         .executes(ctx -> runSafely(ctx.getSource(), "terminal buy",
                                                 () -> creditBuy(ctx))))))
                 .then(Commands.literal("reload-check")
@@ -184,7 +185,7 @@ public final class FactionCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, Identifier> factionArgument() {
         return Commands.argument("faction", IdentifierArgument.id())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -196,7 +197,7 @@ public final class FactionCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
@@ -204,8 +205,8 @@ public final class FactionCommands {
      * currently online (the QuestCommands precedent; offline players stay reachable by UUID).
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
-        return Commands.argument("player", StringArgumentType.string())
-                .suggests((ctx, builder) -> {
+        return Commands.argument("player", CommandArguments.string())
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -217,11 +218,11 @@ public final class FactionCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, Integer> amountArgument() {
-        return Commands.argument("amount", IntegerArgumentType.integer(1, 1_000_000));
+        return Commands.argument("amount", CommandArguments.integer(1, 1_000_000));
     }
 
     // --- standing (player-facing) ---------------------------------------------------------------
