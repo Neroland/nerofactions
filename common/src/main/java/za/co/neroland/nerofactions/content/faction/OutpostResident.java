@@ -135,7 +135,11 @@ public abstract class OutpostResident extends PathfinderMob {
             return;
         }
         var structure = OutpostStructure.at(level, origin);
+        //? if >=26.4 {
+        /*if (structure != null && structure.getStructure() instanceof OutpostStructure outpost && outpost.faction() == faction()) {
+        *///?} else {
         if (structure.getStructure() instanceof OutpostStructure outpost && outpost.faction() == faction()) {
+        //?}
             structure.getPieces().stream().map(piece -> piece.getBoundingBox())
                     .filter(box -> box.isInside(origin)).findFirst().ifPresent(box -> {
                         post = origin.immutable();
