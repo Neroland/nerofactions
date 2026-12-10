@@ -286,8 +286,13 @@ public final class ContractService {
             // Structure visits are validated as tag targets with count 1, so a match completes the entry.
             advanceMatching(ContractState.get(server), player.getUUID(), visible, "visit_structure", target -> {
                 Identifier tag = target.startsWith("#") ? Identifier.tryParse(target.substring(1)) : null;
+                //? if >=26.4 {
+                /*return tag != null && level.structureManager().getStructureWithPieceAt(pos,
+                        TagKey.create(Registries.STRUCTURE, tag)) != null;
+                *///?} else {
                 return tag != null && level.structureManager().getStructureWithPieceAt(pos,
                         TagKey.create(Registries.STRUCTURE, tag)).isValid();
+                //?}
             }, Integer.MAX_VALUE);
         }
     }

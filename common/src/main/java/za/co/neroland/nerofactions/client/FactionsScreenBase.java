@@ -54,7 +54,18 @@ public abstract class FactionsScreenBase<T extends AbstractContainerMenu> extend
         drawBody(g);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor g) {
+        drawPanel(g);
+        super.extractContents(g);
+        emitGaugeTooltip(g, g.mouseX(), g.mouseY());
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor g) {
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         drawPanel(g);
