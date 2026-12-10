@@ -185,7 +185,7 @@ public final class FactionCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, Identifier> factionArgument() {
         return Commands.argument("faction", IdentifierArgument.id())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -197,7 +197,7 @@ public final class FactionCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
@@ -206,7 +206,7 @@ public final class FactionCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
         return Commands.argument("player", CommandArguments.string())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -218,7 +218,7 @@ public final class FactionCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, Integer> amountArgument() {
