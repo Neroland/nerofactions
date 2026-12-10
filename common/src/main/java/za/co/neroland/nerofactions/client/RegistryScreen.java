@@ -84,7 +84,11 @@ public final class RegistryScreen extends FactionsScreenBase<RegistryMenu> {
         var catalogue = FactionsClientState.standing().factions();
         for (int i = 0; i < factionButtons.length; i++) {
             int index = selected / 7 * 7 + i;
+            //? if >=26.4 {
+            /*factionButtons[i].setVisible(index < catalogue.size());
+            *///?} else {
             factionButtons[i].visible = index < catalogue.size();
+            //?}
             if (index < catalogue.size()) {
                 factionButtons[i].setMessage(Component.literal(font.plainSubstrByWidth(catalogue.get(index).displayName(), 96)));
                 factionButtons[i].setTooltip(net.minecraft.client.gui.components.Tooltip.create(

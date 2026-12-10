@@ -7,19 +7,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.11.0] - 2026-12-07
-
-### Added
-
-- Create compatibility (optional data, loaded only when Create is installed): the Faction Trade Terminal is tagged
-  `create:non_movable`, so a contraption cannot carry an outpost's bound terminal away from its outpost. See the
-  wiki page *Create compatibility*.
-
-### Changed
-
-- Dependencies: Neroland Core 1.30.1, NeroEconomy 0.11.0 and Nerospace 2.13.0 (optional APIs), JEI 29.54.0.123
-  (26.1.2) and 31.25.0.136 (26.3), Neroland Gradle conventions 0.3.0, and the newest NeoForge, Forge and Fabric API
-  patch builds on each Minecraft line.
+## [0.12.1] - 2026-12-10
 
 ### Fixed
 
@@ -28,6 +16,25 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   overflowed, and the logging call that should only have reported the error threw instead. The listener now walks
   each chain once, stops after 64 exceptions, and never lets a failure of its own reach the code that was logging.
 - The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
+
+### Changed
+
+- Dependencies: Neroland Core 1.31.1.
+
+## [0.12.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
+- Create compatibility (optional data, loaded only when Create is installed): the Faction Trade Terminal is tagged
+  `create:non_movable`, so a contraption cannot carry an outpost's bound terminal away from its outpost. See the
+  wiki page *Create compatibility*.
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroEconomy 0.11.0, Nerospace 2.13.0, the Neroland convention plugins 0.3.0.
 
 ## [0.10.3] - 2026-12-03
 

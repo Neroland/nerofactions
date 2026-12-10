@@ -2,7 +2,11 @@ package za.co.neroland.nerofactions.registry;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -51,43 +55,83 @@ public final class NeroFactionsBlocks {
                     .mapColor(MapColor.COLOR_CYAN)
                     .strength(3.0F, 6.0F)
                     .requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<Block> FACTION_REGISTRY = BLOCKS.register("faction_registry",
             key -> new za.co.neroland.nerofactions.block.FactionRegistryBlock(BlockBehaviour.Properties.of()
+                    //? if >=26.4 {
+                    /*.setId(key).mapColor(MapColor.COLOR_CYAN).strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .setId(key).mapColor(MapColor.COLOR_CYAN).strength(3.0F, 6.0F).sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<Block> CONTRACT_BOARD = BLOCKS.register("contract_board",
             key -> new za.co.neroland.nerofactions.block.ContractBoardBlock(BlockBehaviour.Properties.of()
+                    //? if >=26.4 {
+                    /*.setId(key).mapColor(MapColor.COLOR_CYAN).strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .setId(key).mapColor(MapColor.COLOR_CYAN).strength(3.0F, 6.0F).sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<Block> QUOTA_BOARD = BLOCKS.register("quota_board",
             key -> new QuotaBoardBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_ORANGE)
+                    //? if >=26.4 {
+                    /*.strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .strength(3.0F, 6.0F).sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<Block> NAVIGATION_BEACON = BLOCKS.register("navigation_beacon",
             key -> new NavigationBeaconBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_BLUE)
+                    //? if >=26.4 {
+                    /*.strength(3.0F, 6.0F).sound(BlockSoundSets.METAL).lightLevel(state -> 12)));
+                    *///?} else {
                     .strength(3.0F, 6.0F).sound(SoundType.METAL).lightLevel(state -> 12)));
+                    //?}
 
     public static final RegistryEntry<Block> VOID_ALTAR = BLOCKS.register("void_altar",
             key -> new VoidAltarBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_PURPLE)
+                    //? if >=26.4 {
+                    /*.strength(4.0F, 8.0F).sound(BlockSoundSets.AMETHYST_BLOCK).lightLevel(state -> 6)));
+                    *///?} else {
                     .strength(4.0F, 8.0F).sound(SoundType.AMETHYST).lightLevel(state -> 6)));
+                    //?}
 
     public static final RegistryEntry<Block> DECONSTRUCTOR = BLOCKS.register("deconstructor",
             key -> new DeconstructorBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_GRAY)
+                    //? if >=26.4 {
+                    /*.strength(4.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .strength(4.0F, 6.0F).sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<Block> COMMUNITY_WORKBENCH = BLOCKS.register("community_workbench",
             key -> new CommunityWorkbenchBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.WOOD)
+                    //? if >=26.4 {
+                    /*.strength(2.5F, 6.0F).sound(BlockSoundSets.WOOD)));
+                    *///?} else {
                     .strength(2.5F, 6.0F).sound(SoundType.WOOD)));
+                    //?}
 
     public static final RegistryEntry<Block> ATMOSPHERE_PROCESSOR = BLOCKS.register("atmosphere_processor",
             key -> new AtmosphereProcessorBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_GREEN)
+                    //? if >=26.4 {
+                    /*.strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .strength(3.0F, 6.0F).sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<Block> CORPORATE_TERMINAL = BLOCKS.register("corporate_terminal",
             key -> new CorporateTerminalBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_BLACK)
+                    //? if >=26.4 {
+                    /*.strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .strength(3.0F, 6.0F).sound(SoundType.METAL)));
+                    //?}
 
     private static final RegistrationProvider<BlockEntityType<?>> BLOCK_ENTITIES =
             RegistrationProvider.get(Registries.BLOCK_ENTITY_TYPE, NeroFactionsCommon.MOD_ID);
