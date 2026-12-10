@@ -17,8 +17,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Dependencies: Neroland Core 1.29.0, NeroEconomy 0.11.0 and Nerospace 2.13.0 (optional APIs), JEI 29.54.0.123
-  (26.1.2) and 31.25.0.136 (26.3), Neroland Gradle conventions 0.2.1, and the newest NeoForge, Forge and Fabric API
+- Dependencies: Neroland Core 1.30.1, NeroEconomy 0.11.0 and Nerospace 2.13.0 (optional APIs), JEI 29.54.0.123
+  (26.1.2) and 31.25.0.136 (26.3), Neroland Gradle conventions 0.3.0, and the newest NeoForge, Forge and Fabric API
   patch builds on each Minecraft line.
 
 ### Fixed
