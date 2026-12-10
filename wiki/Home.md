@@ -42,8 +42,7 @@ and the faction's own Trade Terminal.
 
 ## Requirements
 
-- **Minecraft 1.21.1 through 26.3** on **NeoForge**, **MinecraftForge/Forge** or **Fabric**, and
-  **Minecraft 26.4** on **NeoForge** or **Fabric** (Forge has no 26.4 release yet).
+- **Minecraft 1.21.1 through 26.4** on **NeoForge**, **MinecraftForge/Forge** or **Fabric**.
 - **Neroland Core 1.30.0 or newer** — required, and the only dependency. NeroFactions
   refuses to load against an older Core.
 - Everything else is optional: with **NeroQuests** installed, the shipped quest chapter

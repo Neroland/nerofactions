@@ -12,7 +12,7 @@
   The changelog lists the deferred signature features.
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
 - Core pin: **1.30.0**. Targets Minecraft **1.20 through 26.4** (`mc_versions`), across Fabric, Forge (all but
-  1.20.5 and 26.4, which Forge has no release for) and NeoForge (1.20.2+) (56 cells). The development
+  1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (57 cells). The development
   and runtime acceptance target is 26.3. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
 
 ## Working rules
@@ -33,7 +33,7 @@
   `build.gradle.kts` is inert, kept only so Dependabot finds the Gradle project), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
   (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
-  (every `mc_versions` entry per loader, minus NeoForge 1.20/1.20.1 and Forge 1.20.5/26.4). `common` is
+  (every `mc_versions` entry per loader, minus NeoForge 1.20/1.20.1 and Forge 1.20.5). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
   live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions` in `gradle.properties`.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).

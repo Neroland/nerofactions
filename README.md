@@ -76,9 +76,8 @@ See the [changelog](CHANGELOG.md) for deferred content.
 
 ## Requirements
 
-- **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3,
-  on **NeoForge**, **MinecraftForge/Forge** or **Fabric**; **Minecraft 26.4** on **NeoForge** or **Fabric**
-  (Forge has no 26.4 release yet). 56 build cells with the 1.20 series below.
+- **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 or 26.4,
+  on **NeoForge**, **MinecraftForge/Forge** or **Fabric**. 57 build cells with the 1.20 series below.
 - **Neroland Core 1.30.0 or newer** — required, loads first. NeroFactions will refuse to
   load against an older Core.
 - Java 25 for Minecraft 26.x; Java 21 for Minecraft 1.21.x.
