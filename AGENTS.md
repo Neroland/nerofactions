@@ -7,7 +7,7 @@
 ## The mod
 
 - **NeroFactions** is the reputation and allegiance mod built on Neroland Core. The source is
-  **0.12.0**, with seven factions, a Registry, a daily Contract Board, outposts,
+  **0.12.1**, with seven factions, a Registry, a daily Contract Board, outposts,
   equipment sets, seven signature machines and a requester-scoped schema 2 link module.
   The changelog lists the deferred signature features.
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
