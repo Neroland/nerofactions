@@ -61,7 +61,6 @@ public final class ForgeFactionsClient {
         //?}
     }
     //? if >=26.4 {
-
     /*private static <T extends net.minecraft.world.entity.Entity> void entityRenderer(
             net.minecraft.world.entity.EntityType<? extends T> type,
             net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
