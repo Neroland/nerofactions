@@ -26,7 +26,7 @@ NeroFactions is the **reputation & factions** mod of the Neroland ecosystem — 
 
 Factions are **datapack objects** — thresholds, rewards, enemies and trade specialities are all data, so packs can rebalance, re-theme or add factions without forking.
 
-## What ships in 0.7.0-beta.1
+## What's in NeroFactions
 
 - ⚖️ **A real reputation economy** — standing is earned through weighted, daily-capped sources (quests, contracts, combat, trading), **bleeds to your faction's enemies** as you climb, and **decays** after you leave. Every knob is server config.
 - 📋 **Contract Board** — three daily contracts per faction from a pool of 42 (deliver, defeat, craft and visit objectives), capped standing rewards, credits when an economy is installed, and one daily reroll token. Fully datapack-driven.
