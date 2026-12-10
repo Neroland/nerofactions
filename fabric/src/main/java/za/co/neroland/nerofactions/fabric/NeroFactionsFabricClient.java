@@ -43,7 +43,6 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
                 FactionsNetwork.clearClientCaches());
     }
     //? if >=26.4 {
-
     /*// 26.4 keeps entity renderers and menu screens in client registries; Fabric leaves them open until
     // mod initialisation ends.
     private static <T extends net.minecraft.world.entity.Entity> void entityRenderer(
