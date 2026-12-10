@@ -1,6 +1,6 @@
-[![NeroLink App — Beta](https://img.shields.io/badge/NeroLink_App-Now_in_Beta-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/#beta) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
+[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
 
-> 📱 **NeroLink App Beta — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Join the beta at nerolandmc.net →](https://nerolandmc.net/nerolink/#beta)**
+> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
 >
 > 🌌 **Explore the Neroland ecosystem.** See how NeroFactions fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroFactions on the website](https://nerolandmc.net/mods/nerofactions/)
 
@@ -26,7 +26,7 @@ NeroFactions is the **reputation & factions** mod of the Neroland ecosystem — 
 
 Factions are **datapack objects** — thresholds, rewards, enemies and trade specialities are all data, so packs can rebalance, re-theme or add factions without forking.
 
-## What ships in 0.7.0-beta.1
+## What's in NeroFactions
 
 - ⚖️ **A real reputation economy** — standing is earned through weighted, daily-capped sources (quests, contracts, combat, trading), **bleeds to your faction's enemies** as you climb, and **decays** after you leave. Every knob is server config.
 - 📋 **Contract Board** — three daily contracts per faction from a pool of 42 (deliver, defeat, craft and visit objectives), capped standing rewards, credits when an economy is installed, and one daily reroll token. Fully datapack-driven.

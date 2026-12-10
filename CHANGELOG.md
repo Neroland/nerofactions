@@ -21,6 +21,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Dependencies: Neroland Core 1.32.0, NeroSpace 2.14.0, NeroEconomy 0.12.0.
+- Store page: drop the out-of-date alpha and beta labels.
+- Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 
 ## [0.12.1] - 2026-12-10
 
