@@ -1,0 +1,126 @@
+{
+  "prefix": "nerofactions",
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
+  "setup": [
+    "time set noon",
+    "fill -28 199 -10 27 199 12 minecraft:polished_deepslate",
+    "fill -28 199 2 27 199 2 minecraft:smooth_quartz",
+    "fill -28 199 8 27 199 8 minecraft:smooth_quartz",
+    "fill -28 200 9 27 205 9 minecraft:deepslate_tiles",
+    "fill -28 203 9 27 203 9 minecraft:sea_lantern",
+    "fill -21 199 3 20 202 7 minecraft:air",
+    "wait 10",
+    "nerofactions gallery -21 199 3",
+    "wait 40"
+  ],
+  "shots": [
+    {
+      "slug": "seven_factions",
+      "camera": [
+        0.0,
+        203.0,
+        -1.5
+      ],
+      "yaw": 0.0,
+      "pitch": 26.0
+    },
+    {
+      "slug": "colonists_and_miner_union",
+      "camera": [
+        -15.0,
+        200.0,
+        1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "corporation_and_salvagers",
+      "camera": [
+        -3.0,
+        200.0,
+        1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "space_guild_and_terraformers",
+      "camera": [
+        9.0,
+        200.0,
+        1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "void_cult_booth",
+      "camera": [
+        18.0,
+        200.0,
+        2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 10.0
+    },
+    {
+      "slug": "faction_registry_screen",
+      "commands": [
+        "time set noon",
+        "nerofactions join nerofactions:space_guild",
+        "wait 5"
+      ],
+      "camera": [
+        3.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        3,
+        200,
+        6
+      ]
+    },
+    {
+      "slug": "contract_board_screen",
+      "camera": [
+        4.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        4,
+        200,
+        6
+      ]
+    },
+    {
+      "slug": "trade_terminal_screen",
+      "camera": [
+        5.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        5,
+        200,
+        6
+      ]
+    }
+  ]
+}
