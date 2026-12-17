@@ -7,7 +7,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.12.4] - 2026-12-17
+## [0.12.5] - 2026-12-17
 
 ### Added
 
@@ -17,6 +17,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Builds against Neroland Core 1.35.2, NeroEconomy 0.13.2, Nerospace 2.19.3. Neroland Core 1.35.2 or newer is now required.
+
+## [0.12.4] - 2026-12-17
+
+### Fixed
+
+- Forge 1.21 and newer: faction gear effects, the crafting and salvage hooks and the gear tooltips did not work. Forge reads mixin configs only from the jar manifest, which did not name them, so these mixins never ran there. The jar now lists them (Neroland convention plugins 0.6.0).
+
+### Changed
+
+- Dependencies: Neroland Core 1.35.2, Nerospace 2.19.3, NeroEconomy 0.13.2.
 
 ## [0.12.3] - 2026-12-14
 
