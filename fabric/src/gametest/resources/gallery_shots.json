@@ -1,7 +1,16 @@
 {
   "prefix": "nerofactions",
-  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 0.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
   "setup": [
+    "time set noon",
     "fill -28 199 -10 27 199 12 minecraft:polished_deepslate",
     "fill -28 199 2 27 199 2 minecraft:smooth_quartz",
     "fill -28 199 8 27 199 8 minecraft:smooth_quartz",
@@ -13,15 +22,105 @@
     "wait 40"
   ],
   "shots": [
-    { "slug": "seven_factions", "camera": [16.0, 203.5, -8.0], "yaw": 31.6, "pitch": 15.0 },
-    { "slug": "colonists_and_miner_union", "camera": [-15.0, 201.0, -3.0], "yaw": 0.0, "pitch": 12.0 },
-    { "slug": "corporation_and_salvagers", "camera": [-3.0, 201.0, -3.0], "yaw": 0.0, "pitch": 12.0 },
-    { "slug": "space_guild_booth", "camera": [6.0, 200.4, 0.0], "yaw": 0.0, "pitch": 11.0 },
-    { "slug": "terraformers_and_void_cult_night", "commands": ["time set midnight"],
-      "camera": [25.0, 203.0, -3.0], "yaw": 51.3, "pitch": 16.6, "settleTicks": 80 },
-    { "slug": "faction_registry_screen",
-      "commands": ["time set noon", "nerofactions join nerofactions:space_guild", "wait 5"],
-      "camera": [3.5, 200.0, 3.0], "yaw": 0.0, "pitch": 17.0, "open": [3, 200, 6] },
-    { "slug": "contract_board_screen", "camera": [4.5, 200.0, 3.0], "yaw": 0.0, "pitch": 17.0, "open": [4, 200, 6] }
+    {
+      "slug": "seven_factions",
+      "camera": [
+        0.0,
+        203.0,
+        -1.5
+      ],
+      "yaw": 0.0,
+      "pitch": 26.0
+    },
+    {
+      "slug": "colonists_and_miner_union",
+      "camera": [
+        -15.0,
+        200.0,
+        1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "corporation_and_salvagers",
+      "camera": [
+        -3.0,
+        200.0,
+        1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "space_guild_and_terraformers",
+      "camera": [
+        9.0,
+        200.0,
+        1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "void_cult_booth",
+      "camera": [
+        18.0,
+        200.0,
+        2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 10.0
+    },
+    {
+      "slug": "faction_registry_screen",
+      "commands": [
+        "time set noon",
+        "nerofactions join nerofactions:space_guild",
+        "wait 5"
+      ],
+      "camera": [
+        3.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        3,
+        200,
+        6
+      ]
+    },
+    {
+      "slug": "contract_board_screen",
+      "camera": [
+        4.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        4,
+        200,
+        6
+      ]
+    },
+    {
+      "slug": "trade_terminal_screen",
+      "camera": [
+        5.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        5,
+        200,
+        6
+      ]
+    }
   ]
 }
