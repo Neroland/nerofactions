@@ -11,8 +11,8 @@
   equipment sets, seven signature machines and a requester-scoped schema 2 link module.
   The changelog lists the deferred signature features.
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
-- Core pin: **1.30.0**. Targets Minecraft **1.20 through 26.4** (`mc_versions`), across Fabric, Forge (all but
-  1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (57 cells). The development
+- Core pin: **1.30.0**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
+  1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (60 cells). The development
   and runtime acceptance target is 26.3. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
 
 ## Working rules
