@@ -16,7 +16,7 @@
   machine or the gallery helpers, check it with `:fabric:26.4.1:captureDemo` (shots in `demo_shots.json`, images in
   `art/demo/`).
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
-- Core pin: **1.37.2**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
+- Core pin: **1.37.3**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
   1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (60 cells). The development
   and runtime acceptance target is 26.4.1. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
 
