@@ -51,11 +51,11 @@ public final class DeconstructorBlock extends BaseEntityBlock {
     }
 
     //? if <26.3 {
-    @Override
+    /*@Override
     protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
         return net.minecraft.world.level.block.RenderShape.MODEL;
     }
-    //?}
+    *///?}
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -156,10 +156,10 @@ public final class DeconstructorBlock extends BaseEntityBlock {
         input.shrink(plan.batch());
         for (ItemStack product : products) {
             //? if >=26.3 {
-            /*player.getInventory().placeItemBackInInventory(product, net.minecraft.util.Prediction.SERVER_ONLY);
-            *///?} else {
-            player.getInventory().placeItemBackInInventory(product);
-            //?}
+            player.getInventory().placeItemBackInInventory(product, net.minecraft.util.Prediction.SERVER_ONLY);
+            //?} else {
+            /*player.getInventory().placeItemBackInInventory(product);
+            *///?}
         }
         message(player, "recovered");
     }

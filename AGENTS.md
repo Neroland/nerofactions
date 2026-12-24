@@ -13,7 +13,7 @@
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
 - Core pin: **1.37.1**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
   1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (60 cells). The development
-  and runtime acceptance target is 26.3. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
+  and runtime acceptance target is 26.4.1. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
 
 ## Working rules
 
@@ -48,7 +48,7 @@
 - Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.2:build` or selected 26.x cells:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build :forge:26.2:build :forge:26.3:build
   :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build`.
-- Static analysis: `./gradlew :fabric:26.2:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- Static analysis: `./gradlew :fabric:26.4.1:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)
   on the developer's machine.

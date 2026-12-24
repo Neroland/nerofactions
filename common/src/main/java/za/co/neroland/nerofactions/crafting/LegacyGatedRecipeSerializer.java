@@ -36,7 +36,7 @@ public final class LegacyGatedRecipeSerializer implements RecipeSerializer<Gated
     @Override
     public GatedRecipe fromNetwork(FriendlyByteBuf buf) {
     //?} else {
-    @Override
+    /^@Override
     public GatedRecipe fromJson(Identifier id, JsonObject json) {
         CraftingRecipe wrapped = crafting(RecipeManager.fromJson(id, GsonHelper.getAsJsonObject(json, "recipe")));
         Identifier faction = Identifier.parse(GsonHelper.getAsString(json, "faction"));
@@ -49,7 +49,7 @@ public final class LegacyGatedRecipeSerializer implements RecipeSerializer<Gated
 
     @Override
     public GatedRecipe fromNetwork(Identifier id, FriendlyByteBuf buf) {
-    //?}
+    ^///?}
         Identifier type = buf.readResourceLocation();
         RecipeSerializer<?> nested = BuiltInRegistries.RECIPE_SERIALIZER.getOptional(type)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown recipe serializer " + type));
@@ -59,16 +59,16 @@ public final class LegacyGatedRecipeSerializer implements RecipeSerializer<Gated
         //? if >=1.20.2 {
         CraftingRecipe wrapped = crafting(nested.fromNetwork(buf));
         //?} else {
-        CraftingRecipe wrapped = crafting(nested.fromNetwork(id, buf));
-        //?}
+        /^CraftingRecipe wrapped = crafting(nested.fromNetwork(id, buf));
+        ^///?}
         Identifier faction = buf.readResourceLocation();
         FactionTier tier = buf.readEnum(FactionTier.class);
         Optional<Identifier> coreGate = buf.readBoolean() ? Optional.of(buf.readResourceLocation()) : Optional.empty();
         //? if >=1.20.2 {
         return new GatedRecipe(serializer, wrapped, faction, tier, coreGate);
         //?} else {
-        return new GatedRecipe(serializer, wrapped, faction, tier, coreGate, id);
-        //?}
+        /^return new GatedRecipe(serializer, wrapped, faction, tier, coreGate, id);
+        ^///?}
     }
 
     @Override

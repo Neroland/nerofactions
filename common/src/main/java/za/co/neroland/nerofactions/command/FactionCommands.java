@@ -698,10 +698,10 @@ public final class FactionCommands {
         }
         // Charged: deliver (vanilla give behaviour — fill the inventory, drop the remainder).
         //? if >=26.3 {
-        /*player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
-        *///?} else {
-        player.getInventory().placeItemBackInInventory(stack);
-        //?}
+        player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
+        //?} else {
+        /*player.getInventory().placeItemBackInInventory(stack);
+        *///?}
         int base = NeroFactionsConfig.TRADE_AWARD_BASE.get();
         if (base > 0) {
             ReputationSources.award(server, player.getUUID(), faction.id(), ReputationSources.Source.TRADE, base);

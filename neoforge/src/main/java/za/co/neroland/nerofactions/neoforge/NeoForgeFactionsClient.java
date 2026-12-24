@@ -2,8 +2,8 @@ package za.co.neroland.nerofactions.neoforge;
 
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 import net.neoforged.neoforge.common.NeoForge;
 import za.co.neroland.nerofactions.network.FactionsNetwork;
 import za.co.neroland.nerofactions.client.OutpostRenderers;
@@ -15,22 +15,22 @@ public final class NeoForgeFactionsClient {
 
     public static void init(net.neoforged.bus.api.IEventBus modBus) {
         //? if >=26.4 {
-        /*// 26.4 keeps entity renderers and menu screens in client registries, filled through RegisterEvent.
+        // 26.4 keeps entity renderers and menu screens in client registries, filled through RegisterEvent.
         modBus.addListener(NeoForgeFactionsClient::onRegisterClient);
-        *///?} else {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+        //?} else {
+        /*modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
             event.registerEntityRenderer(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
         });
-        //?}
+        *///?}
         //? if >=1.20.4 && <26.4 {
-        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) ->
+        /*modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) ->
                 event.register(za.co.neroland.nerofactions.registry.NeroFactionsMenus.CONTRACT_BOARD.get(),
                         za.co.neroland.nerofactions.client.ContractBoardScreen::new));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) ->
                 event.register(za.co.neroland.nerofactions.registry.NeroFactionsMenus.REGISTRY.get(),
                         za.co.neroland.nerofactions.client.RegistryScreen::new));
-        //?} else if <1.20.4 {
+        *///?} else if <1.20.4 {
         /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: screens go through vanilla MenuScreens in client setup.
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             net.minecraft.client.gui.screens.MenuScreens.register(
@@ -45,7 +45,7 @@ public final class NeoForgeFactionsClient {
                 FactionsNetwork.clearClientCaches());
     }
     //? if >=26.4 {
-    /*private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
+    private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, helper -> {
             entityRenderer(helper, NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
             entityRenderer(helper, NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
@@ -74,5 +74,5 @@ public final class NeoForgeFactionsClient {
                     net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?}
+    //?}
 }
