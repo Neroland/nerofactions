@@ -91,10 +91,10 @@ public final class SalvageScanner extends Item {
                 if (chunk == null) continue;
                 for (var entry : chunk.getAllStarts().entrySet()) {
                     //? if >=26.4 {
-                    /*if (entry.getValue().getPieces().isEmpty() || !targets.contains(entry.getKey())) continue;
-                    *///?} else {
-                    if (!entry.getValue().isValid() || !targets.contains(entry.getKey())) continue;
-                    //?}
+                    if (entry.getValue().getPieces().isEmpty() || !targets.contains(entry.getKey())) continue;
+                    //?} else {
+                    /*if (!entry.getValue().isValid() || !targets.contains(entry.getKey())) continue;
+                    *///?}
                     var target = entry.getValue().getBoundingBox().getCenter();
                     long dx = (long) target.getX() - origin.getX();
                     long dz = (long) target.getZ() - origin.getZ();

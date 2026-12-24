@@ -189,10 +189,10 @@ final class FactionGallery {
 
     private static void protect(Entity entity) {
         //? if >=26.3 {
-        /*entity.setPermanentlyInvulnerable(true);
-        *///?} else {
-        entity.setInvulnerable(true);
-        //?}
+        entity.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*entity.setInvulnerable(true);
+        *///?}
     }
 
     private static List<BlockPos> displayBlocks(BlockPos origin) {

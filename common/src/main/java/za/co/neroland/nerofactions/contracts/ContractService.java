@@ -185,10 +185,10 @@ public final class ContractService {
         public void item(Identifier item, int count) {
             var stack = new ItemStack(BuiltInRegistries.ITEM.getValue(item), count);
             //? if >=26.3 {
-            /*player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
-            *///?} else {
-            player.getInventory().placeItemBackInInventory(stack);
-            //?}
+            player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
+            //?} else {
+            /*player.getInventory().placeItemBackInInventory(stack);
+            *///?}
         }
 
         @Override
@@ -287,12 +287,12 @@ public final class ContractService {
             advanceMatching(ContractState.get(server), player.getUUID(), visible, "visit_structure", target -> {
                 Identifier tag = target.startsWith("#") ? Identifier.tryParse(target.substring(1)) : null;
                 //? if >=26.4 {
-                /*return tag != null && level.structureManager().getStructureWithPieceAt(pos,
-                        TagKey.create(Registries.STRUCTURE, tag)) != null;
-                *///?} else {
                 return tag != null && level.structureManager().getStructureWithPieceAt(pos,
+                        TagKey.create(Registries.STRUCTURE, tag)) != null;
+                //?} else {
+                /*return tag != null && level.structureManager().getStructureWithPieceAt(pos,
                         TagKey.create(Registries.STRUCTURE, tag)).isValid();
-                //?}
+                *///?}
             }, Integer.MAX_VALUE);
         }
     }

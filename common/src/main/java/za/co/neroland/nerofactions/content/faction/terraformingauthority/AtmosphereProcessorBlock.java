@@ -57,10 +57,10 @@ public final class AtmosphereProcessorBlock extends BaseEntityBlock {
     protected MapCodec<AtmosphereProcessorBlock> codec() { return CODEC; }
 
     //? if <26.3 {
-    @Override protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+    /*@Override protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
         return net.minecraft.world.level.block.RenderShape.MODEL;
     }
-    //?}
+    *///?}
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new Processor(pos, state); }
 

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Group;
 import za.co.neroland.nerofactions.content.faction.GearSetBonuses;
 
-//? if >=1.21.4 {
+//? if >=1.21.2 {
 import java.util.function.Consumer;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 //?} else {
@@ -24,7 +24,7 @@ abstract class FactionGearWearMixin {
             "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V";
 
     // Forwarding overloads don't call the damage calculation. Exactly one hook should match.
-    //? if >=1.21.4 {
+    //? if >=1.21.2 {
     @Group(name = "nerofactions$salvageWear", min = 1, max = 1)
     @ModifyArg(method = LIVING_WEAR, at = @At(value = "INVOKE", target =
             "Lnet/minecraft/world/item/ItemStack;processDurabilityChange(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)I"),
