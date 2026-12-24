@@ -11,8 +11,8 @@ public final class ForgeFactionsClient {
     }
 
     public static void init(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext context) {
-        //? if >=26.4 {
         // 26.4: no renderer register event; renderers go into the client registry in client setup.
+        //? if >=26.4 {
         //?} else if >=1.21.9 {
         /*EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeFactionsClient::renderers);
         *///?} else if >=1.21.6 {
