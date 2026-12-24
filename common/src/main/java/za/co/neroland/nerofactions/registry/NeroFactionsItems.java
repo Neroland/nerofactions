@@ -2,6 +2,7 @@ package za.co.neroland.nerofactions.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -208,17 +209,17 @@ public final class NeroFactionsItems {
         *///?}
     }
 
-    /** Every NeroFactions item, in display order, for {@link NeroFactionsCreativeTab}. */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> contents = new ArrayList<>(List.of(TRADE_TERMINAL.get(),
-                FACTION_REGISTRY.get(), CONTRACT_BOARD.get(), QUOTA_BOARD.get(), UNION_BREAKER.get(),
-                VOID_ALTAR.get(), RIFT_BLADE.get(), NAVIGATION_BEACON.get(), GUILD_GRAPPLE.get(),
-                DECONSTRUCTOR.get(), COMMUNITY_WORKBENCH.get(), ATMOSPHERE_PROCESSOR.get(), CORPORATE_TERMINAL.get(),
-                EXECUTIVE_STAMP.get(), CORPORATE_WRIT.get(), SALVAGE_SCANNER.get(), SURVEY_SPADE.get(), SETTLER_MULTITOOL.get()));
+    /** Every NeroFactions item, in display order, for {@link NeroFactionsCreativeTab}, which resolves each one. */
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        List<Supplier<? extends ItemLike>> contents = new ArrayList<>(List.<Supplier<? extends ItemLike>>of(TRADE_TERMINAL::get,
+                FACTION_REGISTRY::get, CONTRACT_BOARD::get, QUOTA_BOARD::get, UNION_BREAKER::get,
+                VOID_ALTAR::get, RIFT_BLADE::get, NAVIGATION_BEACON::get, GUILD_GRAPPLE::get,
+                DECONSTRUCTOR::get, COMMUNITY_WORKBENCH::get, ATMOSPHERE_PROCESSOR::get, CORPORATE_TERMINAL::get,
+                EXECUTIVE_STAMP::get, CORPORATE_WRIT::get, SALVAGE_SCANNER::get, SURVEY_SPADE::get, SETTLER_MULTITOOL::get));
         for (FactionArmor set : FactionArmor.values()) {
-            armorPieces(set).forEach(piece -> contents.add(piece.get()));
+            armorPieces(set).forEach(piece -> contents.add(piece::get));
         }
-        COSMETICS.forEach(item -> contents.add(item.get()));
+        COSMETICS.forEach(item -> contents.add(item::get));
         return List.copyOf(contents);
     }
 }

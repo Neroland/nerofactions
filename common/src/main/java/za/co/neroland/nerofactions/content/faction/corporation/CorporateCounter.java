@@ -131,10 +131,10 @@ public final class CorporateCounter {
 
     private static void give(ServerPlayer player, ItemStack stack) {
         //? if >=26.3 {
-        /*player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
-        *///?} else {
-        player.getInventory().placeItemBackInInventory(stack);
-        //?}
+        player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
+        //?} else {
+        /*player.getInventory().placeItemBackInInventory(stack);
+        *///?}
     }
 
     private static void message(ServerPlayer player, String code, Object... args) {

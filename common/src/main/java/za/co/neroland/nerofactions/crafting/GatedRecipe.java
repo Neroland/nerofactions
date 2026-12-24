@@ -83,10 +83,10 @@ import za.co.neroland.nerolandcore.reputation.ReputationApi;
 public final class GatedRecipe implements CraftingRecipe {
 
     //? if >=26.3 {
-    /*private static final Codec<CraftingRecipe> WRAPPED_CODEC = Recipe.DIRECT_CODEC.comapFlatMap(
-    *///?} else if >=1.20.5 {
-    private static final Codec<CraftingRecipe> WRAPPED_CODEC = Recipe.CODEC.comapFlatMap(
-    //?} else if >=1.20.2 {
+    private static final Codec<CraftingRecipe> WRAPPED_CODEC = Recipe.DIRECT_CODEC.comapFlatMap(
+    //?} else if >=1.20.5 {
+    /*private static final Codec<CraftingRecipe> WRAPPED_CODEC = Recipe.CODEC.comapFlatMap(
+    *///?} else if >=1.20.2 {
     /*private static final Codec<CraftingRecipe> WRAPPED_CODEC =
             net.minecraft.core.registries.BuiltInRegistries.RECIPE_SERIALIZER.byNameCodec()
                     .<Recipe<?>>dispatch(Recipe::getSerializer, RecipeSerializer::codec).comapFlatMap(

@@ -128,10 +128,10 @@ public interface OutpostMapSource {
                                 ChunkPos.getZ(ref));
                         StructureStart start = startChunk == null ? null : startChunk.getStartForStructure(outpost);
                         //? if >=26.4 {
-                        /*if (start == null || start.getPieces().isEmpty()) {
-                        *///?} else {
-                        if (start == null || !start.isValid()) {
-                        //?}
+                        if (start == null || start.getPieces().isEmpty()) {
+                        //?} else {
+                        /*if (start == null || !start.isValid()) {
+                        *///?}
                             continue;
                         }
                         BoundingBox box = start.getBoundingBox();

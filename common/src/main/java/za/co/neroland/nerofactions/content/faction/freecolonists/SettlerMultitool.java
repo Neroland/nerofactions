@@ -52,11 +52,11 @@ public final class SettlerMultitool extends Item {
         var tool = item(Head.forUse(member, user != null && user.isShiftKeyDown(),
                 state.is(BlockTags.MINEABLE_WITH_AXE), state.is(BlockTags.MINEABLE_WITH_HOE)));
         //? if >=26.3 {
-        /*var transformer = tool.getDefaultInstance().get(net.minecraft.core.component.DataComponents.BLOCK_TRANSFORMER);
+        var transformer = tool.getDefaultInstance().get(net.minecraft.core.component.DataComponents.BLOCK_TRANSFORMER);
         return transformer == null ? InteractionResult.PASS : transformer.value().transformBlock(context);
-        *///?} else {
-        return tool.useOn(context);
-        //?}
+        //?} else {
+        /*return tool.useOn(context);
+        *///?}
     }
 
     private static Item head(BlockState state) {

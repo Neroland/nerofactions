@@ -80,12 +80,12 @@ public final class ContractBoardScreen extends FactionsScreenBase<ContractBoardM
         var rows = rows();
         for (int i = 0; i < actions.length; i++) {
             //? if >=26.4 {
-            /*actions[i].setVisible(i < rows.size());
+            actions[i].setVisible(i < rows.size());
             rerolls[i].setVisible(i < rows.size());
-            *///?} else {
-            actions[i].visible = i < rows.size();
+            //?} else {
+            /*actions[i].visible = i < rows.size();
             rerolls[i].visible = i < rows.size();
-            //?}
+            *///?}
             if (i >= rows.size()) continue;
             var row = rows.get(i);
             actions[i].setMessage(Component.translatable(row.claimed() ? "gui.nerofactions.contract.claimed"

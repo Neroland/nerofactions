@@ -116,10 +116,10 @@ public final class QuestHooks {
             }
             ItemStack banner = FactionBanners.build(server.registryAccess(), faction);
             //? if >=26.3 {
-            /*player.getInventory().placeItemBackInInventory(banner, net.minecraft.util.Prediction.SERVER_ONLY);
-            *///?} else {
-            player.getInventory().placeItemBackInInventory(banner);
-            //?}
+            player.getInventory().placeItemBackInInventory(banner, net.minecraft.util.Prediction.SERVER_ONLY);
+            //?} else {
+            /*player.getInventory().placeItemBackInInventory(banner);
+            *///?}
             ProgressionGates.close(player, BANNER_PATTERN);
         } catch (RuntimeException failure) {
             // Hook id only — never the player (POPIA/GDPR).

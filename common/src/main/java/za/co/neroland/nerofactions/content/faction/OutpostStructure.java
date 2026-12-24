@@ -75,10 +75,10 @@ public final class OutpostStructure extends Structure {
             }
             var start = at(level, player.blockPosition());
             //? if >=26.4 {
-            /*if (start == null || !(start.getStructure() instanceof OutpostStructure outpost)) {
-            *///?} else {
-            if (!start.isValid() || !(start.getStructure() instanceof OutpostStructure outpost)) {
-            //?}
+            if (start == null || !(start.getStructure() instanceof OutpostStructure outpost)) {
+            //?} else {
+            /*if (!start.isValid() || !(start.getStructure() instanceof OutpostStructure outpost)) {
+            *///?}
                 continue;
             }
             var visits = OutpostVisits.get(server);

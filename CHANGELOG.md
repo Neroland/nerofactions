@@ -7,6 +7,24 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-24
+
+### Added
+
+- An exhibit in Neroland Core's **Nero Mods Demo** world (Singleplayer, then Nero Mods Demo), on Minecraft 26.3 and
+  newer: a booth for each of the seven factions, a Faction Registry and Contract Board to try, the faction tools and a
+  Space Guild outpost with a working Trade Terminal.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroFactions.
+
 ## [0.13.0] - 2026-12-20
 
 ### Added

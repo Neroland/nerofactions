@@ -3,8 +3,8 @@ package za.co.neroland.nerofactions.fabric;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 //? if <26.4 {
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-//?}
+/*import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+*///?}
 
 import za.co.neroland.nerofactions.NeroFactionsCommon;
 import za.co.neroland.nerofactions.network.FactionsNetwork;
@@ -20,14 +20,14 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
         // Clientbound receivers (client-only API) — registered here, off the dedicated server.
         FabricFactionsNetwork.registerClient();
         //? if >=26.4 {
-        /*entityRenderer(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
+        entityRenderer(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
         entityRenderer(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
         menuScreen(za.co.neroland.nerofactions.registry.NeroFactionsMenus.CONTRACT_BOARD.get(),
                 za.co.neroland.nerofactions.client.ContractBoardScreen::new);
         menuScreen(za.co.neroland.nerofactions.registry.NeroFactionsMenus.REGISTRY.get(),
                 za.co.neroland.nerofactions.client.RegistryScreen::new);
-        *///?} else {
-        EntityRendererRegistry.register(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
+        //?} else {
+        /*EntityRendererRegistry.register(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
         EntityRendererRegistry.register(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.nerofactions.registry.NeroFactionsMenus.CONTRACT_BOARD.get(),
@@ -35,7 +35,7 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.nerofactions.registry.NeroFactionsMenus.REGISTRY.get(),
                 za.co.neroland.nerofactions.client.RegistryScreen::new);
-        //?}
+        *///?}
 
         // Drop any synced mirror caches on leaving a world/server, so one session's faction state
         // can never be shown in the next (or on a server that does not run NeroFactions).
@@ -43,7 +43,7 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
                 FactionsNetwork.clearClientCaches());
     }
     //? if >=26.4 {
-    /*// 26.4 keeps entity renderers and menu screens in client registries; Fabric leaves them open until
+    // 26.4 keeps entity renderers and menu screens in client registries; Fabric leaves them open until
     // mod initialisation ends.
     private static <T extends net.minecraft.world.entity.Entity> void entityRenderer(
             net.minecraft.world.entity.EntityType<? extends T> type,
@@ -66,5 +66,5 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
                         net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
                 constructor);
     }
-    *///?}
+    //?}
 }
