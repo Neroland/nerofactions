@@ -24,6 +24,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - The creative inventory no longer crashes when a Forge client joins a server without NeroFactions.
+- The banner inside every faction outpost hangs on the back wall instead of floating in a hole through it. Only newly generated outposts change.
 
 ## [0.13.1] - 2026-12-24
 

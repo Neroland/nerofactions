@@ -183,8 +183,7 @@ public final class NeroFactionsDemoModule implements DemoModule {
         StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(true)
                 .setBoundingBox(BoundingBox.fromCorners(corner.above(), corner.offset(14, 7, 12)));
         template.get().placeInWorld(ctx.level(), corner, corner, settings, ctx.level().getRandom(), 2);
-        // The template sets its banner into the wall with nothing behind it, so close the wall and hang one on it.
-        ctx.set(corner.offset(7, 5, 11), state("polished_deepslate"));
+        // The banner's patterns come from the faction's definition, so the exhibit hangs its own over the template's.
         var definition = FactionDefinitions.factionsForServer(ctx.server())
                 .get(OutpostFaction.SPACE_GUILD.factionId());
         if (definition != null) {

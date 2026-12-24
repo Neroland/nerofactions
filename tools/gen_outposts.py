@@ -96,7 +96,7 @@ def template(faction, floor, wall, accent, dye):
             tag(8, "color", nbt_string("white")),
         )])),
     )
-    put(7, 5, 11, dye + "_wall_banner", (("facing", "north"),), banner)
+    put(7, 5, 10, dye + "_wall_banner", (("facing", "north"),), banner)
 
     states = {}
     palette = []
