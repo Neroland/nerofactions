@@ -22,6 +22,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   26.2-65.1.10, 26.3-66.1.13 and 26.4.1-68.0.2, Fabric API 0.170.0 for 26.3 and 0.170.1 for 26.4.1, NeroEconomy
   0.14.0 and Nerospace 2.21.0.
 - Crash report tags `dist` and `runtime` are now named `mc_side` and `build`.
+- Rewritten store page description: shorter, current, with a first-hour guide.
 
 ## [0.13.0] - 2026-12-20
 
