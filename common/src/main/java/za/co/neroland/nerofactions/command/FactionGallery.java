@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +28,7 @@ import za.co.neroland.nerofactions.platform.VersionCompat;
 import za.co.neroland.nerofactions.registry.NeroFactionsBlocks;
 import za.co.neroland.nerofactions.registry.NeroFactionsEntities;
 
-final class FactionGallery {
+public final class FactionGallery {
     private static final String DISPLAY = "nerofactions.gallery";
     private static final String MARKER = "nerofactions.gallery.origin";
     private static final int WIDTH = 42;
@@ -80,36 +81,8 @@ final class FactionGallery {
             level.setBlockAndUpdate(booth.offset(1, 0, 3), NeroFactionsBlocks.CONTRACT_BOARD.get().defaultBlockState());
             level.setBlockAndUpdate(booth.offset(2, 0, 3), NeroFactionsBlocks.TRADE_TERMINAL.get().defaultBlockState());
             ItemStack banner = FactionBanners.build(level.registryAccess(), definition);
-            if (banner.getItem() instanceof BlockItem bannerItem) {
-                BlockPos bannerPos = booth.offset(3, 0, 3);
-                level.setBlockAndUpdate(bannerPos, bannerItem.getBlock().defaultBlockState());
-                var bannerEntity = level.getBlockEntity(bannerPos);
-                if (bannerEntity != null) {
-                    //? if >=1.20.5 {
-                    bannerEntity.applyComponentsFromItemStack(banner);
-                    //?} else {
-                    /*var tag = bannerEntity.getUpdateTag();
-                    var patterns = banner.getTagElement("BlockEntityTag");
-                    if (patterns != null && patterns.contains("Patterns")) {
-                        tag.put("Patterns", patterns.get("Patterns").copy());
-                    }
-                    tag.putString("CustomName", Component.Serializer.toJson(banner.getHoverName()));
-                    bannerEntity.load(tag);
-                    *///?}
-                    bannerEntity.setChanged();
-                    level.sendBlockUpdated(bannerPos, level.getBlockState(bannerPos), level.getBlockState(bannerPos), 3);
-                }
-            }
-            var machine = switch (faction) {
-                case MINER_UNION -> NeroFactionsBlocks.QUOTA_BOARD.get();
-                case SPACE_GUILD -> NeroFactionsBlocks.NAVIGATION_BEACON.get();
-                case VOID_CULT -> NeroFactionsBlocks.VOID_ALTAR.get();
-                case SALVAGERS -> NeroFactionsBlocks.DECONSTRUCTOR.get();
-                case FREE_COLONISTS -> NeroFactionsBlocks.COMMUNITY_WORKBENCH.get();
-                case TERRAFORMING_AUTHORITY -> NeroFactionsBlocks.ATMOSPHERE_PROCESSOR.get();
-                case NERO_CORPORATION -> NeroFactionsBlocks.CORPORATE_TERMINAL.get();
-                default -> null;
-            };
+            placeBanner(level, booth.offset(3, 0, 3), banner);
+            var machine = machine(faction);
             if (machine != null) level.setBlockAndUpdate(booth.offset(4, 0, 3), machine.defaultBlockState());
             addResident(level, booth.offset(1, 0, 1), faction, true);
             addResident(level, booth.offset(3, 0, 1), faction, false);
@@ -123,7 +96,69 @@ final class FactionGallery {
         return 1;
     }
 
-    private static void addResident(ServerLevel level, BlockPos pos, OutpostFaction faction, boolean envoy) {
+    /** The signature machine of {@code faction}, or {@code null} for no faction. */
+    public static net.minecraft.world.level.block.Block machine(OutpostFaction faction) {
+        return switch (faction) {
+            case MINER_UNION -> NeroFactionsBlocks.QUOTA_BOARD.get();
+            case SPACE_GUILD -> NeroFactionsBlocks.NAVIGATION_BEACON.get();
+            case VOID_CULT -> NeroFactionsBlocks.VOID_ALTAR.get();
+            case SALVAGERS -> NeroFactionsBlocks.DECONSTRUCTOR.get();
+            case FREE_COLONISTS -> NeroFactionsBlocks.COMMUNITY_WORKBENCH.get();
+            case TERRAFORMING_AUTHORITY -> NeroFactionsBlocks.ATMOSPHERE_PROCESSOR.get();
+            case NERO_CORPORATION -> NeroFactionsBlocks.CORPORATE_TERMINAL.get();
+            default -> null;
+        };
+    }
+
+    /** Stands a faction banner at {@code bannerPos}, facing south, with the patterns and name of the item. */
+    public static void placeBanner(ServerLevel level, BlockPos bannerPos, ItemStack banner) {
+        if (banner.getItem() instanceof BlockItem bannerItem) {
+            placeBanner(level, bannerPos, bannerItem.getBlock().defaultBlockState(), banner);
+        }
+    }
+
+    /** Places {@code state}, a standing or wall banner, with the patterns and name of the item. */
+    public static void placeBanner(ServerLevel level, BlockPos bannerPos,
+            net.minecraft.world.level.block.state.BlockState state, ItemStack banner) {
+        level.setBlockAndUpdate(bannerPos, state);
+        var bannerEntity = level.getBlockEntity(bannerPos);
+        if (bannerEntity != null) {
+            //? if >=1.20.5 {
+            bannerEntity.applyComponentsFromItemStack(banner);
+            //?} else {
+            /*var tag = bannerEntity.getUpdateTag();
+            var patterns = banner.getTagElement("BlockEntityTag");
+            if (patterns != null && patterns.contains("Patterns")) {
+                tag.put("Patterns", patterns.get("Patterns").copy());
+            }
+            tag.putString("CustomName", Component.Serializer.toJson(banner.getHoverName()));
+            bannerEntity.load(tag);
+            *///?}
+            bannerEntity.setChanged();
+            level.sendBlockUpdated(bannerPos, level.getBlockState(bannerPos), level.getBlockState(bannerPos), 3);
+        }
+    }
+
+    /**
+     * Poses an Envoy or a Guard that stands still, facing {@code yaw}. Like the gallery's own, it is not bound to an
+     * outpost, cannot be hurt and never leaves its spot.
+     */
+    public static void poseResident(ServerLevel level, BlockPos pos, float yaw, OutpostFaction faction, boolean envoy) {
+        face(addResident(level, pos, faction, envoy), yaw);
+    }
+
+    /** Stands a full set of faction armour, facing {@code yaw}. */
+    public static void poseArmor(ServerLevel level, BlockPos pos, float yaw, FactionArmor set) {
+        face(addArmorStand(level, pos, set), yaw);
+    }
+
+    private static void face(LivingEntity entity, float yaw) {
+        entity.setYRot(yaw);
+        entity.setYBodyRot(yaw);
+        entity.setYHeadRot(yaw);
+    }
+
+    private static OutpostResident addResident(ServerLevel level, BlockPos pos, OutpostFaction faction, boolean envoy) {
         OutpostResident resident = envoy ? new za.co.neroland.nerofactions.content.faction.FactionEnvoy(NeroFactionsEntities.ENVOY.get(), level)
                 : new za.co.neroland.nerofactions.content.faction.FactionGuard(NeroFactionsEntities.GUARD.get(), level);
         resident.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
@@ -132,9 +167,10 @@ final class FactionGallery {
         protect(resident);
         resident.addTag(DISPLAY);
         level.addFreshEntity(resident);
+        return resident;
     }
 
-    private static void addArmorStand(ServerLevel level, BlockPos pos, FactionArmor set) {
+    private static ArmorStand addArmorStand(ServerLevel level, BlockPos pos, FactionArmor set) {
         var stand = new ArmorStand(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         stand.setYRot(180);
         protect(stand);
@@ -144,6 +180,7 @@ final class FactionGallery {
             stand.setItemSlot(slots.get(i), new ItemStack(set.pieces().get(i).get()));
         }
         level.addFreshEntity(stand);
+        return stand;
     }
 
     private static int clear(CommandSourceStack source, BlockPos origin) {

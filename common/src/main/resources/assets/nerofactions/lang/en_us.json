@@ -545,5 +545,17 @@
   "nerofactions.gui.gauge.standing.amount": "%s / %s standing (%s%% of this tier)",
   "nerofactions.gui.gauge.standing.next": "%s more to reach %s",
   "nerofactions.gui.gauge.standing.top": "Top tier reached: %s standing",
-  "nerofactions.gui.gauge.standing.hostile": "Hostile: its traders refuse you until your standing recovers"
+  "nerofactions.gui.gauge.standing.hostile": "Hostile: its traders refuse you until your standing recovers",
+  "demo.nerofactions.name": "NeroFactions",
+  "demo.nerofactions.guide.1": "Seven factions, and you choose a side",
+  "demo.nerofactions.guide.2": "Join one, take its contracts, earn standing",
+  "demo.nerofactions.guide.3": "Better standing opens gear, trades and recipes",
+  "demo.nerofactions.factions.title": "The seven factions",
+  "demo.nerofactions.factions.try": "Compare their banners, armour and machines",
+  "demo.nerofactions.join.title": "Join a faction",
+  "demo.nerofactions.join.try": "Open the Faction Registry and pick a side",
+  "demo.nerofactions.tools.title": "Faction tools",
+  "demo.nerofactions.tools.try": "One for each faction, for its Members",
+  "demo.nerofactions.outpost.title": "Space Guild outpost",
+  "demo.nerofactions.outpost.try": "Step inside and open the Trade Terminal"
 }

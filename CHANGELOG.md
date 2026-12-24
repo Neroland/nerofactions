@@ -7,6 +7,25 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-24
+
+### Added
+
+- An exhibit in Neroland Core's **Nero Mods Demo** world (Singleplayer, then Nero Mods Demo), on Minecraft 26.3 and
+  newer: a booth for each of the seven factions, a Faction Registry and Contract Board to try, the faction tools and a
+  Space Guild outpost with a working Trade Terminal.
+
+### Changed
+
+- Requires Neroland Core 1.37.3.
+- Builds against NeroEconomy 0.14.1.
+- Updated the Neroland build plugins to 0.6.1.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroFactions.
+- The banner inside every faction outpost hangs on the back wall instead of floating in a hole through it. Only newly generated outposts change.
+
 ## [0.13.1] - 2026-12-24
 
 ### Fixed

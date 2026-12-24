@@ -115,6 +115,10 @@ public final class NeroFactionsCommon {
 
         FactionsMapLayers.register(); // 7b. Map layer through Core's map registry; no map mod is named.
 
+        // Nero Mods Demo: NeroFactions' exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.nerofactions.demo.NeroFactionsDemoModule.register();
+
         // 8. The NeroLink module goes LAST, so a companion client is never told about something
         //    before the mod itself has finished reacting to it (its tier-change events are also
         //    fed after the bus/reward/gate chain, via TierCrossings' consumer seam). Its own init

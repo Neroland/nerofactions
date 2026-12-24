@@ -1,0 +1,180 @@
+{
+  "modId": "nerofactions",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        25.5
+      ],
+      "target": [
+        19,
+        0,
+        16
+      ],
+      "settleTicks": 100
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        2.5,
+        17.5
+      ],
+      "target": [
+        17,
+        3,
+        17.5
+      ]
+    },
+    {
+      "slug": "factions_west",
+      "camera": [
+        10,
+        3,
+        18.5
+      ],
+      "target": [
+        10,
+        3.2,
+        10
+      ]
+    },
+    {
+      "slug": "factions_east",
+      "camera": [
+        27,
+        3,
+        18.5
+      ],
+      "target": [
+        27,
+        3.2,
+        10
+      ]
+    },
+    {
+      "slug": "space_guild_booth",
+      "camera": [
+        25.5,
+        1,
+        16.5
+      ],
+      "target": [
+        24.5,
+        2.4,
+        10
+      ]
+    },
+    {
+      "slug": "join",
+      "camera": [
+        6.5,
+        1,
+        18
+      ],
+      "target": [
+        6.5,
+        2.4,
+        24
+      ]
+    },
+    {
+      "slug": "tools",
+      "camera": [
+        14.5,
+        1,
+        18.5
+      ],
+      "target": [
+        14.5,
+        2.6,
+        25
+      ]
+    },
+    {
+      "slug": "outpost",
+      "camera": [
+        25,
+        2.5,
+        14.5
+      ],
+      "target": [
+        29.5,
+        3.2,
+        24
+      ]
+    },
+    {
+      "slug": "outpost_inside",
+      "camera": [
+        29.5,
+        2,
+        22
+      ],
+      "target": [
+        29.5,
+        3,
+        30
+      ]
+    },
+    {
+      "slug": "registry_screen",
+      "camera": [
+        5.5,
+        1,
+        20.5
+      ],
+      "target": [
+        5.5,
+        1.5,
+        23.5
+      ],
+      "open": [
+        5.5,
+        1.5,
+        23.5
+      ]
+    },
+    {
+      "slug": "contract_board_screen",
+      "camera": [
+        7.5,
+        1,
+        20.5
+      ],
+      "target": [
+        7.5,
+        1.5,
+        23.5
+      ],
+      "commands": [
+        "nerofactions join nerofactions:space_guild"
+      ],
+      "open": [
+        7.5,
+        1.5,
+        23.5
+      ]
+    },
+    {
+      "slug": "trade_terminal_screen",
+      "camera": [
+        32.5,
+        2,
+        26.5
+      ],
+      "target": [
+        32.5,
+        2.5,
+        29.5
+      ],
+      "open": [
+        32.5,
+        2.5,
+        29.5
+      ]
+    }
+  ]
+}
