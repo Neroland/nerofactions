@@ -1,0 +1,7 @@
+{
+  "parent": "nerofactions:block/sector_standard",
+  "textures": {
+    "cloth": "nerofactions:block/sector_standard/void_cult_contested",
+    "lamp": "nerofactions:block/sector_standard/void_cult_lamp_contested"
+  }
+}

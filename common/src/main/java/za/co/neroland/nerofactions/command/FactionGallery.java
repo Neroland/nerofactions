@@ -9,6 +9,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -19,6 +20,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import za.co.neroland.nerofactions.block.SectorStandardBlock;
+import za.co.neroland.nerofactions.block.WarTableBlockEntity;
 import za.co.neroland.nerofactions.content.FactionDefinitions;
 import za.co.neroland.nerofactions.content.faction.FactionArmor;
 import za.co.neroland.nerofactions.content.faction.OutpostFaction;
@@ -27,11 +30,15 @@ import za.co.neroland.nerofactions.cosmetics.FactionBanners;
 import za.co.neroland.nerofactions.platform.VersionCompat;
 import za.co.neroland.nerofactions.registry.NeroFactionsBlocks;
 import za.co.neroland.nerofactions.registry.NeroFactionsEntities;
+import za.co.neroland.nerofactions.territory.SectorTiles;
+import za.co.neroland.nerofactions.territory.Territory;
 
 public final class FactionGallery {
     private static final String DISPLAY = "nerofactions.gallery";
     private static final String MARKER = "nerofactions.gallery.origin";
-    private static final int WIDTH = 42;
+    private static final int WIDTH = 49;
+    /** Where the territory booth begins: a standard for each faction and a War Table. */
+    private static final int TERRITORY_X = 42;
     private static final int DEPTH = 5;
 
     private FactionGallery() {
@@ -92,8 +99,60 @@ public final class FactionGallery {
                 }
             }
         }
+        BlockPos territory = origin.offset(TERRITORY_X, 1, 0);
+        int standard = 0;
+        for (OutpostFaction faction : OutpostFaction.values()) {
+            if (faction != OutpostFaction.NONE) {
+                placeStandard(level, territory.offset(standard, 0, 4), Direction.NORTH, faction, standard % 3 == 1);
+                standard++;
+            }
+        }
+        placeWarTable(level, territory.offset(3, 0, 2));
         source.sendSuccess(() -> Component.translatable("command.nerofactions.gallery.built"), false);
         return 1;
+    }
+
+    /** A Sector Standard that keeps the look it is given here. */
+    public static void placeStandard(ServerLevel level, BlockPos pos, Direction facing, OutpostFaction holder,
+            boolean contested) {
+        level.setBlockAndUpdate(pos, NeroFactionsBlocks.SECTOR_STANDARD.get().defaultBlockState()
+                .setValue(SectorStandardBlock.FACING, facing).setValue(SectorStandardBlock.HOLDER, holder)
+                .setValue(SectorStandardBlock.CONTESTED, contested));
+    }
+
+    /** A War Table with a made-up campaign on it: every faction holds ground, and fronts run where they meet. */
+    public static void placeWarTable(ServerLevel level, BlockPos pos) {
+        level.setBlockAndUpdate(pos, NeroFactionsBlocks.WAR_TABLE.get().defaultBlockState());
+        if (level.getBlockEntity(pos) instanceof WarTableBlockEntity table) {
+            table.exhibit(campaign(level));
+        }
+    }
+
+    // Who holds what on the made-up campaign, one digit per sector: the faction's number, 0 for unknown ground. A
+    // sector beside another faction's is contested where the two rows below say so.
+    private static final String[] HOLDERS = {
+        "001112220", "011112222", "331155222", "333555544", "333655544", "336665444", "766665440", "776660440",
+        "077700000"};
+    private static final String[] CONTESTS = {
+        ".........", "....c....", "..f......", "...c...c.", "..f......", "......f..", ".c.......", "..f......",
+        "........."};
+
+    private static int[] campaign(ServerLevel level) {
+        var definitions = FactionDefinitions.factionsForServer(level.getServer());
+        OutpostFaction[] factions = OutpostFaction.values();
+        int[] tiles = new int[SectorTiles.COUNT];
+        for (int i = 0; i < tiles.length; i++) {
+            int row = i / SectorTiles.SIDE;
+            int column = i % SectorTiles.SIDE;
+            int number = HOLDERS[row].charAt(column) - '0';
+            var definition = number == 0 ? null : definitions.get(factions[number].factionId());
+            if (definition != null) {
+                char mark = CONTESTS[row].charAt(column);
+                int influence = mark == '.' ? 500 + (row * 5 + column * 3) % 6 * 90 : 420;
+                tiles[i] = SectorTiles.pack(true, Territory.colour(definition), influence, mark != '.', mark == 'f');
+            }
+        }
+        return tiles;
     }
 
     /** The signature machine of {@code faction}, or {@code null} for no faction. */
@@ -208,7 +267,9 @@ public final class FactionGallery {
                         || state.is(NeroFactionsBlocks.DECONSTRUCTOR.get())
                         || state.is(NeroFactionsBlocks.COMMUNITY_WORKBENCH.get())
                         || state.is(NeroFactionsBlocks.ATMOSPHERE_PROCESSOR.get())
-                        || state.is(NeroFactionsBlocks.CORPORATE_TERMINAL.get())))) {
+                        || state.is(NeroFactionsBlocks.CORPORATE_TERMINAL.get())
+                        || state.is(NeroFactionsBlocks.SECTOR_STANDARD.get())
+                        || state.is(NeroFactionsBlocks.WAR_TABLE.get())))) {
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             }
         }
@@ -237,8 +298,13 @@ public final class FactionGallery {
         BlockPos.betweenClosed(origin, origin.offset(WIDTH - 1, 0, DEPTH - 1))
                 .forEach(pos -> positions.add(pos.immutable()));
         for (int x = 0; x < WIDTH; x++) {
-            if (x % 6 < 5) positions.add(origin.offset(x, 1, 3));
+            if (x >= TERRITORY_X) {
+                positions.add(origin.offset(x, 1, 4));
+            } else if (x % 6 < 5) {
+                positions.add(origin.offset(x, 1, 3));
+            }
         }
+        positions.add(origin.offset(TERRITORY_X + 3, 1, 2));
         return positions;
     }
 

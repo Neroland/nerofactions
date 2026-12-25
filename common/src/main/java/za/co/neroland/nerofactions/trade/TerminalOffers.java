@@ -126,6 +126,17 @@ public final class TerminalOffers {
     public static List<OfferSpec> specs(FactionDefinition faction, FactionTier tier,
             Function<Identifier, List<Identifier>> specialityItems,
             int discountCapPercent, int surchargeCapPercent, FactionAccess access) {
+        return specs(faction, tier, specialityItems, discountCapPercent, surchargeCapPercent, access, 0);
+    }
+
+    /**
+     * The same offers with the home-ground perk: {@code perkPercent} better rates for a member on ground their
+     * faction holds. Buying prices are too small for a tenth to show, so the terminal takes a double lot for two
+     * emeralds there, and hands out more of what it sells wherever a lot can be split.
+     */
+    public static List<OfferSpec> specs(FactionDefinition faction, FactionTier tier,
+            Function<Identifier, List<Identifier>> specialityItems,
+            int discountCapPercent, int surchargeCapPercent, FactionAccess access, int perkPercent) {
         if (faction == null || tier == null || specialityItems == null || access.refusesService()) {
             return List.of();
         }
@@ -146,7 +157,13 @@ public final class TerminalOffers {
                     continue; // never buy emeralds with emeralds
                 }
                 int demanded = (int) Math.clamp(Math.round(BASE_ITEMS_PER_EMERALD * multiplier), 1, 64);
-                out.add(OfferSpec.of(item, demanded, EMERALD, 1, maxUses));
+                if (perkPercent > 0) {
+                    int pair = (int) Math.round(2 * BASE_ITEMS_PER_EMERALD * multiplier * (100 - perkPercent) / 100.0D);
+                    out.add(OfferSpec.of(item, Math.clamp(pair, 1, Math.max(1, 2 * demanded - 1)), EMERALD, 2,
+                            maxUses));
+                } else {
+                    out.add(OfferSpec.of(item, demanded, EMERALD, 1, maxUses));
+                }
                 if (++taken >= perTag) {
                     break;
                 }
@@ -158,7 +175,7 @@ public final class TerminalOffers {
         for (int index = 0; index < curated && index < CURATED.size(); index++) {
             CuratedGood good = CURATED.get(index);
             int price = (int) Math.clamp(Math.round(good.emeraldCost() * priceMultiplier(best, floor, ceiling, access)), 1, 64);
-            out.add(OfferSpec.of(EMERALD, price, good.item(), good.count(), maxUses));
+            out.add(OfferSpec.of(EMERALD, price, good.item(), perkLot(good.count(), perkPercent), maxUses));
         }
 
         // 3. The faction banner, MEMBER+ and only for factions that ship a cosmetics block.
@@ -167,6 +184,12 @@ public final class TerminalOffers {
             out.add(OfferSpec.banner((int) Math.round(BANNER_EMERALD_COST * bannerRate), 4));
         }
         return List.copyOf(out);
+    }
+
+    /** A sold lot with the home-ground perk; lots under four items cannot be split by a tenth and stay as they are. */
+    static int perkLot(int count, int perkPercent) {
+        return perkPercent <= 0 || count < 4 ? count
+                : Math.clamp(Math.max(count + 1, Math.round(count * 100F / (100 - perkPercent))), 1, 64);
     }
 
     /**
@@ -192,6 +215,12 @@ public final class TerminalOffers {
 
     public static List<CreditOffer> creditOffers(FactionDefinition faction, FactionTier tier,
             int discountCapPercent, int surchargeCapPercent, int creditsPerEmerald, FactionAccess access) {
+        return creditOffers(faction, tier, discountCapPercent, surchargeCapPercent, creditsPerEmerald, access, 0);
+    }
+
+    public static List<CreditOffer> creditOffers(FactionDefinition faction, FactionTier tier,
+            int discountCapPercent, int surchargeCapPercent, int creditsPerEmerald, FactionAccess access,
+            int perkPercent) {
         if (faction == null || tier == null || creditsPerEmerald <= 0 || access.refusesService()) {
             return List.of();
         }
@@ -201,7 +230,7 @@ public final class TerminalOffers {
         for (TradeModifier modifier : faction.trade()) {
             best = Math.min(best, Math.clamp(modifier.multiplierFor(tier), floor, ceiling));
         }
-        best = priceMultiplier(best, floor, ceiling, access);
+        best = priceMultiplier(best, floor, ceiling, access) * (100 - Math.clamp(perkPercent, 0, 50)) / 100.0D;
         List<CreditOffer> out = new ArrayList<>();
         int curated = curatedCountFor(tier);
         for (int index = 0; index < curated && index < CURATED.size(); index++) {

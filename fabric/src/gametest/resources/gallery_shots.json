@@ -11,12 +11,12 @@
   },
   "setup": [
     "time set noon",
-    "fill -28 199 -10 27 199 12 minecraft:polished_deepslate",
-    "fill -28 199 2 27 199 2 minecraft:smooth_quartz",
-    "fill -28 199 8 27 199 8 minecraft:smooth_quartz",
-    "fill -28 200 9 27 205 9 minecraft:deepslate_tiles",
-    "fill -28 203 9 27 203 9 minecraft:sea_lantern",
-    "fill -21 199 3 20 202 7 minecraft:air",
+    "fill -28 199 -10 34 199 12 minecraft:polished_deepslate",
+    "fill -28 199 2 34 199 2 minecraft:smooth_quartz",
+    "fill -28 199 8 34 199 8 minecraft:smooth_quartz",
+    "fill -28 200 9 34 205 9 minecraft:deepslate_tiles",
+    "fill -28 203 9 34 203 9 minecraft:sea_lantern",
+    "fill -21 199 3 27 202 7 minecraft:air",
     "wait 10",
     "nerofactions gallery -21 199 3",
     "wait 40"
@@ -25,12 +25,12 @@
     {
       "slug": "seven_factions",
       "camera": [
-        0.0,
+        3.5,
         203.0,
-        -1.5
+        -4.0
       ],
       "yaw": 0.0,
-      "pitch": 26.0
+      "pitch": 20.0
     },
     {
       "slug": "colonists_and_miner_union",
@@ -118,6 +118,64 @@
       "pitch": 17.0,
       "open": [
         5,
+        200,
+        6
+      ]
+    },
+    {
+      "slug": "territory_booth",
+      "camera": [
+        24.5,
+        200.6,
+        2.2
+      ],
+      "yaw": 0.0,
+      "pitch": 18.0
+    },
+    {
+      "slug": "outpost_inside",
+      "commands": [
+        "forceload add 70 0 100 30",
+        "wait 20",
+        "outpost nerofactions:outpost/space_guild 80 -60 10",
+        "nerofactions join nerofactions:space_guild",
+        "wait 10"
+      ],
+      "camera": [
+        83.5,
+        -59.0,
+        -6.0
+      ],
+      "yaw": -90.0,
+      "pitch": 8.0,
+      "settleTicks": 120
+    },
+    {
+      "slug": "sector_panel",
+      "commands": [
+        "execute positioned 86 -58 -6 run nerofactions territory set nerofactions:void_cult 460",
+        "wait 5"
+      ],
+      "camera": [
+        71.0,
+        -58.5,
+        -12.0
+      ],
+      "yaw": -68.0,
+      "pitch": 6.0,
+      "hud": true
+    },
+    {
+      "slug": "front_contract_screen",
+      "camera": [
+        4.5,
+        200.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 17.0,
+      "open": [
+        4,
         200,
         6
       ]

@@ -8,7 +8,7 @@ threshold crossings, in addition to the older reputation/config/gate/link APIs.
 
 Contract, quota, outpost-visit and Workbench access stores use Core's recovery and player-data
 erasure hooks. Outpost residents register their attributes through Core's
-`EntityRegistrationSupport`. The faction Link module advertises schema 2
+`EntityRegistrationSupport`. The faction Link module advertises schema 3
 and routes authenticated rerolls through the shared action registry.
 
 The Survey Spade uses the optional Nerospace 2.0 environment API for its
@@ -127,7 +127,7 @@ channel externally with zero coupling.
 `LinkActionHandler` and `LinkEvent`.
 
 - `link/FactionsLinkModule` registers `LinkModuleInfo("nerofactions", <mod version>,
-  schema 2, sections [standing, membership, contracts, gear, outposts_visited],
+  schema 3, sections [standing, membership, contracts, gear, outposts_visited, territory],
   actions [reroll_contract])`, guarded by `linkModuleEnabled`.
 - `link/FactionsLinkSnapshots` derives each section from the authenticated
   requester's own rows. `link/FactionsLinkActions` verifies membership, slot and

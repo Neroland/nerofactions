@@ -5,7 +5,8 @@ each faction. A claimed reward publishes the `nerofactions:contract_completed` e
 the faction ID as its scope. The event carries no player ID or location.
 
 Craft a Contract Board from paper, a book and planks. Join a faction at a Faction Registry,
-then use the Board to view three daily contracts for each of your factions. A Registry's
+then use the Board to view three daily contracts for each of your factions, and a fourth while
+your faction is on an open front. A Registry's
 **Contracts** button opens a Board within four blocks, provided it is also within your reach.
 
 Contracts support four objectives:
@@ -32,6 +33,14 @@ is retained beyond the current daily state.
 
 The shipped pool contains six contracts per faction. Additional tier-eligible choices become
 available as standing rises. Contracts work with Neroland Core alone; no sibling mod is required.
+
+## Front contracts and influence
+
+Every claimed contract also gives your faction 25 influence. At a Board inside an outpost it
+counts in that sector; at any other Board it counts at your faction's open front. The fourth
+contract names the enemy and the place, and always counts at the front. If the front closes
+before you finish, the contract stays and still pays its reward. On ground your faction
+holds, Members earn 20 percent more contract reputation. See [Territory](Territory).
 
 ## Datapacks
 

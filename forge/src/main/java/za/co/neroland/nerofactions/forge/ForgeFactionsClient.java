@@ -2,8 +2,11 @@ package za.co.neroland.nerofactions.forge;
 
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import za.co.neroland.nerofactions.NeroFactionsCommon;
 import za.co.neroland.nerofactions.client.OutpostRenderers;
+import za.co.neroland.nerofactions.client.render.WarTableRenderer;
 import za.co.neroland.nerofactions.network.FactionsNetwork;
+import za.co.neroland.nerofactions.registry.NeroFactionsBlocks;
 import za.co.neroland.nerofactions.registry.NeroFactionsEntities;
 
 public final class ForgeFactionsClient {
@@ -28,6 +31,13 @@ public final class ForgeFactionsClient {
         /*context.getModEventBus().addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) ->
                 event.enqueueWork(ForgeFactionsClient::screens));
         *///?}
+        try {
+            // Only ForgeSectorHud names Forge's overlay event, which some Forge builds do not have.
+            Class.forName(ForgeSectorHud.EVENT_CLASS, false, ForgeFactionsClient.class.getClassLoader());
+            ForgeSectorHud.register(context);
+        } catch (ClassNotFoundException | LinkageError e) {
+            NeroFactionsCommon.LOGGER.warn("[NeroFactions] This Forge build has no HUD layer event; the sector panel is off");
+        }
         //? if >=1.21.6 {
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> FactionsNetwork.clearClientCaches());
         //?} else {
@@ -40,6 +50,7 @@ public final class ForgeFactionsClient {
     /*private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
         event.registerEntityRenderer(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
+        event.registerBlockEntityRenderer(NeroFactionsBlocks.WAR_TABLE_ENTITY.get(), context -> new WarTableRenderer());
     }
     *///?}
 
@@ -47,6 +58,12 @@ public final class ForgeFactionsClient {
         //? if >=26.4 {
         entityRenderer(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
         entityRenderer(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                        NeroFactionsBlocks.WAR_TABLE_ENTITY.get()),
+                (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                        za.co.neroland.nerofactions.block.WarTableBlockEntity, WarTableRenderer.State>)
+                        context -> new WarTableRenderer());
         screen(za.co.neroland.nerofactions.registry.NeroFactionsMenus.CONTRACT_BOARD.get(),
                 za.co.neroland.nerofactions.client.ContractBoardScreen::new);
         screen(za.co.neroland.nerofactions.registry.NeroFactionsMenus.REGISTRY.get(),

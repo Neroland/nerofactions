@@ -4,8 +4,8 @@ If your server also runs the separate **NeroLink** bridge mod, a companion app a
 paired can read that player's own NeroFactions data through Neroland Core's link API.
 Without NeroLink installed the module costs one registry entry and does nothing.
 
-- **Module id** `nerofactions`, schema version 2.
-- **Sections** `standing`, `membership`, `contracts`, `gear` and `outposts_visited`.
+- **Module id** `nerofactions`, schema version 3.
+- **Sections** `standing`, `membership`, `contracts`, `gear`, `outposts_visited` and `territory`.
 - **Event topics** `standing` and `contract_completed`.
 - **Action** `reroll_contract`. Membership changes and standing awards happen in game.
 - `linkModuleEnabled=false` disables the module. `linkRerollEnabled=false` disables remote rerolls.
@@ -29,7 +29,7 @@ faction you have never touched produces no row.
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "player_online": true,
   "standings": [
     {
@@ -50,7 +50,7 @@ bookkeeping (all timestamps are epoch milliseconds; `0` means none).
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "player_online": true,
   "memberships": {
     "nerofactions:space_guild": 1754640000000
@@ -72,7 +72,7 @@ identifier of any kind.
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "faction": "nerofactions:space_guild",
   "tier": 2,
   "tier_name": "member",
@@ -102,6 +102,35 @@ the `contracts` section to see the result.
 The `outposts_visited` section lists the requester's discoveries. Each row contains
 the faction and dimension IDs. Repeated visits to the same faction in a dimension
 produce one row. The companion app lists these discoveries on the Outposts tab.
+
+## Section: `territory`
+
+The [sector](Territory) the requester stands in. `enabled` is `false` when the server has territory turned off.
+`sector` is `null` while the player is offline or on ground no faction has a say in.
+
+```json
+{
+  "schema_version": 3,
+  "player_online": true,
+  "enabled": true,
+  "sector": {
+    "status": "contested",
+    "contested": true,
+    "front": true,
+    "holder": { "display_name": "Space Guild", "color": "#77BED2", "influence": 500 },
+    "own": { "display_name": "Void Cult", "color": "#B08CD1", "influence": 460 },
+    "home_ground": false,
+    "surcharge": true,
+    "perks": { "trade_percent": 0, "contract_percent": 0, "hunger_percent": 0 }
+  }
+}
+```
+
+- `status` is `open`, `held` or `contested`.
+- `holder` is `null` when nobody holds the sector. `own` is `null` when the player belongs to no faction.
+- `perks` holds the percentages that apply right now, so all three are `0` away from home ground.
+
+The section never says where the sector is, and never who moved its influence.
 
 ## Contract completion event
 

@@ -1,0 +1,21 @@
+{
+  "title": "quest.nerofactions.standing.ground_won.title",
+  "description": "quest.nerofactions.standing.ground_won.desc",
+  "icon": "nerofactions:sector_standard",
+  "prerequisites": [
+    "nerofactions:standing/sworn_in"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerofactions:first_sector_turned"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 40
+    }
+  ],
+  "scope": "player"
+}

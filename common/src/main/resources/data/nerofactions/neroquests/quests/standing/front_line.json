@@ -1,0 +1,21 @@
+{
+  "title": "quest.nerofactions.standing.front_line.title",
+  "description": "quest.nerofactions.standing.front_line.desc",
+  "icon": "nerofactions:war_table",
+  "prerequisites": [
+    "nerofactions:standing/ground_won"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerofactions:front_won"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 40
+    }
+  ],
+  "scope": "player"
+}

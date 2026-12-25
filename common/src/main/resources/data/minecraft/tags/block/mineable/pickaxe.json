@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "nerofactions:trade_terminal"
+    "nerofactions:trade_terminal",
+    "nerofactions:sector_standard",
+    "nerofactions:war_table"
   ]
 }

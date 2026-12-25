@@ -1,0 +1,7 @@
+{
+  "parent": "nerofactions:block/sector_standard",
+  "textures": {
+    "cloth": "nerofactions:block/sector_standard/free_colonists_contested",
+    "lamp": "nerofactions:block/sector_standard/free_colonists_lamp_contested"
+  }
+}

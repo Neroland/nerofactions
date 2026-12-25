@@ -20,6 +20,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerofactions.config.NeroFactionsConfig;
 import za.co.neroland.nerofactions.content.FactionDefinition;
 import za.co.neroland.nerofactions.content.FactionDefinitions;
@@ -55,6 +56,18 @@ public interface OutpostMapSource {
         return List.of();
     }
 
+    /**
+     * One sector of the territory map: its grid position, the faction in front (its holder, or the strongest one while
+     * nobody holds it), whether it is contested, and how close the fight is, 0 to 1.
+     */
+    record Ground(int x, int z, String faction, int colour, boolean contested, float contest) {
+    }
+
+    /** The known sectors of {@code dimension}. World data, the same for every viewer. None by default. */
+    default List<Ground> ground(ResourceKey<Level> dimension) {
+        return List.of();
+    }
+
     /** A stable key for a footprint seen from a visit record: its minimum corner, packed like a chunk key. */
     static long footprintKey(int minX, int minZ) {
         return (minX & 0xFFFFFFFFL) | ((minZ & 0xFFFFFFFFL) << 32);
@@ -84,6 +97,11 @@ public interface OutpostMapSource {
                             row.maxX(), row.maxZ(), new BlockPos(row.centreX(), row.y(), row.centreZ())));
                 }
                 return out;
+            }
+
+            @Override
+            public List<Ground> ground(ResourceKey<Level> dimension) {
+                return Territory.ground(server, dimension.identifier());
             }
 
             @Override

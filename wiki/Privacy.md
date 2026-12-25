@@ -43,6 +43,9 @@ Contracts and quotas are described in their own sections below.
 - **Navigation Beacon** — binding a compass writes a lodestone-style target (the beacon's
   dimension and position) into your own compass item. You trigger it; the mod keeps no record.
 
+**Territory** is world data: sectors, factions and influence. It never records who found an
+outpost, claimed a contract or killed a Guard.
+
 Neroland Core's crash-recovery system keeps a last-known-good backup of the same stores,
 also inside the world save — and erasure refreshes those backups too.
 
@@ -84,8 +87,8 @@ logging, it will ship with a per-player opt-out in the same release.
   (exported and erased with your economy data). Treasuries are keyed by faction, never by a
   player. A market sale is used once to award trade reputation and is not kept; the buyer is
   never known.
-- A paired companion app can read **your own** standing, membership, contracts, gear and
-  outpost visits, receive your tier-change and contract-completion events, and spend your
+- A paired companion app can read **your own** standing, membership, contracts, gear,
+  outpost visits and the state of the sector you stand in, receive your tier-change and contract-completion events, and spend your
   daily contract reroll through the [link module](Link-Module).
 
 ## Crash telemetry

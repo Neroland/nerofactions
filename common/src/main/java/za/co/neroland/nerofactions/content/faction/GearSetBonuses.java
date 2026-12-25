@@ -249,8 +249,9 @@ public final class GearSetBonuses {
     }
 
     public static float exhaustion(ServerPlayer player, float amount) {
-        return exhaustion(active(player, FactionArmor.CORPORATE_POWER_SUIT)
+        float drained = exhaustion(active(player, FactionArmor.CORPORATE_POWER_SUIT)
                 ? EnumSet.of(GearSet.CORPORATE_POWER_SUIT) : EnumSet.noneOf(GearSet.class), amount);
+        return za.co.neroland.nerofactions.territory.Territory.exhaustion(player, drained);
     }
 
     static float exhaustion(Set<GearSet> worn, float amount) {

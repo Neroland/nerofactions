@@ -18,6 +18,8 @@ import net.minecraft.resources.Identifier;
 
 import org.junit.jupiter.api.Test;
 
+import za.co.neroland.nerofactions.network.SectorSnapshot;
+import za.co.neroland.nerofactions.territory.Sector;
 import za.co.neroland.nerofactions.content.FactionDefinition;
 import za.co.neroland.nerofactions.content.FactionTier;
 import za.co.neroland.nerofactions.content.faction.OutpostFaction;
@@ -94,7 +96,7 @@ class FactionsLinkSnapshotsTest {
         JsonObject root = fixture.snapshots()
                 .snapshot(REQUESTER, FactionsLinkModule.SECTION_STANDING, Map.of());
 
-        assertEquals(2, root.getAsJsonPrimitive("schema_version").getAsInt());
+        assertEquals(FactionsLinkModule.SCHEMA_VERSION, root.getAsJsonPrimitive("schema_version").getAsInt());
         assertFalse(root.getAsJsonPrimitive("player_online").getAsBoolean());
         assertEquals(1, root.getAsJsonArray("standings").size(),
                 "one row: the requester's one faction — the bystander's salvagers row is absent");
@@ -175,7 +177,7 @@ class FactionsLinkSnapshotsTest {
         JsonObject root = fixture.snapshots()
                 .snapshot(REQUESTER, FactionsLinkModule.SECTION_MEMBERSHIP, Map.of());
 
-        assertEquals(2, root.getAsJsonPrimitive("schema_version").getAsInt());
+        assertEquals(FactionsLinkModule.SCHEMA_VERSION, root.getAsJsonPrimitive("schema_version").getAsInt());
         assertFalse(root.getAsJsonPrimitive("player_online").getAsBoolean());
         JsonObject memberships = root.getAsJsonObject("memberships");
         assertEquals(1, memberships.size());
@@ -320,6 +322,31 @@ class FactionsLinkSnapshotsTest {
         }
     }
 
+    // --- section: territory -----------------------------------------------------
+
+    @Test
+    void territoryTellsWhatTheGroundIsAndNothingAboutWhere() {
+        LinkFixture fixture = new LinkFixture(LinkFixture.faction("space_guild", "Space Guild"));
+        UUID requester = UUID.randomUUID();
+        assertTrue(fixture.snapshots().snapshot(requester, "territory", Map.of()).get("sector").isJsonNull(),
+                "offline: no sector");
+
+        fixture.sectors.put(requester, new SectorSnapshot(true, new SectorSnapshot.Side("Space Guild", 0x3FA9F5, 540),
+                new SectorSnapshot.Side("Space Guild", 0x3FA9F5, 540), Sector.Status.HELD, true, false, false));
+        JsonObject root = fixture.snapshots().snapshot(requester, "territory", Map.of());
+        JsonObject sector = root.getAsJsonObject("sector");
+        assertTrue(root.get("enabled").getAsBoolean());
+        assertEquals("held", sector.get("status").getAsString());
+        assertFalse(sector.get("contested").getAsBoolean());
+        assertEquals("Space Guild", sector.getAsJsonObject("holder").get("display_name").getAsString());
+        assertEquals("#3FA9F5", sector.getAsJsonObject("holder").get("color").getAsString());
+        assertEquals(540, sector.getAsJsonObject("own").get("influence").getAsInt());
+        assertEquals(10, sector.getAsJsonObject("perks").get("trade_percent").getAsInt());
+        assertNoPositionKey("territory", root);
+        assertTrue(fixture.snapshots().snapshot(UUID.randomUUID(), "territory", Map.of()).get("sector").isJsonNull(),
+                "nobody else sees it");
+    }
+
     // --- discovery metadata -----------------------------------------------------
 
     @Test
@@ -327,6 +354,7 @@ class FactionsLinkSnapshotsTest {
         FactionsLinkSnapshots snapshots = new FactionsLinkSnapshots(() -> null);
         assertEquals("nerofactions", snapshots.moduleId());
         assertEquals(FactionsLinkModule.SCHEMA_VERSION, snapshots.schemaVersion());
-        assertEquals(List.of("standing", "membership", "contracts", "gear", "outposts_visited"), snapshots.sections());
+        assertEquals(List.of("standing", "membership", "contracts", "gear", "outposts_visited", "territory"),
+                snapshots.sections());
     }
 }

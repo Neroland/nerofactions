@@ -31,7 +31,7 @@ public record ContractIntent(int menuId, Identifier faction, Identifier contract
     }
 
     public boolean valid() {
-        return faction != null && contract != null && slot >= 0 && slot <= 2 && action >= 0 && action <= 2;
+        return faction != null && contract != null && slot >= 0 && slot < za.co.neroland.nerofactions.contracts.ContractService.SLOTS && action >= 0 && action <= 2;
     }
 
     public boolean matches(int expectedMenu, long expectedDay, za.co.neroland.nerofactions.data.ContractState.Entry entry) {

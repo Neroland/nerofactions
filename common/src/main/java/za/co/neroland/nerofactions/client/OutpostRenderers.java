@@ -1,20 +1,16 @@
 package za.co.neroland.nerofactions.client;
 
 //? if >=1.21.11 {
-import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.model.npc.VillagerModel;
-import net.minecraft.world.entity.monster.illager.AbstractIllager;
 //?} else {
-/*import net.minecraft.client.model.IllagerModel;
-import net.minecraft.client.model.VillagerModel;
-import net.minecraft.world.entity.monster.AbstractIllager;
+/*import net.minecraft.client.model.VillagerModel;
 *///?}
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 //? if >=1.21.2 {
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.VillagerRenderState;
-import net.minecraft.client.renderer.entity.state.IllagerRenderState;
 //?}
 import net.minecraft.resources.Identifier;
 import za.co.neroland.nerofactions.content.faction.FactionEnvoy;
@@ -26,9 +22,8 @@ public final class OutpostRenderers {
     }
 
     private static Identifier texture(OutpostFaction faction, String role) {
-        if (faction == OutpostFaction.NONE) {
-            return Identifier.withDefaultNamespace(role.equals("envoy")
-                    ? "textures/entity/villager/villager.png" : "textures/entity/illager/pillager.png");
+        if (faction == OutpostFaction.NONE && role.equals("envoy")) {
+            return Identifier.withDefaultNamespace("textures/entity/villager/villager.png");
         }
         return Identifier.fromNamespaceAndPath("nerofactions",
                 "textures/entity/outpost/" + faction.getSerializedName() + "_" + role + ".png");
@@ -55,13 +50,16 @@ public final class OutpostRenderers {
         @Override public Identifier getTextureLocation(State state) { return texture(state.faction, "envoy"); }
     }
 
-    public static final class Guard extends MobRenderer<FactionGuard, Guard.State, IllagerModel<Guard.State>> {
+    /** The Guard's own body ({@link GuardModel}) in its faction's uniform. */
+    public static final class Guard extends MobRenderer<FactionGuard, Guard.State, GuardModel> {
         public Guard(EntityRendererProvider.Context context) {
-            super(context, new IllagerModel<>(context.bakeLayer(ModelLayers.PILLAGER)), 0.45F);
+            super(context, new GuardModel(), 0.5F);
         }
 
-        public static final class State extends IllagerRenderState {
-            private OutpostFaction faction = OutpostFaction.NONE;
+        public static final class State extends LivingEntityRenderState {
+            OutpostFaction faction = OutpostFaction.NONE;
+            boolean aggressive;
+            float swing;
         }
 
         @Override public State createRenderState() { return new State(); }
@@ -70,11 +68,12 @@ public final class OutpostRenderers {
         public void extractRenderState(FactionGuard guard, State state, float partialTick) {
             super.extractRenderState(guard, state, partialTick);
             state.faction = guard.faction();
-            state.mainArm = guard.getMainArm();
-            state.armPose = guard.isAggressive()
-                    ? FactionGuard.ranged(guard.faction()) ? AbstractIllager.IllagerArmPose.BOW_AND_ARROW
-                            : AbstractIllager.IllagerArmPose.ATTACKING
-                    : AbstractIllager.IllagerArmPose.NEUTRAL;
+            state.aggressive = guard.isAggressive();
+            //? if >=26.3 {
+            state.swing = guard.getSwingAnimation(partialTick);
+            //?} else {
+            /*state.swing = guard.getAttackAnim(partialTick);
+            *///?}
         }
 
         @Override public Identifier getTextureLocation(State state) { return texture(state.faction, "guard"); }
@@ -88,18 +87,13 @@ public final class OutpostRenderers {
         @Override public Identifier getTextureLocation(FactionEnvoy envoy) { return texture(envoy.faction(), "envoy"); }
     }
 
-    public static final class Guard extends MobRenderer<FactionGuard, net.minecraft.client.model.HumanoidModel<FactionGuard>> {
+    // The Guard's own body (GuardModel) in its faction's uniform.
+    public static final class Guard extends MobRenderer<FactionGuard, GuardModel> {
         public Guard(EntityRendererProvider.Context context) {
-            super(context, new net.minecraft.client.model.HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.45F);
+            super(context, new GuardModel(), 0.5F);
         }
 
-        @Override public Identifier getTextureLocation(FactionGuard guard) {
-            if (guard.faction() == OutpostFaction.NONE) {
-                return Identifier.withDefaultNamespace("textures/entity/zombie/zombie.png");
-            }
-            return Identifier.fromNamespaceAndPath("nerofactions",
-                    "textures/entity/outpost/" + guard.faction().getSerializedName() + "_guard_legacy.png");
-        }
+        @Override public Identifier getTextureLocation(FactionGuard guard) { return texture(guard.faction(), "guard"); }
     }
     *///?}
 }

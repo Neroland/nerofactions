@@ -20,6 +20,7 @@ import za.co.neroland.nerofactions.config.NeroFactionsConfig;
 import za.co.neroland.nerofactions.data.OutpostVisits;
 import za.co.neroland.nerofactions.progression.RecordGates;
 import za.co.neroland.nerofactions.registry.NeroFactionsWorldgen;
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerolandcore.event.ThresholdEvents;
 
 public final class OutpostStructure extends Structure {
@@ -61,10 +62,26 @@ public final class OutpostStructure extends Structure {
         return faction;
     }
 
+    /** The faction whose outpost stands at {@code pos}, or {@code null}. */
+    public static OutpostFaction outpostAt(ServerLevel level, BlockPos pos) {
+        StructureStart start = level.hasChunkAt(pos) ? startAt(level, pos) : null;
+        return start == null ? null : ((OutpostStructure) start.getStructure()).faction;
+    }
+
+    private static StructureStart startAt(ServerLevel level, BlockPos pos) {
+        StructureStart start = at(level, pos);
+        //? if >=26.4 {
+        return start != null && start.getStructure() instanceof OutpostStructure ? start : null;
+        //?} else {
+        /*return start.isValid() && start.getStructure() instanceof OutpostStructure ? start : null;
+        *///?}
+    }
+
     public static void trackVisits(MinecraftServer server) {
-        if (!NeroFactionsConfig.OUTPOST_VISITS_ENABLED.get() || server.overworld().getGameTime() % 40 != 0) {
+        if (server.overworld().getGameTime() % 40 != 0) {
             return;
         }
+        boolean recordVisits = NeroFactionsConfig.OUTPOST_VISITS_ENABLED.get();
         for (var player : server.getPlayerList().getPlayers()) {
             if (player.isSpectator()) {
                 continue;
@@ -73,12 +90,13 @@ public final class OutpostStructure extends Structure {
             if (level == null || !level.hasChunkAt(player.blockPosition())) {
                 continue;
             }
-            var start = at(level, player.blockPosition());
-            //? if >=26.4 {
+            var start = startAt(level, player.blockPosition());
             if (start == null || !(start.getStructure() instanceof OutpostStructure outpost)) {
-            //?} else {
-            /*if (!start.isValid() || !(start.getStructure() instanceof OutpostStructure outpost)) {
-            *///?}
+                continue;
+            }
+            Territory.outpostFound(level, outpost.faction, start.getBoundingBox().getCenter());
+            Patrols.keep(level, outpost.faction, start.getBoundingBox());
+            if (!recordVisits) {
                 continue;
             }
             var visits = OutpostVisits.get(server);

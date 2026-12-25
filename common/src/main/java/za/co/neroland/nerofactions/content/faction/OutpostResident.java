@@ -32,6 +32,8 @@ public abstract class OutpostResident extends PathfinderMob {
 
     private BlockPos post;
     private BoundingBox bounds;
+    /** The Overworld clock at which a patrol is over; 0 for a resident of an outpost. */
+    private long patrolUntil;
 
     protected OutpostResident(EntityType<? extends OutpostResident> type, Level level) {
         super(type, level);
@@ -68,6 +70,26 @@ public abstract class OutpostResident extends PathfinderMob {
 
     final boolean insideOutpost(BlockPos pos) {
         return bounds != null && bounds.isInside(pos);
+    }
+
+    /** Makes this resident a patrol: it belongs to its whole sector, not to one room, until {@code until}. */
+    final void startPatrol(OutpostFaction faction, BlockPos post, long until) {
+        entityData.set(FACTION, faction.getSerializedName());
+        this.post = post.immutable();
+        this.patrolUntil = until;
+        this.bounds = Patrols.bounds(post);
+    }
+
+    final boolean isPatrol() {
+        return patrolUntil != 0L;
+    }
+
+    final long patrolUntil() {
+        return patrolUntil;
+    }
+
+    final BlockPos post() {
+        return post;
     }
 
     final BoundingBox bounds() {
@@ -130,6 +152,10 @@ public abstract class OutpostResident extends PathfinderMob {
     }
 
     private void bind(ServerLevel level) {
+        if (isPatrol() && post != null) {
+            bounds = Patrols.bounds(post);
+            return;
+        }
         BlockPos origin = post == null ? blockPosition() : post;
         if (!level.hasChunkAt(origin)) {
             return;
@@ -165,6 +191,9 @@ public abstract class OutpostResident extends PathfinderMob {
         if (post != null) {
             output.store("OutpostPost", BlockPos.CODEC, post);
         }
+        if (isPatrol()) {
+            output.putLong("PatrolUntil", patrolUntil);
+        }
     }
 
     //? if >=1.21.6 {
@@ -179,6 +208,7 @@ public abstract class OutpostResident extends PathfinderMob {
     *///?}
         entityData.set(FACTION, OutpostFaction.byName(input.getStringOr("OutpostFaction", "none")).getSerializedName());
         post = input.read("OutpostPost", BlockPos.CODEC).orElse(null);
+        patrolUntil = input.getLongOr("PatrolUntil", 0L);
         bounds = null;
     }
 }

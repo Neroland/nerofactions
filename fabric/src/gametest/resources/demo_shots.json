@@ -94,6 +94,32 @@
       ]
     },
     {
+      "slug": "territory",
+      "camera": [
+        20.5,
+        1.6,
+        19.2
+      ],
+      "target": [
+        20.5,
+        2.2,
+        24
+      ]
+    },
+    {
+      "slug": "war_table",
+      "camera": [
+        21.6,
+        2.9,
+        20.0
+      ],
+      "target": [
+        20.5,
+        1.0,
+        21.7
+      ]
+    },
+    {
       "slug": "outpost",
       "camera": [
         25,

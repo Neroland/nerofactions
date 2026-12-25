@@ -2,7 +2,7 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Source version** `0.14.0`.
+**Source version** `0.15.0`.
 
 NeroFactions is the **reputation and allegiance** mod of the Neroland lineup — and the
 ecosystem's reputation provider: it binds a persistent per-player standing store to Neroland
@@ -31,14 +31,14 @@ operates on real numbers.
 - **Tier rewards** — item and banner rewards granted once, ever, per tier via a persisted
   watermark.
 - **Optional integrations** — NeroQuests (a shipped quest chapter, `nerofactions:standing`
-  "Standing Among the Stars", 47 quests, appears in the quest book when NeroQuests is installed and
+  "Standing Among the Stars", 49 quests, appears in the quest book when NeroQuests is installed and
   is inert data otherwise; quest rewards pay reputation; quests can gate on tier crossings and on
   NeroFactions' record gates) and NeroEconomy (faction speciality discounts / enemy surcharges on market
   prices, capped by config; faction treasuries with dues and Inner Circle payouts; trade reputation
   from market sales of your faction's specialities; a credit counter on the trade terminal). Both
   are detected at startup and entirely optional.
-- **NeroLink schema 2** — a paired companion app can read its own standings, memberships,
-  contracts, gear unlocks and outpost visits. It can spend the same daily reroll token as the board.
+- **NeroLink schema 3** — a paired companion app can read its own standings, memberships,
+  contracts, gear unlocks, outpost visits and the sector it stands in. It can spend the same daily reroll token as the board.
 - **POPIA/GDPR compliance built in** — one erasure path through Core's shared hook
   (conformance-tested), a daily retention sweep, a self-service JSON export command, and no
   action logging anywhere. Anonymous crash reporting is **on by default** and **opt-out**:
@@ -48,6 +48,10 @@ The **Contract Board** offers daily assignments from a pool of 42 contracts.
 All seven factions have outposts with Envoys, Guards and patterned banners,
 plus four-piece armour sets, loom patterns and matching trims. Negative standing
 and Trusted rival membership affect access to faction counters.
+
+The factions hold **territory**: sectors around their outposts that contracts, Guard kills and
+faction wars move, with open fronts, home ground perks, patrols, a Sector Standard flag and a
+War Table that projects the map.
 
 Seven signature machines include the Quota Board, Navigation Beacon, Void Altar,
 Deconstructor, Atmosphere Processor, Community Workbench and Corporate Contract
@@ -78,7 +82,7 @@ See the [changelog](CHANGELOG.md) for deferred content.
 
 - **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 or 26.4,
   on **NeoForge**, **MinecraftForge/Forge** or **Fabric**. 57 build cells with the 1.20 series below.
-- **Neroland Core 1.37.3 or newer** — required, loads first. NeroFactions will refuse to
+- **Neroland Core 1.38.0 or newer** — required, loads first. NeroFactions will refuse to
   load against an older Core.
 - Java 25 for Minecraft 26.x; Java 21 for Minecraft 1.21.x.
 
@@ -102,7 +106,7 @@ pack authors, privacy, and the link module).
 - **Minecraft 1.20 series:** 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge,
   and 1.20.2 through 1.20.6 on NeoForge.
   Use Java 17 through 1.20.4 and Java 21 for 1.20.5 and 1.20.6.
-- **Requires Neroland Core 1.37.3 or newer** (below 2.0).
+- **Requires Neroland Core 1.38.0 or newer** (below 2.0).
 - Mod id: `nerofactions` · package `za.co.neroland.nerofactions`
 - The build is the repo root, with a flattened cross-loader structure driven by Stonecutter:
   - `common/` — shared, loader-agnostic source spliced into every loader node

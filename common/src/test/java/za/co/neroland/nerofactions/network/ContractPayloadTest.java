@@ -22,7 +22,7 @@ class ContractPayloadTest {
         assertFalse(request.matches(4, 5, null));
         assertFalse(new ContractIntent(4, null, contract.id(), 5, 0, 1).valid());
         assertFalse(new ContractIntent(4, contract.faction(), contract.id(), 5, -1, 1).valid());
-        assertFalse(new ContractIntent(4, contract.faction(), contract.id(), 5, 3, 1).valid());
+        assertFalse(new ContractIntent(4, contract.faction(), contract.id(), 5, 4, 1).valid());
         assertFalse(new ContractIntent(4, contract.faction(), contract.id(), 5, 0, 3).valid());
     }
 
@@ -30,7 +30,9 @@ class ContractPayloadTest {
     void snapshotRoundTripsAndOversizedListsAreRejected() {
         var row = new ContractSnapshot.Row(ContractFixtures.FACTION, Identifier.parse("nerofactions:miner_union/test_0"),
                 0, "deliver", "minecraft:iron_ingot", 4, 16, 25, 10L, false);
-        var snapshot = new ContractSnapshot(List.of(row), 5, true, "gui.nerofactions.contract.delivered");
+        var snapshot = new ContractSnapshot(List.of(row), 5, true, "gui.nerofactions.contract.delivered",
+                List.of(new ContractSnapshot.Front(Identifier.parse("nerofactions:space_guild"), "Void Cult",
+                        Identifier.parse("minecraft:overworld"), 128, -128)));
         var buf = new FriendlyByteBuf(Unpooled.buffer());
         try {
             ContractSnapshot.STREAM_CODEC.encode(buf, snapshot);

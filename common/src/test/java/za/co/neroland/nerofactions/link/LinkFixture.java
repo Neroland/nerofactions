@@ -1,5 +1,6 @@
 package za.co.neroland.nerofactions.link;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,6 +19,7 @@ import za.co.neroland.nerofactions.data.FactionMembershipState;
 import za.co.neroland.nerofactions.data.FactionReputationState;
 import za.co.neroland.nerofactions.data.OutpostVisits;
 import za.co.neroland.nerofactions.link.FactionsLinkSnapshots.GearSet;
+import za.co.neroland.nerofactions.network.SectorSnapshot;
 
 /**
  * Direct stores behind {@link FactionsLinkSnapshots.View} — the same reads production makes, no
@@ -39,6 +41,7 @@ final class LinkFixture implements FactionsLinkSnapshots.View {
     final ContractState contractState = new ContractState();
     final OutpostVisits visits = new OutpostVisits();
     final Set<UUID> online = new HashSet<>();
+    final Map<UUID, SectorSnapshot> sectors = new HashMap<>();
 
     LinkFixture(FactionDefinition... definitions) {
         for (FactionDefinition definition : definitions) {
@@ -71,5 +74,6 @@ final class LinkFixture implements FactionsLinkSnapshots.View {
     @Override public boolean rerollAvailable(UUID player) { return contractState.rerollAvailable(player); }
     @Override public List<ContractState.Entry> contracts(UUID player) { return contractState.entries(player); }
     @Override public JsonArray outpostsVisited(UUID player) { return visits.export(player); }
+    @Override public SectorSnapshot sector(UUID player) { return sectors.get(player); }
     @Override public List<GearSet> gearSets() { return GEAR; }
 }

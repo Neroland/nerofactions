@@ -3,7 +3,7 @@
 Player- and server-admin documentation for **NeroFactions**, the reputation and allegiance
 mod of the Neroland sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
-NeroFactions requires **Neroland Core 1.37.3 or newer** (below 2.0). It runs on
+NeroFactions requires **Neroland Core 1.38.0 or newer** (below 2.0). It runs on
 Minecraft 1.20 through 26.4.1: Fabric on every version, NeoForge from 1.20.2, and Forge on every version except 1.20.5.
 
 NeroFactions gives your world **seven factions worth picking a side over**. Every player
@@ -17,7 +17,8 @@ get, and which one-time rewards and progression gates open.
 
 Use a Faction Registry to choose an allegiance, then visit a Contract Board to
 take daily assignments. Faction outposts offer both, alongside an Envoy, Guards
-and the faction's own Trade Terminal.
+and the faction's own Trade Terminal. Every outpost holds the ground around it, and your
+contracts move the lines: see [Territory](Territory).
 
 ## Contents
 
@@ -30,6 +31,7 @@ and the faction's own Trade Terminal.
 - [Trading](Trading) — the Faction Trade Terminal: membership, sneak-cycling, tier-scaled
   offers, earning standing by trading, and buying your faction's banner.
 - [Outposts and Guards](Outposts-and-Guards) — discovering outposts and trading with Envoys.
+- [Territory](Territory) — sectors, fronts, home ground perks, the Sector Standard and the War Table.
 - [Contracts](Contracts) — the standalone Contract Board, daily objectives and rewards.
 - [Faction gear](Faction-Gear) — armour sets, active bonuses and trade-offs.
 - [Machines](Machines) — faction machines, including the Community Workbench.
@@ -45,7 +47,7 @@ and the faction's own Trade Terminal.
 
 - **Minecraft 1.20 through 26.4.1** on **NeoForge** (1.20.2 and newer), **MinecraftForge/Forge** (not 1.20.5) or
   **Fabric**.
-- **Neroland Core 1.37.3 or newer** — required, and the only dependency. NeroFactions
+- **Neroland Core 1.38.0 or newer** — required, and the only dependency. NeroFactions
   refuses to load against an older Core.
 - Everything else is optional: with **NeroQuests** installed, the shipped quest chapter
   *Standing Among the Stars* appears in the quest book, quests can pay reputation and gate on

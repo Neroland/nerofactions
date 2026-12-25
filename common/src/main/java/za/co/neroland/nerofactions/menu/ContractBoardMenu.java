@@ -18,6 +18,7 @@ import za.co.neroland.nerofactions.network.ContractSnapshot;
 import za.co.neroland.nerofactions.platform.Services;
 import za.co.neroland.nerofactions.registry.NeroFactionsBlocks;
 import za.co.neroland.nerofactions.registry.NeroFactionsMenus;
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerolandcore.economy.CurrencyApi;
 
 public final class ContractBoardMenu extends AbstractContainerMenu {
@@ -63,7 +64,17 @@ public final class ContractBoardMenu extends AbstractContainerMenu {
                 ? "gui.nerofactions.contract.delivered" : "gui.nerofactions.contract.no_items";
         else if (intent.action() == 2) feedback = ContractService.reroll(player, intent.faction(), intent.slot())
                 ? "gui.nerofactions.contract.rerolled" : "gui.nerofactions.contract.reroll_refused";
-        else feedback = ContractService.claim(player, intent.faction(), intent.slot());
+        else {
+            feedback = ContractService.claim(player, intent.faction(), intent.slot());
+            if (ContractService.wasClaimed(feedback)) {
+                access.execute((level, pos) -> {
+                    if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                        Territory.contractClaimed(serverLevel, pos, intent.faction(),
+                                intent.slot() == ContractService.FRONT_SLOT);
+                    }
+                });
+            }
+        }
         refresh();
     }
 
@@ -77,7 +88,7 @@ public final class ContractBoardMenu extends AbstractContainerMenu {
         var state = ContractState.get(owner.level().getServer());
         boolean enabled = NeroFactionsConfig.CONTRACTS_ENABLED.get();
         Services.NETWORK.sendToPlayer(owner, new ContractSnapshot(entries, state.day(owner.getUUID()),
-                enabled && state.rerollAvailable(owner.getUUID()), enabled ? feedback : "gui.nerofactions.contract.disabled"));
+                enabled && state.rerollAvailable(owner.getUUID()), enabled ? feedback : "gui.nerofactions.contract.disabled", Territory.contractFronts(owner)));
     }
 
     @Override

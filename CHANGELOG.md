@@ -7,6 +7,36 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-25
+
+### Added
+
+- **Territory.** The seven factions hold sectors of 16 by 16 chunks around the outposts players find. Influence moves
+  with contracts, Guard kills, faction wars and a small daily drift, and a sector changes hands once a new leader has
+  kept its lead for a full day.
+- **Open fronts.** Up to three contested sectors at a time are the server's fronts. While your faction is on one, the
+  Contract Board offers a fourth daily contract that pushes it.
+- **Home ground.** On ground your faction holds, Members get 10% better Trade Terminal rates, 20% more contract
+  reputation and slower hunger, and Guards come to their defence. Ground held by a rival costs the rival surcharge.
+- **Sector Standard**, a flag that shows who holds the sector it stands in, and the **War Table**, which projects the
+  sectors around it.
+- A small sector panel when you enter a sector. Turn it off or keep it on screen with `sectorPanelEnabled` and
+  `sectorPanelSeconds`.
+- Guards patrol the held sector around an outpost while a player is near.
+- `/nerofactions territory`, and `/nerofactions territory set` for operators.
+- Two map layers for map mods that read Neroland Core's map API: Faction territory and Contested ground.
+- A `territory` section in the companion app module (schema 3) with the state of the sector you stand in.
+- Two quests in the Standing chapter: turn a sector and win a front.
+- Server settings for all of it under `territory*`; `territoryEnabled=false` turns it off.
+- The gallery and the demo world exhibit show the new blocks.
+
+### Changed
+
+- Guards have their own body and a uniform for each faction instead of a vanilla mob's.
+- The gallery now needs an empty 49 × 5 × 4 space.
+- Requires Neroland Core 1.38.0.
+- Builds against NeroEconomy 0.15.0 and Nerospace 2.21.1.
+
 ## [0.14.0] - 2026-12-24
 
 ### Added

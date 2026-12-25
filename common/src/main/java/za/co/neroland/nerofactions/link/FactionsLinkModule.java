@@ -14,7 +14,7 @@ public final class FactionsLinkModule {
     public static final String MODULE_ID = NeroFactionsCommon.MOD_ID;
 
     /** The snapshot/event schema revision. Bump on any change to a section's or payload's shape. */
-    public static final int SCHEMA_VERSION = 2;
+    public static final int SCHEMA_VERSION = 3;
 
     /** Section: the requester's own standing per faction, with the resolved tier. */
     public static final String SECTION_STANDING = "standing";
@@ -28,6 +28,8 @@ public final class FactionsLinkModule {
     public static final String SECTION_CONTRACTS = "contracts";
     public static final String SECTION_GEAR = "gear";
     public static final String SECTION_OUTPOSTS_VISITED = "outposts_visited";
+    /** Section: the sector the requester stands in right now, while they are online. */
+    public static final String SECTION_TERRITORY = "territory";
     public static final String TOPIC_CONTRACT_COMPLETED = "contract_completed";
 
     private FactionsLinkModule() {

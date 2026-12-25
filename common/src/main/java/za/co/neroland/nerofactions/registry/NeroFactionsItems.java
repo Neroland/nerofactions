@@ -69,6 +69,22 @@ public final class NeroFactionsItems {
             key -> loreBlock(NeroFactionsBlocks.QUOTA_BOARD.get(), "tooltip.nerofactions.quota_board"));
     *///?}
 
+    //? if >=1.20.5 {
+    public static final RegistryEntry<BlockItem> SECTOR_STANDARD = ITEMS.register("sector_standard",
+            key -> new BlockItem(NeroFactionsBlocks.SECTOR_STANDARD.get(),
+                    new Item.Properties().setId(key).useBlockDescriptionPrefix().component(DataComponents.LORE,
+                            new ItemLore(List.of(Component.translatable("tooltip.nerofactions.sector_standard"))))));
+    public static final RegistryEntry<BlockItem> WAR_TABLE = ITEMS.register("war_table",
+            key -> new BlockItem(NeroFactionsBlocks.WAR_TABLE.get(),
+                    new Item.Properties().setId(key).useBlockDescriptionPrefix().component(DataComponents.LORE,
+                            new ItemLore(List.of(Component.translatable("tooltip.nerofactions.war_table"))))));
+    //?} else {
+    /*public static final RegistryEntry<BlockItem> SECTOR_STANDARD = ITEMS.register("sector_standard",
+            key -> loreBlock(NeroFactionsBlocks.SECTOR_STANDARD.get(), "tooltip.nerofactions.sector_standard"));
+    public static final RegistryEntry<BlockItem> WAR_TABLE = ITEMS.register("war_table",
+            key -> loreBlock(NeroFactionsBlocks.WAR_TABLE.get(), "tooltip.nerofactions.war_table"));
+    *///?}
+
     public static final RegistryEntry<UnionBreaker> UNION_BREAKER = ITEMS.register("union_breaker",
             key -> new UnionBreaker(new Item.Properties().setId(key)));
 
@@ -212,7 +228,7 @@ public final class NeroFactionsItems {
     /** Every NeroFactions item, in display order, for {@link NeroFactionsCreativeTab}, which resolves each one. */
     public static List<Supplier<? extends ItemLike>> creativeContents() {
         List<Supplier<? extends ItemLike>> contents = new ArrayList<>(List.<Supplier<? extends ItemLike>>of(TRADE_TERMINAL::get,
-                FACTION_REGISTRY::get, CONTRACT_BOARD::get, QUOTA_BOARD::get, UNION_BREAKER::get,
+                FACTION_REGISTRY::get, CONTRACT_BOARD::get, SECTOR_STANDARD::get, WAR_TABLE::get, QUOTA_BOARD::get, UNION_BREAKER::get,
                 VOID_ALTAR::get, RIFT_BLADE::get, NAVIGATION_BEACON::get, GUILD_GRAPPLE::get,
                 DECONSTRUCTOR::get, COMMUNITY_WORKBENCH::get, ATMOSPHERE_PROCESSOR::get, CORPORATE_TERMINAL::get,
                 EXECUTIVE_STAMP::get, CORPORATE_WRIT::get, SALVAGE_SCANNER::get, SURVEY_SPADE::get, SETTLER_MULTITOOL::get));

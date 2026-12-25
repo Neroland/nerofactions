@@ -7,16 +7,25 @@
 ## The mod
 
 - **NeroFactions** is the reputation and allegiance mod built on Neroland Core. The source is
-  **0.14.0**, with seven factions, a Registry, a daily Contract Board, outposts,
-  equipment sets, seven signature machines and a requester-scoped schema 2 link module.
+  **0.15.0**, with seven factions, a Registry, a daily Contract Board, outposts,
+  equipment sets, seven signature machines, faction territory and a requester-scoped schema 3 link module.
   The changelog lists the deferred signature features.
+- **Territory (0.15.0).** `territory/`: sectors of 16x16 chunks per dimension with influence 0..1000 per faction (pure
+  rules in `SectorRules`, `FrontRules`, `TerritoryMap`; facade `Territory`). The store `nerofactions:territory`
+  (`TerritoryState`, through `SavedDataRecovery`) is world data: never put a player in it, never load a chunk for it, at
+  most 2048 sectors a dimension and 64 drifted a tick. A sector is created only by `Territory.outpostFound`, when a player
+  stands inside a generated outpost (`/place structure` leaves no structure record, so such an outpost is never found; the
+  gallery capture's `outpost` command records one). Record gates `first_sector_turned` and `front_won` are never read for
+  access. The War Table draws through Core's hologram helper. Generated assets: `tools/gen_territory.py` and
+  `tools/gen_textures.py` (`--check`); edit the Python. Link schema 3 (`territory` section). `ShippedSourceConsistencyTest`
+  allows no range expressions in `//?` blocks: chain `if <a` / `else if <b`.
 - **Demo exhibit (0.14.0).** `demo/NeroFactionsDemoModule` is the exhibit for Core's Nero Mods Demo world (`>=26.3` only).
   It poses the gallery's residents, armour and banners through `command/FactionGallery` and places the shipped Space
   Guild outpost template without a structure start, so a visit is never recorded. After a change to an outpost, a
   machine or the gallery helpers, check it with `:fabric:26.4.1:captureDemo` (shots in `demo_shots.json`, images in
   `art/demo/`).
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
-- Core pin: **1.37.3**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
+- Core pin: **1.38.0**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
   1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (60 cells). The development
   and runtime acceptance target is 26.4.1. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
 

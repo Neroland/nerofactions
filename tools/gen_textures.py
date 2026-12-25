@@ -271,12 +271,12 @@ def union_exosuit_textures():
         yield f"item/union_exosuit_{part}", image
 
 
-def resident_skin(accent, rows, guard=False, legacy=False):
+def resident_skin(accent, rows):
     image = Image.new("RGBA", (64, 64))
     draw = ImageDraw.Draw(image)
-    fabric = "#242d36" if guard else "#3d4d56"
-    shadow = "#171e27" if guard else "#29383c"
-    skin = "#8e7774" if guard else "#b68769"
+    fabric = "#3d4d56"
+    shadow = "#29383c"
+    skin = "#b68769"
 
     def face(bounds, base, highlight):
         x1, y1, x2, y2 = bounds
@@ -295,22 +295,11 @@ def resident_skin(accent, rows, guard=False, legacy=False):
     face((0, 38, 27, 63), fabric, accent)
     face((44, 22, 59, 33), fabric, accent)
     face((40, 38, 63, 61), fabric, accent)
-    if guard and not legacy:
-        face((40, 0, 55, 7), shadow, accent)
-        face((32, 8, 63, 19), fabric, accent)
-        draw.rectangle((40, 12, 47, 15), fill="#181c22")
-        draw.line((41, 13, 46, 13), fill=accent)
-    elif not legacy:
-        face((30, 47, 63, 63), shadow, accent)
-        draw.line((0, 55, 27, 55), fill=accent)
+    face((30, 47, 63, 63), shadow, accent)
+    draw.line((0, 55, 27, 55), fill=accent)
     badge = motif(rows, (243, 237, 223, 255)).resize((5, 5), Image.Resampling.NEAREST)
     image.alpha_composite(badge, (22, 25))
-    if not legacy:
-        image.alpha_composite(badge, (7, 46))
-    else:
-        face((40, 16, 55, 31), fabric, accent)
-        image.paste(image.crop((40, 16, 56, 32)), (32, 48))
-        image.paste(image.crop((0, 16, 16, 32)), (16, 48))
+    image.alpha_composite(badge, (7, 46))
     return image
 
 
@@ -353,8 +342,6 @@ def textures():
         yield from banner_assets(faction, accent, rows)
         yield from trim_assets(faction, accent, rows)
         yield f"entity/outpost/{faction}_envoy", resident_skin(accent, rows)
-        yield f"entity/outpost/{faction}_guard", resident_skin(accent, rows, guard=True)
-        yield f"entity/outpost/{faction}_guard_legacy", resident_skin(accent, rows, guard=True, legacy=True)
 
 
 def guild_grapple():

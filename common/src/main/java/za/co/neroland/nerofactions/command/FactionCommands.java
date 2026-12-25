@@ -43,6 +43,7 @@ import za.co.neroland.nerofactions.reputation.ReputationSources;
 import za.co.neroland.nerofactions.telemetry.NeroFactionsTelemetry;
 import za.co.neroland.nerofactions.content.faction.FactionAccess;
 import za.co.neroland.nerofactions.content.faction.OutpostFaction;
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerofactions.trade.TerminalOffers;
 import za.co.neroland.nerofactions.trade.TerminalSessions;
 import za.co.neroland.nerolandcore.reputation.ReputationApi;
@@ -60,6 +61,8 @@ import za.co.neroland.nerolandcore.command.CommandArguments;
  * /nerofactions leave &lt;faction&gt;                           (players, no permission)
  * /nerofactions data export                               (players, no permission — own data)
  * /nerofactions data export &lt;player&gt;                      (LEVEL_GAMEMASTERS)
+ * /nerofactions territory                                (players, no permission)
+ * /nerofactions territory set &lt;faction&gt; &lt;influence&gt;     (LEVEL_GAMEMASTERS)
  * /nerofactions reload-check                              (LEVEL_GAMEMASTERS)
  * /nerofactions admin grant &lt;player&gt; &lt;faction&gt; &lt;amount&gt;   (LEVEL_GAMEMASTERS)
  * /nerofactions admin revoke &lt;player&gt; &lt;faction&gt; &lt;amount&gt;  (LEVEL_GAMEMASTERS)
@@ -145,6 +148,7 @@ public final class FactionCommands {
                                 .then(Commands.argument("offer", CommandArguments.integer(1, 64))
                                         .executes(ctx -> runSafely(ctx.getSource(), "terminal buy",
                                                 () -> creditBuy(ctx))))))
+                .then(TerritoryCommand.command())
                 .then(Commands.literal("reload-check")
                         .requires(VersionCompat.gamemasters())
                         .executes(ctx -> runSafely(ctx.getSource(), "reload-check",
@@ -183,7 +187,7 @@ public final class FactionCommands {
      * namespace, so {@link #resolveFaction} retries bare input against {@code nerofactions:} for
      * operator convenience.
      */
-    private static RequiredArgumentBuilder<CommandSourceStack, Identifier> factionArgument() {
+    static RequiredArgumentBuilder<CommandSourceStack, Identifier> factionArgument() {
         return Commands.argument("faction", IdentifierArgument.id())
                 .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
@@ -723,13 +727,16 @@ public final class FactionCommands {
     /** The credit offers the player's current standing unlocks at this faction's counter. */
     private static List<TerminalOffers.CreditOffer> creditOffersFor(MinecraftServer server,
             ServerPlayer player, FactionDefinition faction) {
+        TerminalSessions.TerminalVisit visit = TerminalSessions.lastTerminal(player.getUUID());
+        BlockPos pos = visit == null ? player.blockPosition() : BlockPos.of(visit.pos());
         FactionTier tier = FactionTiers.tierOf(faction,
                 ReputationApi.getReputation(player.getUUID(), faction.id()));
         return TerminalOffers.creditOffers(faction, tier,
                 NeroFactionsConfig.DISCOUNT_CAP_PERCENT.get(),
                 NeroFactionsConfig.SURCHARGE_CAP_PERCENT.get(),
                 NeroFactionsConfig.TERMINAL_CREDITS_PER_EMERALD.get(),
-                FactionAccess.evaluate(server, player.getUUID(), faction));
+                Territory.terminalAccess(player, player.level(), pos, faction),
+                Territory.tradePerkPercent(player, player.level(), pos));
     }
 
     /**
@@ -759,7 +766,7 @@ public final class FactionCommands {
             source.sendFailure(Component.translatable("message.nerofactions.terminal.not_member"));
             return null;
         }
-        FactionAccess access = FactionAccess.evaluate(server, playerId, faction);
+        FactionAccess access = Territory.terminalAccess(player, player.level(), pos, faction);
         if (access.refusesService()) {
             source.sendFailure(TradeTerminalBlock.refusal(faction, access));
             return null;
@@ -851,7 +858,7 @@ public final class FactionCommands {
 
     // --- plumbing -------------------------------------------------------------------------------
 
-    private static int noServer(CommandSourceStack source) {
+    static int noServer(CommandSourceStack source) {
         source.sendFailure(Component.translatable("command.nerofactions.no_server"));
         return 0;
     }
@@ -861,7 +868,7 @@ public final class FactionCommands {
      * anonymous telemetry event instead of a Brigadier stack trace in chat. The captured context is
      * the subcommand name only — never its arguments.
      */
-    private static int runSafely(CommandSourceStack source, String subcommand, CommandBody body) {
+    static int runSafely(CommandSourceStack source, String subcommand, CommandBody body) {
         try {
             return body.run();
         } catch (RuntimeException e) {
@@ -873,7 +880,7 @@ public final class FactionCommands {
     }
 
     @FunctionalInterface
-    private interface CommandBody {
+    interface CommandBody {
 
         int run();
     }

@@ -11,6 +11,7 @@ Seven factions want your help, and their enemies are watching. You pick one, tak
 - 🛡️ **Armour that changes your play style.** Seven full sets, each with a strength and a trade-off. Glide down slowly in the Guild Flight Suit, or breathe underwater in the Authority Environment Suit.
 - ⛏️ **Tools nobody else has.** Swing the 3x3 Union Breaker, pull yourself along with the Guild Grapple or blind your enemies with the Rift Blade.
 - 📜 **Three fresh contracts a day.** Deliver, craft, defeat or explore. There are 42 in all, six for each faction, and one reroll a day if you do not like your luck.
+- 🚩 **Territory to fight over.** Factions hold the land around their outposts. Your contracts push the lines, home ground gives you better trades, and the War Table shows who is winning.
 - ⚙️ **Seven signature machines.** The Salvagers' Deconstructor pulls materials back out of gear you no longer need. The Free Colonists' Community Workbench has storage you can share with invited members.
 - 🏕️ **Outposts out in the wild.** Every faction has them, with an envoy to meet, guards on duty, a contract board and a trader.
 - ⚖️ **Loyalty has a price.** You serve one faction at a time, walking out costs standing, and helping one side can anger its enemies.
@@ -29,7 +30,7 @@ Seven factions want your help, and their enemies are watching. You pick one, tak
 
 All optional. NeroFactions is complete without them.
 
-- [NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests): 47 extra quests in the Standing Among the Stars chapter.
+- [NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests): 49 extra quests in the Standing Among the Stars chapter.
 - [NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy): faction treasuries, member discounts, and contracts that pay credits.
 - [NeroEvents](https://www.curseforge.com/minecraft/mc-mods/neroevents): faction wars, where rival members fight to hold beacons.
 - [NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps): the outposts you discover stay on your own map.

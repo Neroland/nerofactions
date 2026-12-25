@@ -194,6 +194,43 @@ public final class NeroFactionsConfig {
                     + "0 disables this mod's sweep. Players with no Core activity record are never "
                     + "auto-purged (their inactivity cannot be established).");
 
+    // --- Territory (server-authoritative, the panel client-local) -----------
+
+    public static final ConfigValue<Boolean> TERRITORY_ENABLED = SCHEMA.bool(
+            "territoryEnabled", true, true,
+            "Factions hold sectors of 16 by 16 chunks around the outposts players find. Off: no sectors, fronts, "
+                    + "patrols, perks or map layer; what was held is kept for when it is turned on again.");
+
+    public static final ConfigValue<Integer> TERRITORY_DRIFT = SCHEMA.intRange(
+            "territoryDriftPerDay", 5, 0, 100, true,
+            "Influence a holder gains in its sector each Overworld day, up to 600 of 1000. The push of enemy "
+                    + "holders next door (three fifths) and the spread into open ground (twelve fifths) follow it. "
+                    + "0 stops all daily change; only players move influence then.");
+
+    public static final ConfigValue<Integer> TERRITORY_TRADE_PERCENT = SCHEMA.intRange(
+            "territoryTradePerkPercent", 10, 0, 50, true,
+            "How much better Trade Terminal rates are for a Member on ground their faction holds. 0 turns it off.");
+
+    public static final ConfigValue<Integer> TERRITORY_CONTRACT_PERCENT = SCHEMA.intRange(
+            "territoryContractPerkPercent", 20, 0, 100, true,
+            "Extra contract reputation for a Member who claims on ground their faction holds. 0 turns it off.");
+
+    public static final ConfigValue<Integer> TERRITORY_HUNGER_PERCENT = SCHEMA.intRange(
+            "territoryHungerPerkPercent", 10, 0, 50, true,
+            "How much slower a Member gets hungry on ground their faction holds. 0 turns it off.");
+
+    public static final ConfigValue<Integer> TERRITORY_PATROLS = SCHEMA.intRange(
+            "territoryPatrolGuards", 2, 0, 4, true,
+            "Guards that walk a held sector around its outpost while a player is near. 0 turns patrols off.");
+
+    public static final ConfigValue<Integer> SECTOR_PANEL_SECONDS = SCHEMA.intRange(
+            "sectorPanelSeconds", 15, 0, 600, false,
+            "This computer only: how long the sector panel stays after you enter a sector or something in it "
+                    + "changes. 0 keeps it on screen.");
+
+    public static final ConfigValue<Boolean> SECTOR_PANEL = SCHEMA.bool(
+            "sectorPanelEnabled", true, false, "This computer only: show the sector panel.");
+
     // --- Soft integrations (server-authoritative) ---------------------------
 
     public static final ConfigValue<Integer> COMBAT_AWARD_BASE = SCHEMA.intRange(
