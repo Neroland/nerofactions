@@ -94,6 +94,11 @@ names, IP addresses, chat or player coordinates.
   number of writs you stamped that day. A newer day replaces older counters. Writs carry no
   player identity.
 
+The **territory** store is world data, not player data: for each sector it holds its coordinates,
+each faction's influence, the holder and which factions have an outpost there. It never records who
+found an outpost, claimed a contract or killed a Guard. Two personal milestones, a sector that turned
+to your faction and a front it won while you were online, are record gates like the ones above.
+
 Some state lives **only in server memory** and is never written to disk:
 
 - **Last-used trade terminal:** the faction you selected and the terminal you last used
@@ -115,7 +120,8 @@ Other things the mod does with player data:
   target (dimension and the beacon's position) into **your own** compass item. This only happens
   when you do it, and the mod keeps no record of it.
 - **In-game standing view:** the server sends only your own standings, tiers, memberships,
-  cooldown and contracts to your client, with public faction presentation data. The client keeps
+  cooldown and contracts to your client, with public faction presentation data and the state of the
+  sector you stand in. The client keeps
   this in memory and clears it on disconnect and after an online erasure.
 - **What is announced in-game:** when your standing crosses a tier boundary, NeroFactions
   announces it to other installed Neroland mods on Neroland Core's in-process event bus. The
@@ -137,7 +143,8 @@ Other things the mod does with player data:
 - **NeroLink companion module:** if the server also runs the separate NeroLink bridge mod, a
   companion app you have paired can read **your own** NeroFactions data through these sections:
   `standing`, `membership`, `contracts`, `gear` (which faction gear sets your standing unlocks)
-  and `outposts_visited`. Every response is scoped to the requesting player's own UUID: there is
+  `outposts_visited` and `territory` (the holder, state and influence of the sector you stand in while
+  you are online, never its position). Every response is scoped to the requesting player's own UUID: there is
   no roster, no aggregate and no parameter that can name another player, and operators get no
   wider scope. The module has one action, `reroll_contract`, which spends your own daily
   contract reroll while you are online on the server; it is rate-limited and can be switched off

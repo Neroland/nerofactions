@@ -67,7 +67,7 @@ neroland {
     rename("1.20.5", """super\.getUpdateTag\(registries\)""", "super.getUpdateTag()")
     rename("1.20.5", """saveCustomOnly\(registries\)""", "saveWithoutMetadata()")
     rename("1.20.5", """\bItemStack\.OPTIONAL_CODEC\b""", "ItemStack.CODEC")
-    rename("1.20.5", """\bprotected (BlockState rotate|BlockState mirror|RenderShape getRenderShape|BlockState updateShape|void onRemove|VoxelShape getShape|float getDestroyProgress|boolean hasAnalogOutputSignal|int getAnalogOutputSignal)\(""", "public \$1(")
+    rename("1.20.5", """\bprotected (BlockState rotate|BlockState mirror|void tick(?=\(BlockState)|RenderShape getRenderShape|BlockState updateShape|void onRemove|VoxelShape getShape|float getDestroyProgress|boolean hasAnalogOutputSignal|int getAnalogOutputSignal)\(""", "public \$1(")
     rename("1.20.5", """void defineSynchedData\(SynchedEntityData\.Builder builder\)""", "void defineSynchedData()")
     rename("1.20.5", """super\.defineSynchedData\(builder\);""", "super.defineSynchedData();")
     rename("1.20.5", """\bMath\.clamp\(""", "net.minecraft.util.Mth.clamp(")

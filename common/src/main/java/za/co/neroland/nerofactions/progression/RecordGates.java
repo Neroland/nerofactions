@@ -46,6 +46,12 @@ public final class RecordGates {
     /** Completed contracts (the per-player count {@code ContractState} already keeps) that open the gate. */
     public static final long CONTRACTS_FOR_GATE = 10;
 
+    /** A sector turned to one of the player's factions. */
+    public static final Identifier FIRST_SECTOR_TURNED = id("first_sector_turned");
+
+    /** One of the player's factions won an open front. */
+    public static final Identifier FRONT_WON = id("front_won");
+
     private static final String MEMBER_SUFFIX = "_member";
     private static final String FULL_SET_PREFIX = "full_set_";
 
@@ -69,6 +75,16 @@ public final class RecordGates {
     /** Records that the player found an outpost. Opening an open gate changes nothing. */
     public static void onOutpostFound(MinecraftServer server, UUID player) {
         openOnce(server, player, OUTPOST_FOUND);
+    }
+
+    /** Records that a sector turned to the player's faction while they were playing. */
+    public static void onSectorTurned(MinecraftServer server, UUID player) {
+        openOnce(server, player, FIRST_SECTOR_TURNED);
+    }
+
+    /** Records that the player's faction won an open front while they were playing. */
+    public static void onFrontWon(MinecraftServer server, UUID player) {
+        openOnce(server, player, FRONT_WON);
     }
 
     /** Records the contract milestone once the player's completed count reaches {@link #CONTRACTS_FOR_GATE}. */

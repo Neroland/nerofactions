@@ -1,0 +1,7 @@
+{
+  "parent": "nerofactions:block/sector_standard",
+  "textures": {
+    "cloth": "nerofactions:block/sector_standard/nero_corporation",
+    "lamp": "nerofactions:block/sector_standard/nero_corporation_lamp"
+  }
+}

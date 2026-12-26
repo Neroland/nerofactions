@@ -26,7 +26,19 @@ import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -69,6 +81,10 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
                 .adjustSettings(settings -> {
                     settings.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
                     settings.setAllowCommands(true);
+                    // A flat world, so the shots on the ground always find it at the same height.
+                    settings.setWorldType(new WorldCreationUiState.WorldTypeEntry(settings.getSettings()
+                            .worldgenLoadContext().lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET)
+                            .getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT)));
                 })
                 .create()) {
             world.getConnection().waitForChunksRender();
@@ -192,6 +208,11 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
             }
             if (command.startsWith("wait ")) {
                 hold(context, home, yaw, pitch, Integer.parseInt(command.substring(5).trim()));
+            } else if (command.startsWith("outpost ")) {
+                String[] at = command.split(" +");
+                BlockPos pos = new BlockPos(Integer.parseInt(at[2]), Integer.parseInt(at[3]), Integer.parseInt(at[4]));
+                world.getServer().runOnServer(server -> placeOutpost(server.overworld(), at[1], pos));
+                hold(context, home, yaw, pitch, 1);
             } else if (command.startsWith("/")) {
                 final String sent = command.substring(1);
                 context.runOnClient(mc -> mc.player.connection.sendCommand(sent));
@@ -203,6 +224,31 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
                 hold(context, home, yaw, pitch, 1);
             }
         }
+    }
+
+    /**
+     * Builds an outpost and records it in its chunks as world generation does. {@code /place structure} leaves that
+     * record out, so an outpost it built is never discovered and its sector never appears.
+     */
+    private static void placeOutpost(ServerLevel level, String id, BlockPos pos) {
+        ResourceKey<Structure> key = ResourceKey.create(Registries.STRUCTURE, Identifier.parse(id));
+        Holder<Structure> structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(key);
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        RandomState random = level.getChunkSource().randomState();
+        StructureStart start = structure.value().generate(structure, level.dimension(), level.registryAccess(),
+                generator, generator.getBiomeSource(), random.createClimateSampler(SamplerContext.EMPTY_UNCACHED),
+                random, level.getStructureTemplateManager(), level.getSeed(), ChunkPos.containing(pos), level,
+                biome -> true);
+        BoundingBox box = start.getBoundingBox();
+        ChunkPos home = start.getChunkPos();
+        level.getChunk(home.x(), home.z()).setStartForStructure(structure.value(), start);
+        ChunkPos.rangeClosed(ChunkPos.containing(new BlockPos(box.minX(), 0, box.minZ())),
+                ChunkPos.containing(new BlockPos(box.maxX(), 0, box.maxZ()))).forEach(chunk -> {
+                    level.getChunk(chunk.x(), chunk.z()).addReferenceForStructure(structure.value(), home.pack());
+                    start.placeInChunk(level, level.structureManager(), generator, level.getRandom(),
+                            new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(),
+                                    chunk.getMaxBlockX(), level.getMaxY(), chunk.getMaxBlockZ()), chunk);
+                });
     }
 
     /** Waits for a screen to open, then for it to fill in; logs when none opened. */

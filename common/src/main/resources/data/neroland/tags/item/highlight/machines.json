@@ -12,6 +12,14 @@
     {
       "id": "nerofactions:contract_board",
       "required": false
+    },
+    {
+      "id": "nerofactions:sector_standard",
+      "required": false
+    },
+    {
+      "id": "nerofactions:war_table",
+      "required": false
     }
   ]
 }

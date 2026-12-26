@@ -36,8 +36,9 @@ The shots are data, in `fabric/src/gametest/resources/gallery_shots.json`:
   name), `hud` (show the HUD for this shot) and `renderDistance`. `{player}` in a command is the capture account's
   name.
 
-In a command list, `wait <ticks>` waits, a command that starts with `/` is sent by the player, and any other runs on
-the server as the player.
+In a command list, `wait <ticks>` waits, `outpost <id> <x> <y> <z>` builds an outpost that can be discovered (one built
+by `/place structure` can not), a command that starts with `/` is sent by the player, and any other runs on the server
+as the player.
 
 ## Add or retune a shot
 

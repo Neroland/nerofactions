@@ -66,7 +66,7 @@ public final class NeroFactionsData {
             za.co.neroland.nerofactions.network.StandingSync.send(server, player);
             var online = server.getPlayerList().getPlayer(player);
             if (online != null) za.co.neroland.nerofactions.platform.Services.NETWORK.sendToPlayer(online,
-                    new za.co.neroland.nerofactions.network.ContractSnapshot(java.util.List.of(), Long.MIN_VALUE, false, ""));
+                    new za.co.neroland.nerofactions.network.ContractSnapshot(java.util.List.of(), Long.MIN_VALUE, false, "", java.util.List.of()));
         } catch (Throwable t) {
             failure = FactionsStores.collect(failure, t);
         }

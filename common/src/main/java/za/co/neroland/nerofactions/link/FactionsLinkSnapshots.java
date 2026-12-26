@@ -2,15 +2,19 @@ package za.co.neroland.nerofactions.link;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -25,6 +29,9 @@ import za.co.neroland.nerofactions.contracts.ContractService;
 import za.co.neroland.nerofactions.data.ContractState;
 import za.co.neroland.nerofactions.data.FactionMembershipState;
 import za.co.neroland.nerofactions.data.OutpostVisits;
+import za.co.neroland.nerofactions.network.SectorSnapshot;
+import za.co.neroland.nerofactions.territory.Sector;
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerolandcore.economy.CurrencyApi;
 import za.co.neroland.nerofactions.data.FactionReputationState;
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
@@ -49,7 +56,9 @@ import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
  *       requester's own standing unlocks its pieces (TRUSTED or above) and whether they are
  *       eligible (unlocked <em>and</em> a member);</li>
  *   <li>{@code outposts_visited} — the factions and dimensions of outposts the requester has
- *       visited. Faction and dimension only — never a position.</li>
+ *       visited. Faction and dimension only — never a position;</li>
+ *   <li>{@code territory} — the sector the requester stands in while online: its holder, its state, the influence of
+ *       the requester's own faction there and the home-ground perks. Never a position, never who moved a value.</li>
  * </ul>
  *
  * <p>Any other section name yields an empty object, as Core's contract prescribes. No parameters
@@ -84,7 +93,8 @@ public final class FactionsLinkSnapshots implements LinkSnapshotProvider {
             FactionsLinkModule.SECTION_MEMBERSHIP,
             FactionsLinkModule.SECTION_CONTRACTS,
             FactionsLinkModule.SECTION_GEAR,
-            FactionsLinkModule.SECTION_OUTPOSTS_VISITED);
+            FactionsLinkModule.SECTION_OUTPOSTS_VISITED,
+            FactionsLinkModule.SECTION_TERRITORY);
 
     private final Stores stores;
 
@@ -136,6 +146,7 @@ public final class FactionsLinkSnapshots implements LinkSnapshotProvider {
                     root.add("outposts_visited", view.outpostsVisited(playerId));
                     yield root;
                 }
+                case FactionsLinkModule.SECTION_TERRITORY -> territory(view, playerId);
                 // Unknown section: nothing to say.
                 default -> new JsonObject();
             };
@@ -252,6 +263,48 @@ public final class FactionsLinkSnapshots implements LinkSnapshotProvider {
         return root;
     }
 
+    /**
+     * The sector the requester stands in: who holds it, whether it is contested, and what it does for them. Null when
+     * they are offline, the ground is nobody's or territory is off. Never where they are, and never who moved a value.
+     */
+    private static JsonObject territory(View view, UUID playerId) {
+        JsonObject root = envelope(view, playerId);
+        SectorSnapshot sector = view.sector(playerId);
+        root.addProperty("enabled", NeroFactionsConfig.TERRITORY_ENABLED.get());
+        root.add("sector", sector == null || !sector.known() ? JsonNull.INSTANCE : sector(sector));
+        return root;
+    }
+
+    private static JsonObject sector(SectorSnapshot sector) {
+        JsonObject row = new JsonObject();
+        row.addProperty("status", sector.status().name().toLowerCase(Locale.ROOT));
+        row.addProperty("contested", sector.status() == Sector.Status.CONTESTED);
+        row.addProperty("front", sector.front());
+        row.add("holder", side(sector.holder()));
+        row.add("own", side(sector.own()));
+        row.addProperty("home_ground", sector.homeGround());
+        row.addProperty("surcharge", sector.surcharge());
+        JsonObject perks = new JsonObject();
+        perks.addProperty("trade_percent", sector.homeGround() ? NeroFactionsConfig.TERRITORY_TRADE_PERCENT.get() : 0);
+        perks.addProperty("contract_percent",
+                sector.homeGround() ? NeroFactionsConfig.TERRITORY_CONTRACT_PERCENT.get() : 0);
+        perks.addProperty("hunger_percent",
+                sector.homeGround() ? NeroFactionsConfig.TERRITORY_HUNGER_PERCENT.get() : 0);
+        row.add("perks", perks);
+        return row;
+    }
+
+    private static JsonElement side(SectorSnapshot.Side side) {
+        if (!side.present()) {
+            return JsonNull.INSTANCE;
+        }
+        JsonObject row = new JsonObject();
+        row.addProperty("display_name", side.name());
+        row.addProperty("color", String.format(Locale.ROOT, "#%06X", side.colour() & 0xFFFFFF));
+        row.addProperty("influence", side.influence());
+        return row;
+    }
+
     // --- helpers ----------------------------------------------------------------
 
     private static JsonObject envelope(View view, UUID playerId) {
@@ -308,6 +361,10 @@ public final class FactionsLinkSnapshots implements LinkSnapshotProvider {
         List<ContractState.Entry> contracts(UUID player);
 
         JsonArray outpostsVisited(UUID player);
+
+        /** The sector the requester stands in, or {@code null} while they are offline. */
+        @Nullable
+        SectorSnapshot sector(UUID player);
 
         /** The faction armour sets (world content, not player data). */
         List<GearSet> gearSets();
@@ -368,6 +425,15 @@ public final class FactionsLinkSnapshots implements LinkSnapshotProvider {
             @Override public boolean rerollAvailable(UUID player) { return ContractState.get(server).rerollAvailable(player); }
             @Override public List<ContractState.Entry> contracts(UUID player) { return ContractState.get(server).entries(player); }
             @Override public JsonArray outpostsVisited(UUID player) { return OutpostVisits.get(server).export(player); }
+            @Override public SectorSnapshot sector(UUID player) {
+                ServerPlayer online = server.getPlayerList().getPlayer(player);
+                if (online == null) {
+                    return null;
+                }
+                Identifier dimension = online.level().dimension().identifier();
+                return Territory.view(server, online, dimension,
+                        Territory.sectorAt(server, dimension, online.blockPosition()));
+            }
             @Override public List<GearSet> gearSets() {
                 return Arrays.stream(FactionArmor.values()).map(set -> new GearSet(set.factionId(), set.id())).toList();
             }

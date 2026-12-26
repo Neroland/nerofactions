@@ -23,12 +23,17 @@ import za.co.neroland.nerofactions.data.ContractState;
 import za.co.neroland.nerofactions.data.FactionMembershipState;
 import za.co.neroland.nerofactions.data.FactionReputationState;
 import za.co.neroland.nerofactions.reputation.ReputationSources;
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerolandcore.economy.CoreCurrencies;
 import za.co.neroland.nerolandcore.economy.CurrencyApi;
 import za.co.neroland.nerolandcore.event.ThresholdEvents;
 
 public final class ContractService {
     public static final Identifier COMPLETED_CHANNEL = Identifier.parse("nerofactions:contract_completed");
+    /** The slot of the daily front contract, after the three ordinary ones. */
+    public static final int FRONT_SLOT = 3;
+    /** Contract slots per faction and day. */
+    public static final int SLOTS = 4;
     static final String NOT_READY = "gui.nerofactions.contract.not_ready";
     static final String COMPLETED = "gui.nerofactions.contract.completed";
     static final String CREDIT_REFUSED = "gui.nerofactions.contract.credit_refused";
@@ -69,8 +74,11 @@ public final class ContractService {
             var definition = definitions.get(faction);
             if (definition == null) continue;
             int standing = FactionReputationState.get(server).getReputation(player.getUUID(), faction);
-            state.ensure(player.getUUID(), faction, FactionTiers.tierOf(definition, standing).ordinal(),
-                    server.overworld().getSeed(), day, pool);
+            int tier = FactionTiers.tierOf(definition, standing).ordinal();
+            state.ensure(player.getUUID(), faction, tier, server.overworld().getSeed(), day, pool);
+            if (Territory.frontOf(server, faction) != null) {
+                state.ensureFront(player.getUUID(), faction, tier, server.overworld().getSeed(), pool);
+            }
         }
         return visible(state, player.getUUID(), memberships, definitions.keySet(), day);
     }
@@ -172,7 +180,8 @@ public final class ContractService {
     private record PlayerRewards(MinecraftServer server, ServerPlayer player) implements RewardSink {
         @Override
         public void reputation(Identifier faction, int amount) {
-            ReputationSources.award(server, player.getUUID(), faction, ReputationSources.Source.QUEST, amount);
+            ReputationSources.award(server, player.getUUID(), faction, ReputationSources.Source.QUEST,
+                    Territory.contractReputation(player, amount));
         }
 
         @Override
@@ -198,6 +207,11 @@ public final class ContractService {
                     ContractState.get(server).completed(player.getUUID()));
             za.co.neroland.nerofactions.link.FactionsLinkEvents.onContractCompleted(player.getUUID(), faction, contract);
         }
+    }
+
+    /** Whether a {@link #claim} answer means the contract was completed. */
+    public static boolean wasClaimed(String answer) {
+        return COMPLETED.equals(answer) || CREDIT_REFUSED.equals(answer) || REWARD_FAILED.equals(answer);
     }
 
     static ThresholdEvents.ThresholdCrossing completionEvent(Identifier faction) {

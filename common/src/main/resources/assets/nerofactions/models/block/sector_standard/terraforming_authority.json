@@ -1,0 +1,7 @@
+{
+  "parent": "nerofactions:block/sector_standard",
+  "textures": {
+    "cloth": "nerofactions:block/sector_standard/terraforming_authority",
+    "lamp": "nerofactions:block/sector_standard/terraforming_authority_lamp"
+  }
+}

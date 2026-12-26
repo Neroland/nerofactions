@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 //? if >=1.21.11 {
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import za.co.neroland.nerofactions.content.FactionDefinitions;
 import za.co.neroland.nerofactions.reputation.ReputationSources;
+import za.co.neroland.nerofactions.territory.Territory;
 
 public final class FactionGuard extends OutpostResident implements RangedAttackMob {
     private static final int DEFENSE_TICKS = 200;
@@ -46,6 +48,7 @@ public final class FactionGuard extends OutpostResident implements RangedAttackM
             @Override public boolean canUse() { return !ranged(faction()) && super.canUse(); }
             @Override public boolean canContinueToUse() { return !ranged(faction()) && super.canContinueToUse(); }
         });
+        goalSelector.addGoal(5, new PatrolGoal(this));
     }
 
     public static boolean ranged(OutpostFaction faction) {
@@ -62,6 +65,10 @@ public final class FactionGuard extends OutpostResident implements RangedAttackM
             return;
         }
         var server = level().getServer();
+        if (isPatrol() && getTarget() == null && Patrols.over(server.getLevel(level().dimension()), this)) {
+            discard();
+            return;
+        }
         var host = FactionDefinitions.factionsForServer(server).get(faction().factionId());
         if (host == null) {
             setTarget(null);
@@ -89,6 +96,9 @@ public final class FactionGuard extends OutpostResident implements RangedAttackM
                 bestDistance = distance;
             }
         }
+        if (nearest == null) {
+            nearest = threatToMember();
+        }
         if (getTarget() != nearest) {
             setTarget(nearest);
             setAggressive(nearest != null);
@@ -96,6 +106,23 @@ public final class FactionGuard extends OutpostResident implements RangedAttackM
                 getNavigation().stop();
             }
         }
+    }
+
+    /** On ground its faction holds, a Guard also turns on a monster that has just hurt one of the faction's own. */
+    private LivingEntity threatToMember() {
+        for (var player : level().players()) {
+            if (player instanceof ServerPlayer visitor && visitor.isAlive()
+                    && visitor.getLastHurtByMob() instanceof Enemy && visitor.getLastHurtByMob().isAlive()
+                    && visitor.tickCount - visitor.getLastHurtByMobTimestamp() <= DEFENSE_TICKS
+                    && insideOutpost(visitor.getLastHurtByMob().blockPosition())
+                    && Targeting.detects(distanceToSqr(visitor.getLastHurtByMob()), true)
+                    && Territory.onHomeGround(visitor)
+                    && Territory.ownerAt(level().getServer(), level().dimension().identifier(), blockPosition())
+                            == faction()) {
+                return visitor.getLastHurtByMob();
+            }
+        }
+        return null;
     }
 
     /** Pure targeting rules; a nested class so tests can load it without the entity class hierarchy. */
@@ -158,6 +185,10 @@ public final class FactionGuard extends OutpostResident implements RangedAttackM
                 var host = FactionDefinitions.factionsForServer(server).get(faction().factionId());
                 if (host != null) {
                     ReputationSources.awardGuardKill(server, player.getUUID(), host);
+                    var serverLevel = server.getLevel(level().dimension());
+                    if (serverLevel != null) {
+                        Territory.guardKilled(serverLevel, blockPosition(), faction());
+                    }
                 }
             }
         }

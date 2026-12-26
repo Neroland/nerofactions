@@ -1,0 +1,7 @@
+{
+  "parent": "nerofactions:block/sector_standard",
+  "textures": {
+    "cloth": "nerofactions:block/sector_standard/space_guild_contested",
+    "lamp": "nerofactions:block/sector_standard/space_guild_lamp_contested"
+  }
+}

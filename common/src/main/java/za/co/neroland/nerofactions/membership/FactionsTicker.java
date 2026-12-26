@@ -42,6 +42,7 @@ public final class FactionsTicker {
         za.co.neroland.nerofactions.content.faction.voidcult.VoidAltarBlock.tick(server);
         za.co.neroland.nerofactions.contracts.ContractService.tick(server);
         za.co.neroland.nerofactions.content.faction.OutpostStructure.trackVisits(server);
+        za.co.neroland.nerofactions.territory.Territory.tick(server);
         long now = FactionMembership.clock.getAsLong();
         if (lastSweepAt != Long.MIN_VALUE && now - lastSweepAt < SWEEP_INTERVAL_MS) {
             return;

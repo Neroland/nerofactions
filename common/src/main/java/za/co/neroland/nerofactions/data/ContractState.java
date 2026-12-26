@@ -14,6 +14,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import za.co.neroland.nerofactions.NeroFactionsCommon;
 import za.co.neroland.nerofactions.contracts.ContractDefinition;
+import za.co.neroland.nerofactions.contracts.ContractService;
 import za.co.neroland.nerofactions.contracts.DailyContracts;
 import za.co.neroland.nerolandcore.data.SavedDataCompat;
 import za.co.neroland.nerolandcore.data.SavedDataRecovery;
@@ -23,7 +24,7 @@ public final class ContractState extends SavedData {
 
     public record Entry(int slot, ContractDefinition contract, int progress, boolean claimed) {
         public static final Codec<Entry> CODEC = RecordCodecBuilder.create(inst -> inst.group(
-                Codec.intRange(0, 2).fieldOf("slot").forGetter(Entry::slot),
+                Codec.intRange(0, ContractService.SLOTS - 1).fieldOf("slot").forGetter(Entry::slot),
                 ContractDefinition.CODEC.fieldOf("contract").forGetter(Entry::contract),
                 Codec.intRange(0, 4096).fieldOf("progress").forGetter(Entry::progress),
                 Codec.BOOL.fieldOf("claimed").forGetter(Entry::claimed)
@@ -70,7 +71,8 @@ public final class ContractState extends SavedData {
             players.put(player, row);
             setDirty();
         }
-        var existing = row.entries().stream().filter(e -> e.contract().faction().equals(faction)).toList();
+        var existing = row.entries().stream().filter(e -> e.contract().faction().equals(faction)
+                && e.slot() != ContractService.FRONT_SLOT).toList();
         if (!existing.isEmpty()) return existing;
         var selected = DailyContracts.roll(pool, seed, row.day(), player, faction, tier);
         if (selected.isEmpty()) return List.of();
@@ -80,6 +82,21 @@ public final class ContractState extends SavedData {
         players.put(player, new Row(row.player(), row.day(), entries, row.rerolled(), row.completed()));
         setDirty();
         return entries.stream().filter(e -> e.contract().faction().equals(faction)).toList();
+    }
+
+    /** Adds the day's front contract for a faction once its ordinary ones are dealt; it is never one of those. */
+    public synchronized void ensureFront(UUID player, Identifier faction, int tier, long seed,
+            List<ContractDefinition> pool) {
+        Row row = players.get(player);
+        if (row == null || row.entries().size() >= 192 || entry(player, faction, ContractService.FRONT_SLOT) != null) return;
+        var taken = row.entries().stream().map(e -> e.contract().id()).toList();
+        var choices = DailyContracts.roll(pool.stream().filter(c -> !taken.contains(c.id())).toList(),
+                seed ^ 0x7f4a7c15L, row.day(), player, faction, tier);
+        if (choices.isEmpty()) return;
+        var entries = new ArrayList<>(row.entries());
+        entries.add(new Entry(ContractService.FRONT_SLOT, choices.get(0), 0, false));
+        players.put(player, new Row(row.player(), row.day(), entries, row.rerolled(), row.completed()));
+        setDirty();
     }
 
     public synchronized void expireDay(UUID player, long day) {

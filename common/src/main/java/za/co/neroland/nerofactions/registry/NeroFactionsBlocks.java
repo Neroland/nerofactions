@@ -10,12 +10,16 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 
 import za.co.neroland.nerofactions.NeroFactionsCommon;
+import za.co.neroland.nerofactions.block.SectorStandardBlock;
 import za.co.neroland.nerofactions.block.TradeTerminalBlock;
+import za.co.neroland.nerofactions.block.WarTableBlock;
+import za.co.neroland.nerofactions.block.WarTableBlockEntity;
 import za.co.neroland.nerofactions.content.faction.minerunion.QuotaBoardBlock;
 import za.co.neroland.nerofactions.content.faction.spaceguild.NavigationBeaconBlock;
 import za.co.neroland.nerofactions.content.faction.voidcult.VoidAltarBlock;
@@ -133,6 +137,31 @@ public final class NeroFactionsBlocks {
                     /*.strength(3.0F, 6.0F).sound(SoundType.METAL)));
                     *///?}
 
+    /** Flies the colours of whoever holds the sector it stands in. */
+    public static final RegistryEntry<Block> SECTOR_STANDARD = BLOCKS.register("sector_standard",
+            key -> new SectorStandardBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).noOcclusion()
+                    .lightLevel(SectorStandardBlock::light)
+                    //? if >=26.3 {
+                    .pushReaction(PushReaction.POPPED)
+                    //?} else {
+                    /*.pushReaction(PushReaction.DESTROY)
+                    *///?}
+                    //? if >=26.4 {
+                    .strength(2.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.strength(2.0F, 6.0F).sound(SoundType.METAL)));
+                    *///?}
+
+    /** Shows the nine by nine sectors around it as a hologram. */
+    public static final RegistryEntry<Block> WAR_TABLE = BLOCKS.register("war_table",
+            key -> new WarTableBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_CYAN).noOcclusion()
+                    .lightLevel(state -> 7)
+                    //? if >=26.4 {
+                    .strength(3.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.strength(3.0F, 6.0F).sound(SoundType.METAL)));
+                    *///?}
+
     private static final RegistrationProvider<BlockEntityType<?>> BLOCK_ENTITIES =
             RegistrationProvider.get(Registries.BLOCK_ENTITY_TYPE, NeroFactionsCommon.MOD_ID);
 
@@ -163,6 +192,10 @@ public final class NeroFactionsBlocks {
     public static final RegistryEntry<BlockEntityType<CorporateTerminalBlock.Terminal>> CORPORATE_TERMINAL_ENTITY =
             BLOCK_ENTITIES.register("corporate_terminal",
                     key -> BlockEntityTypeCompat.create(CorporateTerminalBlock.Terminal::new, CORPORATE_TERMINAL.get()));
+
+    public static final RegistryEntry<BlockEntityType<WarTableBlockEntity>> WAR_TABLE_ENTITY =
+            BLOCK_ENTITIES.register("war_table",
+                    key -> BlockEntityTypeCompat.create(WarTableBlockEntity::new, WAR_TABLE.get()));
 
     private NeroFactionsBlocks() {
     }

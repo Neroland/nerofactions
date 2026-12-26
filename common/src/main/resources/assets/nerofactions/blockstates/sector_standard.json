@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "contested=false,facing=north,holder=none": {
+      "model": "nerofactions:block/sector_standard/none"
+    },
+    "contested=false,facing=east,holder=none": {
+      "model": "nerofactions:block/sector_standard/none",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=none": {
+      "model": "nerofactions:block/sector_standard/none",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=none": {
+      "model": "nerofactions:block/sector_standard/none",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=none": {
+      "model": "nerofactions:block/sector_standard/none_contested"
+    },
+    "contested=true,facing=east,holder=none": {
+      "model": "nerofactions:block/sector_standard/none_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=none": {
+      "model": "nerofactions:block/sector_standard/none_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=none": {
+      "model": "nerofactions:block/sector_standard/none_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists"
+    },
+    "contested=false,facing=east,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists_contested"
+    },
+    "contested=true,facing=east,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=free_colonists": {
+      "model": "nerofactions:block/sector_standard/free_colonists_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union"
+    },
+    "contested=false,facing=east,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union_contested"
+    },
+    "contested=true,facing=east,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=miner_union": {
+      "model": "nerofactions:block/sector_standard/miner_union_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation"
+    },
+    "contested=false,facing=east,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation_contested"
+    },
+    "contested=true,facing=east,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=nero_corporation": {
+      "model": "nerofactions:block/sector_standard/nero_corporation_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers"
+    },
+    "contested=false,facing=east,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers_contested"
+    },
+    "contested=true,facing=east,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=salvagers": {
+      "model": "nerofactions:block/sector_standard/salvagers_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild"
+    },
+    "contested=false,facing=east,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild_contested"
+    },
+    "contested=true,facing=east,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=space_guild": {
+      "model": "nerofactions:block/sector_standard/space_guild_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority"
+    },
+    "contested=false,facing=east,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority_contested"
+    },
+    "contested=true,facing=east,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=terraforming_authority": {
+      "model": "nerofactions:block/sector_standard/terraforming_authority_contested",
+      "y": 270
+    },
+    "contested=false,facing=north,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult"
+    },
+    "contested=false,facing=east,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult",
+      "y": 90
+    },
+    "contested=false,facing=south,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult",
+      "y": 180
+    },
+    "contested=false,facing=west,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult",
+      "y": 270
+    },
+    "contested=true,facing=north,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult_contested"
+    },
+    "contested=true,facing=east,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult_contested",
+      "y": 90
+    },
+    "contested=true,facing=south,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult_contested",
+      "y": 180
+    },
+    "contested=true,facing=west,holder=void_cult": {
+      "model": "nerofactions:block/sector_standard/void_cult_contested",
+      "y": 270
+    }
+  }
+}

@@ -115,6 +115,8 @@ public final class NeroFactionsCommon {
 
         FactionsMapLayers.register(); // 7b. Map layer through Core's map registry; no map mod is named.
 
+        za.co.neroland.nerofactions.territory.Territory.init(); // 7c. Faction wars move territory (Core bus only).
+
         // Nero Mods Demo: NeroFactions' exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
         //? if >=26.3
         za.co.neroland.nerofactions.demo.NeroFactionsDemoModule.register();

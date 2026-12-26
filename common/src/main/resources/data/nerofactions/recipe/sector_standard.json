@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IWW",
+    "IGW",
+    "S  "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "W": "#minecraft:wool",
+    "G": "minecraft:glowstone_dust",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "nerofactions:sector_standard",
+    "count": 1
+  }
+}

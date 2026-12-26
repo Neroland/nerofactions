@@ -35,7 +35,7 @@ import za.co.neroland.nerofactions.registry.NeroFactionsItems;
 
 // NeroFactions' exhibit in a Neroland Core Nero Mods Demo world. North of the path: one booth for each of the seven
 // factions, with its banner, armour, one of its people and its signature machine. South: a Faction Registry and a
-// Contract Board to try, a wall of faction tools, and a complete Space Guild outpost to walk into. The outpost is the
+// Contract Board to try, a wall of faction tools, a War Table with Sector Standards, and a complete Space Guild outpost to walk into. The outpost is the
 // shipped template without a structure start, so visiting it is not recorded. Fixed offsets only, and nothing about the
 // player is read or stored.
 public final class NeroFactionsDemoModule implements DemoModule {
@@ -116,6 +116,7 @@ public final class NeroFactionsDemoModule implements DemoModule {
         }
         sign(ctx, "factions", 19, 9, BOOTH_BACK + 1);
         counter(ctx);
+        territory(ctx);
         outpost(ctx);
     }
 
@@ -169,6 +170,20 @@ public final class NeroFactionsDemoModule implements DemoModule {
             ctx.level().addFreshEntity(frame);
         }
         sign(ctx, "tools", 14, 4, 23);
+    }
+
+    // The War Table over a made-up campaign, and a Sector Standard for ground that is held, contested and unclaimed.
+    private static void territory(DemoBuildContext ctx) {
+        fill(ctx, 19, 0, 20, 21, 0, 25, state("polished_deepslate"));
+        fill(ctx, 19, 1, 25, 21, 4, 25, state("polished_deepslate"));
+        fill(ctx, 18, 1, 25, 18, 4, 25, state("smooth_quartz"));
+        fill(ctx, 19, 5, 25, 21, 5, 25, state("smooth_quartz"));
+        fill(ctx, 19, 1, 24, 21, 1, 24, state("smooth_quartz"));
+        FactionGallery.placeStandard(ctx.level(), ctx.at(19, 2, 24), Direction.NORTH, OutpostFaction.SPACE_GUILD, false);
+        FactionGallery.placeStandard(ctx.level(), ctx.at(20, 2, 24), Direction.NORTH, OutpostFaction.VOID_CULT, true);
+        FactionGallery.placeStandard(ctx.level(), ctx.at(21, 2, 24), Direction.NORTH, OutpostFaction.NONE, false);
+        FactionGallery.placeWarTable(ctx.level(), ctx.at(20, 1, 22));
+        sign(ctx, "territory", 20, 5, 24);
     }
 
     // The shipped Space Guild outpost with its Envoy and two Guards standing at their posts. The bounding box drops the

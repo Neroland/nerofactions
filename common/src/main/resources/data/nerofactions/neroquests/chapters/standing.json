@@ -237,6 +237,16 @@
       "quest": "nerofactions:standing/nero_corporation_signature_machine_built",
       "x": 10,
       "y": 4
+    },
+    {
+      "quest": "nerofactions:standing/ground_won",
+      "x": 4,
+      "y": 14
+    },
+    {
+      "quest": "nerofactions:standing/front_line",
+      "x": 6,
+      "y": 14
     }
   ]
 }

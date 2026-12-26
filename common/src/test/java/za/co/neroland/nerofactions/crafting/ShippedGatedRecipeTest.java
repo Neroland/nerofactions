@@ -46,7 +46,8 @@ class ShippedGatedRecipeTest {
 
     /** The plain (deliberately UNGATED) recipes that also ship. */
     private static final Set<String> UNGATED = Set.of("trade_terminal.json", "faction_registry.json",
-            "contract_board.json", "quota_board.json", "navigation_beacon.json", "void_altar.json", "deconstructor.json");
+            "contract_board.json", "quota_board.json", "navigation_beacon.json", "void_altar.json", "deconstructor.json",
+            "sector_standard.json", "war_table.json");
 
     private static final Map<String, String> SIGNATURE_TOOLS = Map.of(
             "rift_blade.json", "nerofactions:void_cult",

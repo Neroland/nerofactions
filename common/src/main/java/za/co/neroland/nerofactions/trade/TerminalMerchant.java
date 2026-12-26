@@ -26,6 +26,7 @@ import za.co.neroland.nerolandcore.reputation.ReputationApi;
 import za.co.neroland.nerofactions.progression.RecordGates;
 import za.co.neroland.nerofactions.reputation.ReputationSources;
 import za.co.neroland.nerofactions.reputation.ReputationSources.Source;
+import za.co.neroland.nerofactions.territory.Territory;
 
 /**
  * The trade terminal's <b>per-interaction virtual merchant</b> — the lightweight {@link Merchant}
@@ -57,19 +58,22 @@ public final class TerminalMerchant implements Merchant {
     private final BlockState terminalState;
     private final FactionAccess access;
     private final FactionTier tier;
+    private final int perkPercent;
     private final FactionDefinition faction;
     private final MerchantOffers offers;
 
     private Player tradingPlayer;
 
     public TerminalMerchant(ServerPlayer player, Level level, BlockPos pos, BlockState terminalState,
-            FactionDefinition faction, FactionAccess access, FactionTier tier, MerchantOffers offers) {
+            FactionDefinition faction, FactionAccess access, FactionTier tier, int perkPercent,
+            MerchantOffers offers) {
         this.player = player;
         this.level = level;
         this.pos = pos;
         this.terminalState = terminalState;
         this.access = access;
         this.tier = tier;
+        this.perkPercent = perkPercent;
         this.faction = faction;
         this.offers = offers;
     }
@@ -150,7 +154,8 @@ public final class TerminalMerchant implements Merchant {
         return current == faction
                 && (terminalState.getValue(TradeTerminalBlock.FACTION) != OutpostFaction.NONE
                     || FactionMembership.membershipOf(server, player.getUUID()).contains(faction.id()))
-                && FactionAccess.evaluate(server, player.getUUID(), faction) == access
+                && Territory.terminalAccess(player, level, pos, faction) == access
+                && Territory.tradePerkPercent(player, level, pos) == perkPercent
                 && FactionTiers.tierOf(faction, ReputationApi.getReputation(player.getUUID(), faction.id())) == tier;
     }
 }

@@ -79,6 +79,7 @@ public final class RetentionSweep {
      * sweeps on load rather than waiting for the next calendar day.
      */
     public static void onServerStopped() {
+        za.co.neroland.nerofactions.territory.Territory.onServerStopped();
         lastRunDay = Long.MIN_VALUE;
         za.co.neroland.nerofactions.content.faction.voidcult.VoidAltarBlock.clear();
         za.co.neroland.nerofactions.progression.FactionMilestones.clear();

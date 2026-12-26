@@ -3,9 +3,9 @@
 NeroFactions uses Neroland Core's config framework. The file is
 **`config/nerofactions.properties`**, created on first launch and hot-reloadable with
 `/neroland config reload`. Every key below is **server-authoritative** (the server's value
-rules, whatever a client has set) except `telemetryEnabled`, which is deliberately
-**client-local** — anonymous crash reporting is each player's own choice and a server must
-never force it on or off.
+rules, whatever a client has set) except three that are deliberately **client-local**:
+`telemetryEnabled`, because anonymous crash reporting is each player's own choice, and
+`sectorPanelEnabled` and `sectorPanelSeconds`, which only change that player's own screen.
 
 ## Telemetry
 
@@ -47,6 +47,19 @@ never force it on or off.
   faction-and-dimension visits. Existing entries remain available for export and erasure.
 - A server datapack can override `nerofactions:outpost/<faction>` in the
   `worldgen/structure_set` registry to tune the spacing and separation in chunks.
+
+## Territory
+
+| Key | Type | Default | Range | Meaning |
+| --- | --- | --- | --- | --- |
+| `territoryEnabled` | boolean | `true` | — | Factions hold sectors around their outposts. `false` turns off sectors, fronts, patrols, perks and the map layer, and keeps what was held. See [Territory](Territory). |
+| `territoryDriftPerDay` | int | `5` | 0–100 | Influence a holder gains each Overworld day, up to 600. The push of enemy neighbours and the spread into open ground follow it. `0` stops all daily change. |
+| `territoryTradePerkPercent` | int | `10` | 0–50 | How much better Trade Terminal rates are for a Member on home ground. |
+| `territoryContractPerkPercent` | int | `20` | 0–100 | Extra contract reputation for a Member on home ground. |
+| `territoryHungerPerkPercent` | int | `10` | 0–50 | How much slower a Member gets hungry on home ground. |
+| `territoryPatrolGuards` | int | `2` | 0–4 | Guards that patrol a held sector around its outpost while a player is near. |
+| `sectorPanelEnabled` | boolean | `true` | — | This computer only: show the sector panel. |
+| `sectorPanelSeconds` | int | `15` | 0–600 | This computer only: how long the panel stays after you enter a sector or it changes. `0` keeps it on screen. |
 
 ## Space Guild Navigation Beacon
 

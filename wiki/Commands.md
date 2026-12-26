@@ -16,6 +16,8 @@ operator subcommands require **gamemaster** permission (permission level 2, the 
 /nerofactions treasury payout <faction> <player> <amount>  Inner Circle or gamemaster
 /nerofactions terminal credits                          players at a trade terminal (credit economy)
 /nerofactions terminal buy <offer>                      players at a trade terminal (credit economy)
+/nerofactions territory                                 players, no permission
+/nerofactions territory set <faction> <influence>       gamemaster
 /nerofactions reload-check                              gamemaster
 /nerofactions gallery <x> <y> <z>                       gamemaster
 /nerofactions gallery clear <x> <y> <z>                 gamemaster
@@ -46,6 +48,11 @@ no other faction matches. Join can be refused (with a clear message) if you alre
 to it, already belong to another faction (single-allegiance rule), or left a faction too
 recently (cooldown). Leaving applies the switch penalty and starts decay — see
 [Reputation & tiers](Reputation-and-Tiers).
+
+### `/nerofactions territory`
+
+Who holds the sector you stand in, each faction's influence there, and the open fronts. See
+[Territory](Territory).
 
 ### `/nerofactions data export`
 
@@ -84,13 +91,18 @@ Invites a Free Colonists member to, or removes a guest from, a Community Workben
 ### `/nerofactions gallery <x> <y> <z>`
 
 Builds a faction showroom from the specified origin in a loaded, empty
-42 × 5 × 4 space. Run `/nerofactions gallery clear <x> <y> <z>` at the same
+49 × 5 × 4 space. Run `/nerofactions gallery clear <x> <y> <z>` at the same
 origin to remove the display.
 
 ### `/nerofactions data export <player>` *(gamemaster)*
 
 The same export for another player — for answering a data-access request, including from a
 player who has left the server. `<player>` accepts an online player's name or a raw UUID.
+
+### `/nerofactions territory set <faction> <influence>` *(gamemaster)*
+
+Sets a faction's influence, 0 to 1000, in the sector you stand in. The sector must already be
+known: somebody has found an outpost in it, or a faction has spread its influence there.
 
 ### `/nerofactions reload-check` *(gamemaster)*
 

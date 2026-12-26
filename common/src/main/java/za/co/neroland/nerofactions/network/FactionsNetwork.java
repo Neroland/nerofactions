@@ -96,6 +96,8 @@ public final class FactionsNetwork {
         serverbound(OpenContractBoard.TYPE, OpenContractBoard.STREAM_CODEC, OpenContractBoard::handle);
         clientbound(StandingSnapshot.TYPE, StandingSnapshot.STREAM_CODEC,
                 za.co.neroland.nerofactions.client.FactionsClientState::accept);
+        clientbound(SectorSnapshot.TYPE, SectorSnapshot.STREAM_CODEC,
+                za.co.neroland.nerofactions.client.FactionsClientState::acceptSector);
         za.co.neroland.nerolandcore.reputation.ReputationEvents.onChange(change ->
                 StandingSync.send(za.co.neroland.nerofactions.NeroFactionsCommon.REPUTATION_PROVIDER.boundServer(), change.player()));
     }

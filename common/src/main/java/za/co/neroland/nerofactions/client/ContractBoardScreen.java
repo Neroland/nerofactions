@@ -6,15 +6,20 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import za.co.neroland.nerofactions.contracts.ContractService;
 import za.co.neroland.nerofactions.menu.ContractBoardMenu;
 import za.co.neroland.nerofactions.network.ContractIntent;
 import za.co.neroland.nerofactions.network.ContractSnapshot;
 import za.co.neroland.nerofactions.platform.Services;
 
 public final class ContractBoardScreen extends FactionsScreenBase<ContractBoardMenu> {
+    /** The height of one contract, and the slot of the front contract. */
+    private static final int ROW = 38;
+    private static final int FRONT_SLOT = ContractService.SLOTS - 1;
+
     private int page;
-    private final Button[] actions = new Button[3];
-    private final Button[] rerolls = new Button[3];
+    private final Button[] actions = new Button[ContractService.SLOTS];
+    private final Button[] rerolls = new Button[ContractService.SLOTS];
     private int waiting;
     private ContractSnapshot observed;
 
@@ -29,12 +34,12 @@ public final class ContractBoardScreen extends FactionsScreenBase<ContractBoardM
                 .bounds(leftPos + 8, topPos + 29, 24, 18).build());
         addRenderableWidget(Button.builder(Component.literal(">"), b -> page(1))
                 .bounds(leftPos + panelWidth - 32, topPos + 29, 24, 18).build());
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < ContractService.SLOTS; i++) {
             final int row = i;
             actions[i] = addRenderableWidget(Button.builder(Component.empty(), b -> act(row, false))
-                    .bounds(leftPos + panelWidth - 108, topPos + 57 + i * 45, 100, 18).build());
+                    .bounds(leftPos + panelWidth - 108, topPos + 56 + i * ROW, 100, 17).build());
             rerolls[i] = addRenderableWidget(Button.builder(Component.translatable("gui.nerofactions.contract.reroll"), b -> act(row, true))
-                    .bounds(leftPos + panelWidth - 108, topPos + 77 + i * 45, 100, 16).build());
+                    .bounds(leftPos + panelWidth - 108, topPos + 74 + i * ROW, 100, 15).build());
         }
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
                 .bounds(leftPos + 8, topPos + panelHeight - 23, panelWidth - 16, 20).build());
@@ -49,7 +54,8 @@ public final class ContractBoardScreen extends FactionsScreenBase<ContractBoardM
         if (factions.isEmpty()) return List.of();
         page = Math.min(page, factions.size() - 1);
         var faction = factions.get(page);
-        return FactionsClientState.contracts().entries().stream().filter(e -> e.faction().equals(faction)).toList();
+        return FactionsClientState.contracts().entries().stream().filter(e -> e.faction().equals(faction))
+                .sorted(java.util.Comparator.comparingInt(ContractSnapshot.Row::slot)).toList();
     }
 
     private void page(int change) {
@@ -74,6 +80,22 @@ public final class ContractBoardScreen extends FactionsScreenBase<ContractBoardM
         else if (waiting > 0) waiting--;
     }
 
+    /** The open front a front contract is for, or {@code null} once it has closed. */
+    private static ContractSnapshot.Front front(ContractSnapshot snapshot, ContractSnapshot.Row row) {
+        for (ContractSnapshot.Front front : snapshot.fronts()) {
+            if (front.faction().equals(row.faction())) {
+                return front;
+            }
+        }
+        return null;
+    }
+
+    /** Writes a front contract's note after {@code before}, cut off in front of the buttons. */
+    private void note(GuiGraphicsExtractor g, String before, Component note, int y) {
+        int x = leftPos + 21 + font.width(before);
+        g.text(font, font.plainSubstrByWidth(note.getString(), leftPos + panelWidth - 114 - x), x, y, 0xFFFFC857, false);
+    }
+
     @Override
     protected void drawBody(GuiGraphicsExtractor g) {
         var snapshot = FactionsClientState.contracts();
@@ -93,16 +115,27 @@ public final class ContractBoardScreen extends FactionsScreenBase<ContractBoardM
                     : row.type().equals("deliver") ? "gui.nerofactions.contract.deliver" : "gui.nerofactions.contract.in_progress"));
             actions[i].active = waiting == 0 && !row.claimed() && (row.type().equals("deliver") || row.progress() >= row.count());
             rerolls[i].active = waiting == 0 && snapshot.rerollAvailable() && !row.claimed() && row.progress() == 0;
-            int y = topPos + 56 + i * 45;
-            g.fill(leftPos + 8, y - 2, leftPos + panelWidth - 8, y + 40, 0xFF22373D);
+            int y = topPos + 55 + i * ROW;
+            g.fill(leftPos + 8, y - 2, leftPos + panelWidth - 8, y + ROW - 4, row.slot() == FRONT_SLOT ? 0xFF3D3222 : 0xFF22373D);
             String target = row.target().replace("#", "");
             Identifier id = Identifier.tryParse(target);
             if (id != null) target = id.getPath().replace('_', ' ');
             String task = Component.translatable("gui.nerofactions.contract.type." + row.type()).getString() + ": " + target;
             g.text(font, font.plainSubstrByWidth(task, panelWidth - 130), leftPos + 13, y + 2, 0xFFF1E7CF, false);
-            g.text(font, row.progress() + " / " + row.count(), leftPos + 13, y + 14, 0xFFAAD6C5, false);
-            g.text(font, Component.translatable("gui.nerofactions.contract.reward", row.reputation(), row.credits()),
-                    leftPos + 13, y + 27, 0xFFCCDBD5, false);
+            String progress = row.progress() + " / " + row.count();
+            g.text(font, progress, leftPos + 13, y + 13, 0xFFAAD6C5, false);
+            Component reward = Component.translatable("gui.nerofactions.contract.reward", row.reputation(), row.credits());
+            g.text(font, reward, leftPos + 13, y + 24, 0xFFCCDBD5, false);
+            if (row.slot() == FRONT_SLOT) {
+                ContractSnapshot.Front front = front(snapshot, row);
+                if (front == null) {
+                    note(g, progress, Component.translatable("gui.nerofactions.contract.front_closed"), y + 13);
+                } else {
+                    note(g, progress, Component.translatable("gui.nerofactions.contract.front", front.rival()), y + 13);
+                    note(g, reward.getString(),
+                            Component.translatable("gui.nerofactions.contract.front_place", front.x(), front.z()), y + 24);
+                }
+            }
         }
         if (rows.isEmpty()) {
             g.text(font, Component.translatable("gui.nerofactions.contract.empty"), leftPos + 8, topPos + 62, 0xFFF1E7CF, false);

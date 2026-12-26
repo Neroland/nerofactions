@@ -93,6 +93,7 @@ class FactionsMapLayersTest {
                 .forbiddenIds(THIRD)
                 .expectEntitledSees(FactionsMapLayers.OUTPOSTS, 2)
                 .expectEmpty(FactionsMapLayers.OUTPOSTS_DISCOVERED)
+                .expectEmpty(FactionsMapLayers.SECTORS)
                 .verify();
     }
 
@@ -134,6 +135,7 @@ class FactionsMapLayersTest {
                 .forbiddenIds(THIRD)
                 .expectEntitledSees(FactionsMapLayers.OUTPOSTS, 1)
                 .expectEntitledSees(FactionsMapLayers.OUTPOSTS_DISCOVERED, 2)
+                .expectEmpty(FactionsMapLayers.SECTORS)
                 .verify();
         assertEquals(MapScope.DISCOVERED, discovering().layers().get(1).scope());
     }
@@ -146,6 +148,55 @@ class FactionsMapLayersTest {
         r.markers().forEach(m -> ids.add(m.id()));
         r.areas().forEach(a -> ids.add(a.id()));
         return ids;
+    }
+
+    /** Held ground at the origin, a contested sector next door and one far away; the same for every viewer. */
+    static final class Mapped implements OutpostMapSource {
+        final Fake base = new Fake();
+
+        @Override
+        public List<Seen> near(ResourceKey<Level> dimension, BlockPos around, int radius) {
+            return base.near(dimension, around, radius);
+        }
+
+        @Override
+        public OutpostStanding standing(UUID viewer, OutpostFaction faction) {
+            return base.standing(viewer, faction);
+        }
+
+        @Override
+        public List<Ground> ground(ResourceKey<Level> dimension) {
+            return HOME.equals(dimension) ? List.of(new Ground(0, 0, "Space Guild", 0x3FA9F5, false, 0F),
+                    new Ground(-1, 0, "Void Cult", 0x8E44AD, true, 0.75F),
+                    new Ground(40, 40, "Salvagers", 0xD98032, false, 0F)) : List.of();
+        }
+    }
+
+    @Test
+    void territoryIsTheSameForEveryone() {
+        Mapped source = new Mapped();
+        MapLayerConformance.create(new FactionsMapLayers(server -> source))
+                .viewers(at(VIEWER, 0, 0), at(STRANGER, 5, 0))
+                .dimensions(HOME, MOON)
+                .bounds(MapBounds.around(0, 0, 512))
+                .farBounds(MapBounds.around(20_000, 20_000, 256))
+                .forbiddenIds(THIRD)
+                .expectEntitledSees(FactionsMapLayers.SECTORS, 2)
+                .expectEntitledSees(FactionsMapLayers.OUTPOSTS, 2)
+                .expectEmpty(FactionsMapLayers.OUTPOSTS_DISCOVERED)
+                .verify();
+    }
+
+    @Test
+    void theContestFieldCoversOnlyContestedGroundInView() {
+        Mapped source = new Mapped();
+        MapLayerRegistry.register(new FactionsMapLayers(server -> source));
+        var result = MapLayerRegistry.queryField("nerofactions", at(VIEWER, 0, 0), FactionsMapLayers.CONTEST, HOME,
+                new MapBounds(-32, 0, 512, 15));
+        assertEquals(2, result.size());
+        for (int i = 0; i < result.size(); i++) {
+            assertEquals(0.75F, result.value(i));
+        }
     }
 
     @Test

@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 
@@ -18,6 +19,7 @@ import za.co.neroland.neroeconomy.api.PriceContext;
 import za.co.neroland.neroeconomy.api.PriceModifierRegistry;
 import za.co.neroland.neroeconomy.api.SiblingEconomy;
 
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerofactions.NeroFactionsCommon;
 import za.co.neroland.nerofactions.config.NeroFactionsConfig;
 import za.co.neroland.nerofactions.content.FactionDefinition;
@@ -210,11 +212,19 @@ public final class EconomyIntegration {
                     NeroFactionsConfig.DISCOUNT_CAP_PERCENT.get(),
                     NeroFactionsConfig.SURCHARGE_CAP_PERCENT.get())
                     * za.co.neroland.nerofactions.content.faction.corporation.CorporateMarketNudge.multiplier(
-                            listing.itemId(), context.quotedAt());
+                            listing.itemId(), context.quotedAt())
+                    * homeGround(server, context.buyer());
         } catch (RuntimeException e) {
             NeroFactionsCommon.LOGGER.debug(
                     "[NeroFactions] Faction price modifier failed; charging list price.", e);
             return 1.0D;
         }
+    }
+
+    /** The home-ground part of a market price: cheaper while the buyer stands on ground their own faction holds. */
+    private static double homeGround(MinecraftServer server, UUID buyer) {
+        ServerPlayer player = server.getPlayerList().getPlayer(buyer);
+        return player == null ? 1.0D
+                : (100 - Territory.tradePerkPercent(player, player.level(), player.blockPosition())) / 100.0D;
     }
 }

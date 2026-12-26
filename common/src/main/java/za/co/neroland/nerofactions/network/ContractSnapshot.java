@@ -7,7 +7,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
-public record ContractSnapshot(List<Row> entries, long day, boolean rerollAvailable, String feedback) implements CustomPacketPayload {
+public record ContractSnapshot(List<Row> entries, long day, boolean rerollAvailable, String feedback,
+        List<Front> fronts) implements CustomPacketPayload {
     public static final int MAX_ENTRIES = 192;
     //? if >=1.20.5 {
     public static final Type<ContractSnapshot> TYPE = new Type<>(Identifier.parse("nerofactions:contracts"));
@@ -21,7 +22,14 @@ public record ContractSnapshot(List<Row> entries, long day, boolean rerollAvaila
             int progress, int count, int reputation, long credits, boolean claimed) {
     }
 
-    public ContractSnapshot { entries = List.copyOf(entries); }
+    /** Where a faction's front contract counts: the middle of the front sector and the faction on the other side. */
+    public record Front(Identifier faction, String rival, Identifier dimension, int x, int z) {
+    }
+
+    public ContractSnapshot {
+        entries = List.copyOf(entries);
+        fronts = List.copyOf(fronts);
+    }
 
     @Override
     public Type<ContractSnapshot> type() { return TYPE; }
@@ -44,6 +52,14 @@ public record ContractSnapshot(List<Row> entries, long day, boolean rerollAvaila
         buf.writeLong(snapshot.day);
         buf.writeBoolean(snapshot.rerollAvailable);
         buf.writeUtf(snapshot.feedback, 128);
+        buf.writeVarInt(snapshot.fronts.size());
+        for (Front front : snapshot.fronts) {
+            buf.writeUtf(front.faction.toString(), 256);
+            buf.writeUtf(front.rival, 256);
+            buf.writeUtf(front.dimension.toString(), 256);
+            buf.writeInt(front.x);
+            buf.writeInt(front.z);
+        }
     }
 
     private static ContractSnapshot read(FriendlyByteBuf buf) {
@@ -61,7 +77,7 @@ public record ContractSnapshot(List<Row> entries, long day, boolean rerollAvaila
             int reputation = buf.readVarInt();
             long credits = buf.readLong();
             boolean claimed = buf.readBoolean();
-            if (faction == null || id == null || slot < 0 || slot > 2 || count < 1 || count > 4096
+            if (faction == null || id == null || slot < 0 || slot >= za.co.neroland.nerofactions.contracts.ContractService.SLOTS || count < 1 || count > 4096
                     || progress < 0 || progress > count || reputation < 0 || reputation > 10000
                     || credits < 0 || credits > 1000000
                     || !java.util.Set.of("deliver", "kill", "craft", "visit_structure").contains(type)) {
@@ -69,6 +85,21 @@ public record ContractSnapshot(List<Row> entries, long day, boolean rerollAvaila
             }
             rows.add(new Row(faction, id, slot, type, target, progress, count, reputation, credits, claimed));
         }
-        return new ContractSnapshot(rows, buf.readLong(), buf.readBoolean(), buf.readUtf(128));
+        long day = buf.readLong();
+        boolean rerollAvailable = buf.readBoolean();
+        String feedback = buf.readUtf(128);
+        int frontCount = buf.readVarInt();
+        if (frontCount < 0 || frontCount > MAX_ENTRIES) throw new IllegalArgumentException("Invalid front list size");
+        var fronts = new ArrayList<Front>(frontCount);
+        for (int i = 0; i < frontCount; i++) {
+            var faction = Identifier.tryParse(buf.readUtf(256));
+            String rival = buf.readUtf(256);
+            var dimension = Identifier.tryParse(buf.readUtf(256));
+            int x = buf.readInt();
+            int z = buf.readInt();
+            if (faction == null || dimension == null) throw new IllegalArgumentException("Invalid front");
+            fronts.add(new Front(faction, rival, dimension, x, z));
+        }
+        return new ContractSnapshot(rows, day, rerollAvailable, feedback, fronts);
     }
 }

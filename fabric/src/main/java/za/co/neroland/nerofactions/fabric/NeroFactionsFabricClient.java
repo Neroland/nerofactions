@@ -9,6 +9,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import za.co.neroland.nerofactions.NeroFactionsCommon;
 import za.co.neroland.nerofactions.network.FactionsNetwork;
 import za.co.neroland.nerofactions.client.OutpostRenderers;
+import za.co.neroland.nerofactions.client.SectorPanel;
+import za.co.neroland.nerofactions.client.render.WarTableRenderer;
+import za.co.neroland.nerofactions.registry.NeroFactionsBlocks;
 import za.co.neroland.nerofactions.registry.NeroFactionsEntities;
 
 /** Fabric client entry point for NeroFactions. */
@@ -22,6 +25,15 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
         //? if >=26.4 {
         entityRenderer(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
         entityRenderer(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                                NeroFactionsBlocks.WAR_TABLE_ENTITY.get())),
+                (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                        za.co.neroland.nerofactions.block.WarTableBlockEntity, WarTableRenderer.State>)
+                        context -> new WarTableRenderer());
         menuScreen(za.co.neroland.nerofactions.registry.NeroFactionsMenus.CONTRACT_BOARD.get(),
                 za.co.neroland.nerofactions.client.ContractBoardScreen::new);
         menuScreen(za.co.neroland.nerofactions.registry.NeroFactionsMenus.REGISTRY.get(),
@@ -29,12 +41,25 @@ public final class NeroFactionsFabricClient implements ClientModInitializer {
         //?} else {
         /*EntityRendererRegistry.register(NeroFactionsEntities.ENVOY.get(), OutpostRenderers.Envoy::new);
         EntityRendererRegistry.register(NeroFactionsEntities.GUARD.get(), OutpostRenderers.Guard::new);
+        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
+                NeroFactionsBlocks.WAR_TABLE_ENTITY.get(), context -> new WarTableRenderer());
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.nerofactions.registry.NeroFactionsMenus.CONTRACT_BOARD.get(),
                 za.co.neroland.nerofactions.client.ContractBoardScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.nerofactions.registry.NeroFactionsMenus.REGISTRY.get(),
                 za.co.neroland.nerofactions.client.RegistryScreen::new);
+        *///?}
+
+        //? if >=26.4 {
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(SectorPanel.ID,
+                graphics -> SectorPanel.render(graphics));
+        //?} else if >=1.21.6 {
+        /*net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(SectorPanel.ID,
+                (graphics, delta) -> SectorPanel.render(graphics));
+        *///?} else {
+        /*net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register(
+                (graphics, delta) -> SectorPanel.render(graphics));
         *///?}
 
         // Drop any synced mirror caches on leaving a world/server, so one session's faction state

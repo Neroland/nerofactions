@@ -46,6 +46,7 @@ import za.co.neroland.nerofactions.membership.FactionDecay;
 import za.co.neroland.nerofactions.membership.FactionMembership;
 import za.co.neroland.nerofactions.menu.MenuOpener;
 import za.co.neroland.nerofactions.platform.VersionCompat;
+import za.co.neroland.nerofactions.territory.Territory;
 import za.co.neroland.nerofactions.trade.TerminalMerchant;
 import za.co.neroland.nerofactions.trade.TerminalOffers;
 import za.co.neroland.nerofactions.trade.TerminalOffers.OfferSpec;
@@ -200,14 +201,15 @@ public class TradeTerminalBlock extends Block {
             BlockState state, FactionDefinition faction) {
         UUID playerId = player.getUUID();
         TerminalSessions.clearVisit(playerId);
-        FactionAccess access = FactionAccess.evaluate(server, playerId, faction);
+        FactionAccess access = Territory.terminalAccess(player, level, pos, faction);
+        int perk = Territory.tradePerkPercent(player, level, pos);
         if (access.refusesService()) {
             player.sendSystemMessage(refusal(faction, access));
             return;
         }
         FactionTier tier = FactionTiers.tierOf(faction, ReputationApi.getReputation(playerId, faction.id()));
-        MerchantOffers offers = buildOffers(server, faction, tier, access);
-        if (!openShop(player, level, pos, state, faction, access, tier, offers)) {
+        MerchantOffers offers = buildOffers(server, faction, tier, access, perk);
+        if (!openShop(player, level, pos, state, faction, access, tier, perk, offers)) {
             return;
         }
         TerminalSessions.rememberTerminal(playerId, level.dimension().identifier(), pos.asLong(),
@@ -267,8 +269,10 @@ public class TradeTerminalBlock extends Block {
      * javadoc for why {@code Merchant.openTradingScreen} is deliberately not used.
      */
     private static boolean openShop(ServerPlayer player, Level level, BlockPos pos, BlockState state,
-            FactionDefinition faction, FactionAccess access, FactionTier tier, MerchantOffers offers) {
-        TerminalMerchant merchant = new TerminalMerchant(player, level, pos, state, faction, access, tier, offers);
+            FactionDefinition faction, FactionAccess access, FactionTier tier, int perkPercent,
+            MerchantOffers offers) {
+        TerminalMerchant merchant = new TerminalMerchant(player, level, pos, state, faction, access, tier,
+                perkPercent, offers);
         merchant.setTradingPlayer(player);
         OptionalInt containerId = MenuOpener.open(player, new SimpleMenuProvider(
                 (id, inventory, p) -> new MerchantMenu(id, inventory, merchant) {
@@ -291,11 +295,11 @@ public class TradeTerminalBlock extends Block {
     // --- offer construction (thin adapter over the pure TerminalOffers core) --------------------
 
     private static MerchantOffers buildOffers(MinecraftServer server, FactionDefinition faction,
-            FactionTier tier, FactionAccess access) {
+            FactionTier tier, FactionAccess access, int perkPercent) {
         List<OfferSpec> specs = TerminalOffers.specs(faction, tier,
                 TradeTerminalBlock::vanillaItemsIn,
                 NeroFactionsConfig.DISCOUNT_CAP_PERCENT.get(),
-                NeroFactionsConfig.SURCHARGE_CAP_PERCENT.get(), access);
+                NeroFactionsConfig.SURCHARGE_CAP_PERCENT.get(), access, perkPercent);
         MerchantOffers offers = new MerchantOffers();
         for (OfferSpec spec : specs) {
             Item cost = BuiltInRegistries.ITEM.getValue(spec.costItem());

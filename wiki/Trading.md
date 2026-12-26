@@ -64,6 +64,11 @@ unlocked, more uses per offer, and better rates through the per-tier multipliers
 are clamped to the server's pricing band (`discountCapPercent` / `surchargeCapPercent` —
 see [Configuration](Configuration)).
 
+## Home ground and rival ground
+
+On ground your faction holds, Members and higher tiers trade at 10 percent better rates. On
+ground held by a rival of your faction you pay the rival surcharge. See [Territory](Territory).
+
 ## Trading earns standing
 
 Every completed trade awards TRADE reputation with the faction — `tradeAwardBase` (default

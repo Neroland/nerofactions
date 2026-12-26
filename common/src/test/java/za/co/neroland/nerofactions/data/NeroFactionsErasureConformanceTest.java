@@ -41,6 +41,7 @@ import za.co.neroland.nerofactions.content.faction.salvagers.DeconstructorBlock;
 import za.co.neroland.nerofactions.content.faction.voidcult.VoidAltarBlock;
 import za.co.neroland.nerofactions.contracts.ContractFixtures;
 import za.co.neroland.nerofactions.link.FactionsLinkActions;
+import za.co.neroland.nerofactions.territory.TerritoryState;
 import za.co.neroland.nerofactions.trade.TerminalSessions;
 import za.co.neroland.nerolandcore.data.ErasureConformance;
 import za.co.neroland.nerolandcore.data.PlayerDataEraser;
@@ -198,6 +199,8 @@ class NeroFactionsErasureConformanceTest {
                 "the source scan found too few stores to be meaningful: " + users);
         Set<String> missing = new TreeSet<>(users);
         FactionsStores.persistentTypes().forEach(type -> missing.remove(type.getName()));
+        // The territory map is world data: sectors and influence per faction, never a player (TerritoryStateTest).
+        assertTrue(missing.remove(TerritoryState.class.getName()), "the scan no longer sees the territory map");
         assertTrue(missing.isEmpty(), "SavedData stores not registered in FactionsStores "
                 + "(erasure, export and retention sweep would all miss them): " + missing);
     }
