@@ -11,7 +11,6 @@ Usage (from anywhere, needs Pillow):
 """
 
 import argparse
-import io
 import json
 import sys
 from pathlib import Path
@@ -19,7 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageColor, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_textures import FACTION_MARKS, motif  # noqa: E402
+from gen_textures import FACTION_MARKS, motif, same_texture, save_texture  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 MAIN = REPO / "common" / "src" / "main"
@@ -542,13 +541,6 @@ def jsons():
         yield MAIN / f"resources-26.3/data/nerofactions/loot_table/blocks/{block}.json", loot(block, True)
 
 
-def same_image(path, image):
-    if not path.is_file():
-        return False
-    with Image.open(path) as old:
-        return old.size == image.size and old.convert("RGBA").tobytes() == image.convert("RGBA").tobytes()
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
@@ -565,9 +557,10 @@ def main():
 
     for name, image in textures():
         path = ASSETS / f"textures/{name}.png"
-        out = io.BytesIO()
-        image.save(out, "PNG")
-        put(path, out.getvalue(), same_image(path, image))
+        if not same_texture(path, name, image):
+            stale.append(path)
+            if not check:
+                save_texture(path, name, image)
     for path, value in jsons():
         data = (json.dumps(value, indent=2) + "\n").encode()
         put(path, data, path.is_file() and path.read_bytes().replace(b"\r\n", b"\n") == data)
