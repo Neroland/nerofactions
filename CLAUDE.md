@@ -7,7 +7,7 @@
 ## The mod
 
 - **NeroFactions** is the reputation and allegiance mod built on Neroland Core. The source is
-  **0.15.0**, with seven factions, a Registry, a daily Contract Board, outposts,
+  **0.16.0**, with seven factions, a Registry, a daily Contract Board, outposts,
   equipment sets, seven signature machines, faction territory and a requester-scoped schema 3 link module.
   The changelog lists the deferred signature features.
 - **Territory (0.15.0).** `territory/`: sectors of 16x16 chunks per dimension with influence 0..1000 per faction (pure
@@ -25,7 +25,7 @@
   machine or the gallery helpers, check it with `:fabric:26.4.1:captureDemo` (shots in `demo_shots.json`, images in
   `art/demo/`).
 - Mod id: **`nerofactions`**. Package root: `za.co.neroland.nerofactions`.
-- Core pin: **1.38.0**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
+- Core pin: **1.39.2**. Targets Minecraft **1.20 through 26.4.1** (`mc_versions`), across Fabric, Forge (all but
   1.20.5, which Forge has no release for) and NeoForge (1.20.2+) (60 cells). The development
   and runtime acceptance target is 26.4.1. Java 25 builds 26.x; 1.20.5-1.21.x target Java 21 bytecode, 1.20-1.20.4 Java 17.
 
@@ -72,6 +72,8 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block` in the generators, `--check` to verify). It keeps
+  every pixel's colour and only changes shading; natural blocks are skipped by name. Never run a hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.

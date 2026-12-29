@@ -6,6 +6,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from neroland_style import finish, is_finished, save_block
+
+NAMESPACE = "nerofactions"
+
 
 def registry_texture(top=False):
     image = Image.new("RGB", (16, 16), "#283c43")
@@ -568,10 +572,34 @@ def faction_armor_palette(set_id, base, accent):
         yield name.replace("union_exosuit", set_id), image
 
 
-def same_pixels(path, texture):
-    """Compares decoded pixels, not PNG bytes: zlib builds differ between machines."""
+def is_block(name):
+    return name.startswith("block/")
+
+
+def same_texture(path, name, texture):
+    """Compares decoded pixels, not PNG bytes: zlib builds differ between machines.
+
+    A block texture is compared in its finished form and has to carry the mark of tools/neroland_style.py.
+    """
+    if not path.is_file():
+        return False
+    if is_block(name):
+        texture = finish(texture, path.stem, NAMESPACE)
     with Image.open(path) as stored:
+        if is_block(name) and not is_finished(stored):
+            return False
         return stored.size == texture.size and stored.convert("RGBA").tobytes() == texture.convert("RGBA").tobytes()
+
+
+def save_texture(path, name, texture):
+    """Writes one texture; a block texture is finished and marked by tools/neroland_style.py."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if is_block(name):
+        save_block(texture, str(path), NAMESPACE)
+    else:
+        output = io.BytesIO()
+        texture.save(output, format="PNG", optimize=False)
+        path.write_bytes(output.getvalue())
 
 
 def main():
@@ -581,16 +609,12 @@ def main():
     directory = Path(__file__).resolve().parents[1] / "common/src/main/resources/assets/nerofactions/textures"
     mismatches = []
     for name, texture in textures():
-        output = io.BytesIO()
-        texture.save(output, format="PNG", optimize=False)
         path = directory / f"{name}.png"
-        data = output.getvalue()
         if args.check:
-            if not path.exists() or not same_pixels(path, texture):
+            if not same_texture(path, name, texture):
                 mismatches.append(name)
         else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
+            save_texture(path, name, texture)
     if mismatches:
         parser.exit(1, "Texture drift: " + ", ".join(mismatches) + "\n")
 
