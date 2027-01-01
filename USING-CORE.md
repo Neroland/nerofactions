@@ -1,7 +1,7 @@
 # Neroland Core APIs used by NeroFactions
 
 Every Neroland Core surface this mod actually consumes, verified against the imports in
-`common/src`. NeroFactions compiles against **Core 1.39.2** and pins its loader-manifest floor
+`common/src`. NeroFactions compiles against **Core 1.42.0** and pins its loader-manifest floor
 to that compiled version: it needs 1.11.0's `SavedDataRecovery`, `ErasureConformance` and
 `PlayerActivity`, 1.13.0's cross-loader foundation, and 1.15.0's offline-capable player gate writes and sourced
 threshold crossings, in addition to the older reputation/config/gate/link APIs.
@@ -120,6 +120,11 @@ rising/falling both real — through `ThresholdEvents.fire("nerofactions", cross
 to `CoreEvents.onProgression` for the `nerofactions:hook/banner_pattern` gate opening. `rewards/RewardGrants` consumes the same crossing enumeration so
 events and rewards can never drift; NeroQuests' `custom_event` objective consumes the
 channel externally with zero coupling.
+
+## Deeds — `za.co.neroland.nerolandcore.deed`
+
+- **`Deeds`** — `progression/FactionDeeds` reports each claimed contract, newly found outpost and terminal trade, so that
+  another mod can count it. NeroFactions stores nothing for it.
 
 ## Link — `za.co.neroland.nerolandcore.link`
 

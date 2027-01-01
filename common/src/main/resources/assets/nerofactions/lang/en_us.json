@@ -592,5 +592,11 @@
   "quest.nerofactions.standing.ground_won.title": "Changing Colours",
   "quest.nerofactions.standing.ground_won.desc": "A sector turned to your faction. Contracts claimed at a Board inside an outpost move the ground under it, and the Standards change overnight.",
   "quest.nerofactions.standing.front_line.title": "The Line Holds",
-  "quest.nerofactions.standing.front_line.desc": "Your faction won an open front. Take the fourth contract on your Board to push the next one."
+  "quest.nerofactions.standing.front_line.desc": "Your faction won an open front. Take the fourth contract on your Board to push the next one.",
+  "season.nerofactions.contracts": "Complete faction contracts",
+  "season.nerofactions.outposts": "Find faction outposts",
+  "season.nerofactions.terminal_trades": "Trade at Faction Trade Terminals",
+  "blueprint.nerofactions.embassy_1": "Embassy I",
+  "blueprint.nerofactions.embassy_2": "Embassy II",
+  "blueprint.nerofactions.embassy_3": "Embassy III"
 }

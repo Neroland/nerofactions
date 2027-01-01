@@ -1,0 +1,13 @@
+{
+  "icon": "nerofactions:contract_board",
+  "requires_mods": [
+    "nerofactions"
+  ],
+  "deed": "nerofactions:contract_completed",
+  "steps": [
+    3,
+    8,
+    15
+  ],
+  "daily": 3
+}

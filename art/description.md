@@ -31,6 +31,7 @@ Seven factions want your help, and their enemies are watching. You pick one, tak
 All optional. NeroFactions is complete without them.
 
 - [NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests): 49 extra quests in the Standing Among the Stars chapter.
+- [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies): a colony can build an Embassy and send goods to a faction, which earns its owner standing.
 - [NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy): faction treasuries, member discounts, and contracts that pay credits.
 - [NeroEvents](https://www.curseforge.com/minecraft/mc-mods/neroevents): faction wars, where rival members fight to hold beacons.
 - [NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps): the outposts you discover stay on your own map.
