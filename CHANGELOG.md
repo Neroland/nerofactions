@@ -7,6 +7,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.18.0] - 2027-01-01
+
+### Added
+
+- The **Embassy** for NeroColonies 1.15.0 and later: a domed hall in three levels. The colony's owner picks one of the
+  seven factions, an Envoy sends it goods from colony storage, and the owner gains standing with it.
+
+### Changed
+
+- Built against NeoForge 26.4.1.9-beta on Minecraft 26.4.1.
+
 ## [0.17.0] - 2027-01-01
 
 ### Added

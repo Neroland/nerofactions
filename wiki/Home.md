@@ -32,6 +32,7 @@ contracts move the lines: see [Territory](Territory).
   offers, earning standing by trading, and buying your faction's banner.
 - [Outposts and Guards](Outposts-and-Guards) — discovering outposts and trading with Envoys.
 - [Territory](Territory) — sectors, fronts, home ground perks, the Sector Standard and the War Table.
+- [Colony Embassy](Colony-Embassy) — a building for NeroColonies that sends goods to a faction for you.
 - [Contracts](Contracts) — the standalone Contract Board, daily objectives and rewards.
 - [Faction gear](Faction-Gear) — armour sets, active bonuses and trade-offs.
 - [Machines](Machines) — faction machines, including the Community Workbench.

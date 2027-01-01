@@ -2,7 +2,7 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Source version** `0.17.0`.
+**Source version** `0.18.0`.
 
 NeroFactions is the **reputation and allegiance** mod of the Neroland lineup — and the
 ecosystem's reputation provider: it binds a persistent per-player standing store to Neroland

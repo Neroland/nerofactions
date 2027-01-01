@@ -1,0 +1,142 @@
+{
+  "name": "blueprint.nerofactions.embassy_1",
+  "category": "civic",
+  "stage": "settled",
+  "priority": 77,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerofactions:embassy_2",
+  "unlocks": [],
+  "roles": [],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerocolonies:planning_table",
+    "A": "nerofactions:contract_board",
+    "B": "nerofactions:faction_registry",
+    "C": "nerofactions:sector_standard[contested=false,facing=south,holder=free_colonists]",
+    "D": "nerofactions:sector_standard[contested=false,facing=south,holder=miner_union]",
+    "E": "nerofactions:trade_terminal",
+    "F": "nerolandcore:ferronickel_block",
+    "G": "nerolandcore:iridium_block",
+    "H": "nerolandcore:nero_alloy_block",
+    "I": "nerolandcore:plasma_glass_block",
+    "J": "nerolandcore:starsteel_block",
+    "K": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "FFFFFFFFFFF",
+      "FGJGJGJGJGF",
+      "FJGJGJGJGJF",
+      "FGJGHHHGJGF",
+      "FJGJHHHJGJF",
+      "FGJGHHHGJGF",
+      "JJJJHHHJJJJ",
+      "JJJJHHHJJJJ",
+      "JJJJHHHJJJJ"
+    ],
+    [
+      "___________",
+      "_GFGFGFGFG_",
+      "_FB__E__AF_",
+      "_G_______G_",
+      "_F#J___J_F_",
+      "_GFGF_FGFG_",
+      "___________",
+      "_J_J___J_J_",
+      "___________"
+    ],
+    [
+      "___________",
+      "_GIGIGIGIG_",
+      "_I_______I_",
+      "_G_______G_",
+      "_I_C___D_I_",
+      "_GIGI_IGIG_",
+      "___________",
+      "_G_G___G_G_",
+      "___________"
+    ],
+    [
+      "___________",
+      "_GIGIGIGIG_",
+      "_I_______I_",
+      "_G_______G_",
+      "_I_______I_",
+      "_GIGIKIGIG_",
+      "___________",
+      "_G_G___G_G_",
+      "___________"
+    ],
+    [
+      "...........",
+      ".GFGFGFGFG.",
+      ".F.......F.",
+      ".G.......G.",
+      ".F.......F.",
+      ".GFGFGFGFG.",
+      "...........",
+      ".J.J...J.J.",
+      "..........."
+    ],
+    [
+      "HHHHHHHHHHH",
+      "H.........H",
+      "H.........H",
+      "H.........H",
+      "H.........H",
+      "H.........H",
+      "HFFFFFFFFFH",
+      ".FFFFFFFFF.",
+      "..........."
+    ],
+    [
+      "...........",
+      ".HHHHHHHHH.",
+      ".H.......H.",
+      ".H.......H.",
+      ".H.......H.",
+      ".HGFFFFFGH.",
+      "..GFFFFFG..",
+      "..GFFKFFG..",
+      "..........."
+    ],
+    [
+      "...........",
+      "...........",
+      "..HHHHHHH..",
+      "..HHHHHHH..",
+      "..HHHHHHH..",
+      "....GFG....",
+      "....GFG....",
+      "....GFG....",
+      "..........."
+    ],
+    [
+      "...........",
+      "...........",
+      "...........",
+      "...........",
+      "...........",
+      "...........",
+      "...........",
+      "...........",
+      "..........."
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:iridium_block", "count": 38},
+    {"item": "nerolandcore:ferronickel_block", "count": 36},
+    {"item": "nerolandcore:nero_alloy_block", "count": 36},
+    {"item": "nerolandcore:plasma_glass_block", "count": 24},
+    {"item": "nerolandcore:starsteel_block", "count": 23},
+    {"item": "nerofactions:sector_standard", "count": 2},
+    {"item": "nerolandcore:void_crystal_block", "count": 2},
+    {"item": "nerocolonies:planning_table", "count": 1},
+    {"item": "nerofactions:contract_board", "count": 1},
+    {"item": "nerofactions:faction_registry", "count": 1},
+    {"item": "nerofactions:trade_terminal", "count": 1}
+  ],
+  "rotate": true
+}
