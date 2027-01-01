@@ -23,6 +23,7 @@ import za.co.neroland.nerofactions.content.faction.FactionAccess;
 import za.co.neroland.nerofactions.content.faction.OutpostFaction;
 import za.co.neroland.nerofactions.membership.FactionMembership;
 import za.co.neroland.nerolandcore.reputation.ReputationApi;
+import za.co.neroland.nerofactions.progression.FactionDeeds;
 import za.co.neroland.nerofactions.progression.RecordGates;
 import za.co.neroland.nerofactions.reputation.ReputationSources;
 import za.co.neroland.nerofactions.reputation.ReputationSources.Source;
@@ -108,6 +109,9 @@ public final class TerminalMerchant implements Merchant {
         }
         // The personal "first terminal trade" record gate (quest packs read it; nothing here does).
         RecordGates.onTerminalTrade(player);
+        if (server != null) {
+            FactionDeeds.report(server, player.getUUID(), FactionDeeds.TERMINAL_TRADE);
+        }
     }
 
     @Override

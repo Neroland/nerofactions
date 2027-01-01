@@ -205,6 +205,8 @@ public final class ContractService {
             ThresholdEvents.fire(NeroFactionsCommon.MOD_ID, completionEvent(faction));
             za.co.neroland.nerofactions.progression.RecordGates.onContractCompleted(server, player.getUUID(),
                     ContractState.get(server).completed(player.getUUID()));
+            za.co.neroland.nerofactions.progression.FactionDeeds.report(server, player.getUUID(),
+                    za.co.neroland.nerofactions.progression.FactionDeeds.CONTRACT_COMPLETED);
             za.co.neroland.nerofactions.link.FactionsLinkEvents.onContractCompleted(player.getUUID(), faction, contract);
         }
     }

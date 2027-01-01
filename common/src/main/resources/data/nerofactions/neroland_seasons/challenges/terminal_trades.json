@@ -1,0 +1,13 @@
+{
+  "icon": "nerofactions:trade_terminal",
+  "requires_mods": [
+    "nerofactions"
+  ],
+  "deed": "nerofactions:terminal_trade",
+  "steps": [
+    10,
+    40,
+    100
+  ],
+  "daily": 20
+}

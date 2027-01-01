@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import za.co.neroland.nerofactions.NeroFactionsCommon;
 import za.co.neroland.nerofactions.config.NeroFactionsConfig;
 import za.co.neroland.nerofactions.data.OutpostVisits;
+import za.co.neroland.nerofactions.progression.FactionDeeds;
 import za.co.neroland.nerofactions.progression.RecordGates;
 import za.co.neroland.nerofactions.registry.NeroFactionsWorldgen;
 import za.co.neroland.nerofactions.territory.Territory;
@@ -111,6 +112,7 @@ public final class OutpostStructure extends Structure {
             }
             if (newOutpost) {
                 RecordGates.onOutpostFound(server, player.getUUID());
+                FactionDeeds.report(server, player.getUUID(), FactionDeeds.OUTPOST_FOUND);
             }
         }
     }

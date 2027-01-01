@@ -3,7 +3,7 @@
 Player- and server-admin documentation for **NeroFactions**, the reputation and allegiance
 mod of the Neroland sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
-NeroFactions requires **Neroland Core 1.39.2 or newer** (below 2.0). It runs on
+NeroFactions requires **Neroland Core 1.42.0 or newer** (below 2.0). It runs on
 Minecraft 1.20 through 26.4.1: Fabric on every version, NeoForge from 1.20.2, and Forge on every version except 1.20.5.
 
 NeroFactions gives your world **seven factions worth picking a side over**. Every player
@@ -39,6 +39,7 @@ contracts move the lines: see [Territory](Territory).
   `nerofactions:gated` recipe format for pack authors, and the
   `nerofactions:reputation_tier` event channel for quest authors.
 - [Demo world](Demo-World) — the NeroFactions exhibit in the Nero Mods Demo world.
+- [Trophy Seasons](Trophy-Seasons) — what counts towards the season challenges of NeroTrophies.
 - [Privacy](Privacy) — what is stored, export, erasure and retention, in practical terms.
 - [Link module](Link-Module) — snapshots and the companion app's contract reroll.
 - [Create compatibility](Create-Compatibility) — the optional contraption tag for the Create mod.
@@ -47,7 +48,7 @@ contracts move the lines: see [Territory](Territory).
 
 - **Minecraft 1.20 through 26.4.1** on **NeoForge** (1.20.2 and newer), **MinecraftForge/Forge** (not 1.20.5) or
   **Fabric**.
-- **Neroland Core 1.39.2 or newer** — required, and the only dependency. NeroFactions
+- **Neroland Core 1.42.0 or newer** — required, and the only dependency. NeroFactions
   refuses to load against an older Core.
 - Everything else is optional: with **NeroQuests** installed, the shipped quest chapter
   *Standing Among the Stars* appears in the quest book, quests can pay reputation and gate on

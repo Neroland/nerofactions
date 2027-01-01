@@ -7,6 +7,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.17.0] - 2027-01-01
+
+### Added
+
+- Faction contracts, outposts you find and terminal trades count towards NeroTrophies' Trophy Seasons: three season
+  challenges.
+
+### Changed
+
+- Needs Neroland Core 1.42.0.
+- Crash reports leave out more errors that another mod caused.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
