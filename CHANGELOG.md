@@ -11,7 +11,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- The **Embassy** for NeroColonies 1.15.0 and later: a domed hall in three levels. The colony's owner picks one of the
+- The **Embassy** for NeroColonies 2.0.0 and later: a domed hall in three levels. The colony's owner picks one of the
   seven factions, an Envoy sends it goods from colony storage, and the owner gains standing with it.
 
 ### Changed

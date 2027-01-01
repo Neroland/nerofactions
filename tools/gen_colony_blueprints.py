@@ -7,7 +7,7 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
 NeroColonies builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``. NeroFactions ships one
-chain there, levels I to III, with a duty file (NeroColonies 1.15.0 and later: an Envoy takes goods from colony storage to
+chain there, levels I to III, with a duty file (NeroColonies 2.0.0 and later: an Envoy takes goods from colony storage to
 the faction the owner chose, and the owner gains standing with it). The list of what each faction takes is ``DELIVERIES``.
 All of it is data: NeroFactions never depends on NeroColonies.
 
@@ -433,7 +433,7 @@ def listed(key, rows):
 
 
 def duty_text():
-    """The job the building gives (NeroColonies 1.15.0 and later)."""
+    """The job the building gives (NeroColonies 2.0.0 and later)."""
     parts = [listed("buildings", ["%s:%s" % (OWN, bid_of(level)) for level in LEVELS]),
              '  "kind": %s' % json.dumps(DUTY["kind"])]
     for key, value in DUTY.items():

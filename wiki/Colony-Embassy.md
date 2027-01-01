@@ -2,7 +2,7 @@
 
 The **Embassy** is a building for [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies). Its Envoy
 sends goods from the colony to one faction, and the colony's owner gains standing with it. It needs NeroColonies
-1.15.0 or later. Without NeroColonies nothing changes: the building is only data, and NeroFactions gets no new block
+2.0.0 or later. Without NeroColonies nothing changes: the building is only data, and NeroFactions gets no new block
 or item from it.
 
 ![The three levels of the Embassy](https://raw.githubusercontent.com/Neroland/nerofactions/main/art/colony/nerofactions_embassy.png)
